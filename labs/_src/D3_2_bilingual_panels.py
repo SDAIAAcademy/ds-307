@@ -234,6 +234,25 @@ for a, b in [("#0f766e", "#ffffff"), ("#c2410c", "#ffffff"), ("#0f766e", "#c2410
     print(f"{a} on {b}: {contrast(a, b):.2f} to 1")
 
 # %% [markdown]
+# ## 🔍 Look at · A month and the year to date
+#
+# A cumulative value adds every period so far. Print card taps and complaints per month beside their year-to-date
+# totals, and compare September with August both ways.
+
+# %%
+months = W.df(con, """
+    WITH t AS (SELECT strftime(service_date, '%Y-%m') AS month, count(*) AS taps FROM fct_boarding GROUP BY 1),
+         c AS (SELECT strftime(received_date, '%Y-%m') AS month, count(*) AS complaints FROM fct_complaint GROUP BY 1)
+    SELECT month, taps, sum(taps) OVER (ORDER BY month) AS taps_ytd,
+           complaints, sum(complaints) OVER (ORDER BY month) AS complaints_ytd
+    FROM t JOIN c USING (month) ORDER BY month""").set_index("month")
+W.show(months.loc["2026-07":"2026-09"].reset_index())
+sep, aug = months.loc["2026-09"], months.loc["2026-08"]
+print(f"September against August: taps in the month {sep.taps / aug.taps - 1:+.1%}, year to date {sep.taps_ytd / aug.taps_ytd - 1:+.1%}")
+W.check(sep.taps < aug.taps and sep.taps_ytd > aug.taps_ytd and int(sep.complaints_ytd) == 2165,
+        "the month fell while the year-to-date total rose")
+
+# %% [markdown]
 # ## Checkpoint
 #
 # 1. R09 shows 61% on time against an 85% target, and its usual level is 66%. What does the usual-level tick add?

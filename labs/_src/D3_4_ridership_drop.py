@@ -233,6 +233,41 @@ W.show(mix.pivot(index="route_type", columns="gregorian_month", values=["on_time
 print(model.query(["on_time_rate"], ["dates.gregorian_month"], ["dates.gregorian_month IN ('2026-08', '2026-09')"]).round(3))
 
 # %% [markdown]
+# ## 🔍 Look at · How many alerts does chance raise?
+#
+# The dashboard could raise an alert whenever a route's weekly on-time rate or cancellation rate is more than two
+# standard deviations worse than its usual level. Count the alerts that rule raises in ordinary weeks (no holiday and
+# no Ramadan day, January to August), when nothing happened, and compare with the stricter and slower rules.
+
+# %%
+weeks = W.df(con, """
+    SELECT d.week_start, t.route_id,
+           sum(CASE WHEN t.status <> 'cancelled' AND t.dep_delay_min BETWEEN -1 AND 5 THEN 1 ELSE 0 END)::DOUBLE
+             / sum(CASE WHEN t.status <> 'cancelled' THEN 1 ELSE 0 END) AS on_time_rate,
+           avg(CASE WHEN t.status = 'cancelled' THEN 1 ELSE 0 END) AS cancellation_rate,
+           max(CASE WHEN d.is_ramadan OR d.holiday_en IS NOT NULL THEN 1 ELSE 0 END) AS special
+    FROM fct_trip t JOIN dim_date d ON d.date = t.service_date
+    WHERE d.week_start BETWEEN DATE '2026-01-04' AND DATE '2026-08-23'
+    GROUP BY ALL ORDER BY t.route_id, d.week_start""")
+special = weeks.groupby("week_start").special.max()
+ordinary = weeks[weeks.week_start.isin(special[special == 0].index)].copy()
+alerts = {}
+for metric, worse in [("on_time_rate", -1), ("cancellation_rate", 1)]:
+    g = ordinary.groupby("route_id")[metric]
+    z = worse * (ordinary[metric] - g.transform("mean")) / g.transform("std")
+    ordinary[metric + "_alert"] = z > 2
+    in_a_row = ordinary[metric + "_alert"] & ordinary.groupby("route_id")[metric + "_alert"].shift(1, fill_value=False)
+    alerts[metric] = (int((z > 2).sum()), int((z > 3).sum()), int(in_a_row.sum()))
+checks = 2 * len(ordinary)
+two_sd = sum(a[0] for a in alerts.values())
+per_week = ordinary.groupby("week_start")[["on_time_rate_alert", "cancellation_rate_alert"]].sum().sum(axis=1)
+print(f"{ordinary.week_start.nunique()} ordinary weeks, {checks} checks; expected by chance about {checks * 0.0228:.0f}")
+print(f"alerts at 2 standard deviations: {two_sd}; at 3: {sum(a[1] for a in alerts.values())}; "
+      f"two weeks in a row: {sum(a[2] for a in alerts.values())}")
+print(f"weeks with at least one alert: {int((per_week > 0).sum())} of {len(per_week)}")
+W.check(checks == 648 and two_sd == 17, "17 alerts in 648 checks, with nothing behind them")
+
+# %% [markdown]
 # ## Checkpoint
 #
 # 1. Why compare the bus's depot with the route's depot?

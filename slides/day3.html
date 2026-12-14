@@ -156,6 +156,29 @@ model.query(["on_time_rate", "trips.departed_trips"],
   <aside class="notes"><p>Figures from Lab 3.2, task 2. The trunk routes R01, R05 and R09 are below target every week: that is a matter for network planning (the network planning manager), not a reserve bus. R11 and R02 fell about seven to nine points against their own usual level. That is what the tick on the panel shows.</p></aside>
 </section>
 
+<section class="slide" id="cumulative-climbs" data-lo="LO5">
+  <div class="kicker">Period or cumulative</div>
+  <h2>A year-to-date line climbs even in a bad month</h2>
+  <table class="t small">
+    <tr><th>Card taps</th><th class="num">July</th><th class="num">August</th><th class="num">September</th><th class="num">September against August</th></tr>
+    <tr class="hl"><td>In the month (period)</td><td class="num">91,883</td><td class="num">95,536</td><td class="num">84,063</td><td class="num">-12.0%</td></tr>
+    <tr><td>Year to date (cumulative)</td><td class="num">582,396</td><td class="num">677,932</td><td class="num">761,995</td><td class="num">+12.4%</td></tr>
+  </table>
+  <div class="callout warn mt"><b>What goes wrong.</b> A cumulative total can only rise while events keep arriving. A rising year-to-date line says nothing about whether this month was better.</div>
+  <aside class="notes"><p>From the look-at cell of Lab 3.2. September carried 11,473 fewer taps than August, yet the year-to-date figure rose by 84,063. Ask: which line would a board member see on a "progress" page, and what would they conclude? Each cumulative value is the previous one plus the period value, so the period value is the difference of two cumulative values.</p></aside>
+</section>
+
+<section class="slide" id="period-for-decisions" data-lo="LO5">
+  <div class="kicker">Which to show</div>
+  <h2>Compare periods to see change; keep the cumulative for progress to an annual target</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Period value</h4><p class="small mb0">This week or this month, against the same period before or a year ago. It answers "did it change?"</p></div>
+    <div class="card c-cyan"><h4>Cumulative value</h4><p class="small mb0">Year to date, against the target's path to the same date. It answers "are we on track for the year?"</p></div>
+  </div>
+  <div class="callout tip mt"><b>Say which in the title and the time logic.</b> "Taps in September" and "taps, 1 January to 30 September" are two metrics.</div>
+  <aside class="notes"><p>The operations director's Sunday decision needs period values: last week against the usual week. A cumulative panel belongs on a finance page that tracks the annual ridership target. When a cumulative value is compared, compare it with the cumulative target or last year's year-to-date at the same date, never with last month's cumulative.</p></aside>
+</section>
+
 <section class="slide" id="rtl-mirroring" data-lo="LO5">
   <div class="kicker">Two directions</div>
   <h2>In Arabic the panel mirrors; it is not only translated</h2>
@@ -212,6 +235,22 @@ model.query(["on_time_rate", "trips.departed_trips"],
     <div class="callout tip why"><b>Why.</b> A right-to-left reader starts at the right, so the panel is mirrored: labels on the right, bars growing left, names from <code>route_name_ar</code>.</div>
   </div>
   <aside class="notes"><p>Answer: D. If time allows, show both HTML pages side by side from the lab's artifacts folder.</p></aside>
+</section>
+
+<section class="slide" id="check-cumulative" data-lo="LO5">
+  <div class="kicker">Checkpoint</div>
+  <h2>Are complaints still growing?</h2>
+  <div class="quiz" data-type="single" data-lo="LO5">
+    <p class="lead">A panel shows complaints this year: 1,675 at the end of July, 1,938 at the end of August and 2,165 at the end of September. A manager writes "complaints keep growing". Which reading is right?</p>
+    <div class="opts">
+      <div class="opt" data-ok>Monthly complaints fell from 263 in August to 227 in September</div>
+      <div class="opt" data-why="Reads the rise of a running total as growth in the monthly value">Complaints grew 11.7% from August to September</div>
+      <div class="opt" data-why="Divides the year-to-date figure by the months; an average hides the change between months">Complaints run at about 240 a month and are stable</div>
+      <div class="opt" data-why="Period values can be computed from any two cumulative values">The panel cannot say anything about single months</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The monthly value is the difference of two year-to-date values: 1,938 − 1,675 = 263 and 2,165 − 1,938 = 227. September was lower.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. The figures are the course data's complaints, printed by the look-at cell of Lab 3.2. If many choose B, write the two subtractions on the board.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-2" data-auto="lab" data-lab="3.2">
@@ -386,6 +425,35 @@ model.query(["on_time_rate", "trips.departed_trips"],
   <aside class="notes"><p>No blame: the note names a cause and a change, not a person. Each line has a number. The test in the last line is the reconciliation test of Day 2, applied every night. The note is the evidence for the fourth course outcome.</p></aside>
 </section>
 
+<section class="slide" id="many-checks" data-lo="LO4">
+  <div class="kicker">Alerts and chance</div>
+  <h2>Check 24 numbers a week and chance alone raises an alert in almost half the weeks</h2>
+  <table class="t small">
+    <tr><th>Rule: alert when a route is 2 standard deviations worse than its usual level</th><th class="num">Value</th></tr>
+    <tr><td>Checks per week: 12 routes × 2 metrics (on-time rate, cancellation rate)</td><td class="num">24</td></tr>
+    <tr><td>Chance that one stable check breaks the rule</td><td class="num">about 2.3%</td></tr>
+    <tr><td>Expected chance alerts in 27 ordinary weeks: 648 × 0.023</td><td class="num">about 15</td></tr>
+    <tr class="hl"><td>Alerts raised in those 27 weeks, with no event behind them</td><td class="num">17</td></tr>
+    <tr><td>Weeks with at least one alert</td><td class="num">13 of 27</td></tr>
+  </table>
+  <aside class="notes"><p>From the look-at cell of Lab 3.4: January to August 2026, leaving out every week with a holiday or a Ramadan day. Each route's usual level and spread come from the same weeks. The chance of at least one alert in a week of 24 checks is 1 − 0.977 to the power 24, about 43%; the data gave 13 of 27 weeks, 48%. Nothing happened in those weeks: the alerts are the price of checking many numbers. DS-201 taught multiplicity in general; here it is the dashboard's version.</p></aside>
+</section>
+
+<section class="slide" id="fewer-false-alerts" data-lo="LO4">
+  <div class="kicker">Fewer false alerts</div>
+  <h2>Declare few checks, ask for more evidence, and confirm before acting</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li><b>Fewer checks</b>: only the metrics the decision uses, chosen before the season</li>
+      <li><b>A stricter rule</b>: 3 standard deviations raised 1 alert in the 27 weeks</li>
+      <li><b>Persistence</b>: two weeks in a row raised none; a real fault lasts</li>
+      <li><b>Confirm</b>: a second count of the same events, as for the October drop</li>
+    </ul>
+    <div class="card c-coral"><h4>The price</h4><p class="small mb0">A stricter or slower rule also finds a real problem later. Choose it by what a missed week costs against a wasted investigation.</p></div>
+  </div>
+  <aside class="notes"><p>Numbers from the same look-at cell. The October validator fault took two thirds of the East depot's route taps, far beyond 3 standard deviations, so a stricter rule would still have raised it. A rule of two weeks in a row would have missed it: it lasted four days, 5 to 8 October, inside one week. That is the price on the right. Ask the room how many checks their own dashboards run each week, and how many alerts they ignore. An alert that is usually chance trains people to ignore alerts, which is the real cost.</p></aside>
+</section>
+
 <section class="slide" id="simpson" data-lo="LO4">
   <div class="kicker">When the mix moves</div>
   <h2>The network improved while every route type got worse</h2>
@@ -415,6 +483,22 @@ model.query(["on_time_rate", "trips.departed_trips"],
   <aside class="notes"><p>Answer: B. Ask what single extra fact confirms it: the firmware update on 5 October in dim_vehicle.</p></aside>
 </section>
 
+<section class="slide" id="check-false-alerts" data-lo="LO4">
+  <div class="kicker">Checkpoint</div>
+  <h2>Three alerts this week. What first?</h2>
+  <div class="quiz" data-type="single" data-lo="LO4">
+    <p class="lead">A dashboard checks 6 metrics on 20 routes every week. A stable metric breaks its alert rule in 2.5% of weeks. This week 3 alerts fired. What do you do first?</p>
+    <div class="opts">
+      <div class="opt" data-why="Treats every alert as a finding; about three are expected from chance alone">Send a supervisor to each of the three routes today</div>
+      <div class="opt" data-why="A lower rule raises more chance alerts, about 19 a week, not fewer">Lower the rule to 1 standard deviation to catch problems early</div>
+      <div class="opt" data-why="The rule is behaving as designed; chance alerts are expected, not a fault">Report the alert rule as broken to the data platform lead</div>
+      <div class="opt" data-ok>Expect about 3 chance alerts; confirm each with a second count first</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> 6 × 20 = 120 checks, and 120 × 0.025 = 3 alerts a week from chance alone. Confirm before anyone acts.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. Option B is tempting because it sounds careful; a 1-standard-deviation rule breaks in about 16% of stable weeks, some 19 alerts a week out of 120 checks. Ask what rule would make three alerts worth a supervisor: two weeks in a row, or a size well beyond the usual spread.</p></aside>
+</section>
+
 <section class="slide lab" id="lab-3-4" data-auto="lab" data-lab="3.4">
   <aside class="notes"><p>AI-tutor: an assistant may suggest the next cut, but the conclusion and the note are the participant's. Watch for notes that blame the depot or the vendor, and for restatements not validated first. The safety nets supply each step's result, so a participant stuck on the drill-down still reaches the note.</p></aside>
 </section>
@@ -425,7 +509,7 @@ model.query(["on_time_rate", "trips.departed_trips"],
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Decision first</h4><p class="small mb0">One audience, one decision, at most six panels, each with a comparison and an owner.</p></div>
     <div class="card c-coral"><h4>Fast and the same</h4><p class="small mb0">Aggregate once, keep the parts of each ratio, prove every tile equal.</p></div>
-    <div class="card c-purple"><h4>Data before demand</h4><p class="small mb0">Drill down, segment, validate a restatement, write four lines.</p></div>
+    <div class="card c-purple"><h4>Data before demand</h4><p class="small mb0">Expect chance alerts; drill down, segment, validate, write four lines.</p></div>
   </div>
   <aside class="notes"><p>Ask each participant which of the three they would apply first to a dashboard of their own. The anomaly of today returns tomorrow: an agent asked "how did ridership change in early October?" must not repeat the pack's mistake.</p></aside>
 </section>
