@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ds-307",
   "code": "DS-307",
-  "version": "2027.1.0",
+  "version": "2027.2.0",
   "lang": "en",
   "title": {
     "en": "Metrics, Semantic Models and Dashboards",
@@ -37,7 +37,7 @@
     },
     {
       "id": "LO2",
-      "text": "Draft metric definitions stating formula, grain, filters, time logic, owner and limits, given twelve business questions and the data dictionary",
+      "text": "Draft metric definitions stating formula, grain, filters and deductions, time logic, owner and limits, agreed with the team that owns each measure, given twelve business questions and the data dictionary",
       "level": "Applied",
       "evidence": "a metric catalogue that passes a peer checklist and reconciles to source totals"
     },
@@ -130,7 +130,8 @@
           "outcomes": [
             "Write a definition with formula, grain, filters, time logic, owner and limits",
             "Tell taps, cards and journeys apart",
-            "Reconcile a definition to the source totals"
+            "Reconcile a definition to the source totals",
+            "Tell a gross amount from a net one by the deductions its definition names"
           ],
           "lo": [
             "LO2"
@@ -161,7 +162,7 @@
             ],
             "stretch": "Add the Arabic name and a limits line to each definition"
           },
-          "summary": "The eight parts of a definition someone else can compute"
+          "summary": "The eight parts of a definition someone else can compute, and gross and net amounts as two metrics"
         },
         {
           "title": "Ratios, distinct counts and time logic",
@@ -206,7 +207,8 @@
           "outcomes": [
             "Decompose a goal metric into drivers that multiply back to it",
             "Add a guardrail that a driver could harm",
-            "Assign an owner to each node"
+            "Assign an owner to each node",
+            "Agree a KPI definition with the team that runs the service before it is published"
           ],
           "lo": [
             "LO2"
@@ -237,7 +239,7 @@
             ],
             "stretch": "Attribute the week-on-week change to each driver with log changes"
           },
-          "summary": "From one goal metric to the drivers a team can move"
+          "summary": "From one goal metric to the drivers a team can move, with each KPI agreed with the team that runs the service"
         }
       ],
       "subtitle": "Three reports, one warehouse: definitions someone else can compute"
@@ -367,7 +369,8 @@
           "outcomes": [
             "Write datasets, fields, relationships and metrics in an Apache Ossie document",
             "Tell a dataset-scoped from a model-scoped metric",
-            "Validate a model and run test queries against it"
+            "Validate a model and run test queries against it",
+            "Tell a share from a count and define a share with its whole"
           ],
           "lo": [
             "LO3"
@@ -398,7 +401,7 @@
             ],
             "stretch": "Run the same queries as the East depot manager"
           },
-          "summary": "A semantic model as an open document: datasets, relationships, metrics"
+          "summary": "A semantic model as an open document: datasets, relationships, metrics, and shares defined with their whole"
         }
       ],
       "subtitle": "One semantic model in which each metric is defined once"
@@ -452,7 +455,8 @@
           "outcomes": [
             "Show a number against a target and a prior period",
             "Lay out the same panel in Arabic and English",
-            "Suppress small counts before publishing"
+            "Suppress small counts before publishing",
+            "Show period values to judge change and cumulative values to judge progress"
           ],
           "lo": [
             "LO5"
@@ -483,7 +487,7 @@
             ],
             "stretch": "Check the colours for colour-blind readers"
           },
-          "summary": "Targets, prior periods and a layout that works in two directions"
+          "summary": "Targets, prior periods, period against cumulative values, and a layout that works in two directions"
         },
         {
           "title": "Load time is a design constraint",
@@ -528,7 +532,8 @@
           "outcomes": [
             "Drill a change down a tree of segments",
             "Tell a data fault from a change in demand",
-            "Write an anomaly note with cause, segments and correction"
+            "Write an anomaly note with cause, segments and correction",
+            "Estimate how many alerts chance alone raises when many checks run each week"
           ],
           "lo": [
             "LO4"
@@ -559,7 +564,7 @@
             ],
             "stretch": "The September on-time paradox by route type"
           },
-          "summary": "Drill down, segment, and separate data from demand"
+          "summary": "How many alerts chance raises, then drill down, segment, and separate data from demand"
         }
       ],
       "subtitle": "A dashboard for one decision, and an anomaly traced to its source"
