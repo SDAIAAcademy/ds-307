@@ -204,4 +204,4 @@ Catalogue, semantic model, dashboard and agent memo for a second subject area (f
 
 SDAIA Academy · Data Science Track · Metrics, Semantic Models and Dashboards
 
-Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit 43729eb
+Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit ed164f4
