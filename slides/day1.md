@@ -195,7 +195,7 @@ Lab 1.1 · 25 min
 
 Compute the operations, planning and board on-time figures for September from their written rules, walk from one to the next one rule at a time, and write the diagnosis.
 
-[D1_1_three_on_time.ipynb](https://sdaiaacademy.github.io/ds-307/labs/D1_1_three_on_time.ipynb)
+[D1_1_three_on_time.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_1_three_on_time.ipynb)
 
 - [ ] Compute the operations figure from its rule (6 min)
 - [ ] Compute the planning and board figures (7 min)
@@ -323,7 +323,7 @@ Lab 1.2 · 25 min
 
 Count four ridership numbers for one week, write each as a governed definition, run the peer checklist and reconcile every definition to the source totals.
 
-[D1_2_ridership_metrics.ipynb](https://sdaiaacademy.github.io/ds-307/labs/D1_2_ridership_metrics.ipynb)
+[D1_2_ridership_metrics.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_2_ridership_metrics.ipynb)
 
 - [ ] Count four ridership numbers for one week (6 min)
 - [ ] Write the four definitions in the catalogue template (8 min)
@@ -427,7 +427,7 @@ Lab 1.3 · 25 min
 
 Implement the on-time rate and the cancellation rate as functions and test them against hand-computed values and the network totals; see why weekly distinct cards do not add to a month.
 
-[D1_3_ratio_metrics.ipynb](https://sdaiaacademy.github.io/ds-307/labs/D1_3_ratio_metrics.ipynb)
+[D1_3_ratio_metrics.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_3_ratio_metrics.ipynb)
 
 - [ ] Hand-compute the on-time rate of a small example (5 min)
 - [ ] Implement the two ratio metrics (8 min)
@@ -523,7 +523,7 @@ Lab 1.4 · 25 min
 
 Build a tree from weekly boardings to three drivers and a guardrail, reconcile it for two weeks and say which driver moved.
 
-[D1_4_metric_tree.ipynb](https://sdaiaacademy.github.io/ds-307/labs/D1_4_metric_tree.ipynb)
+[D1_4_metric_tree.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_4_metric_tree.ipynb)
 
 - [ ] Choose the goal and its decomposition (5 min)
 - [ ] Compute the three drivers for two weeks (8 min)
