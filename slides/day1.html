@@ -8,11 +8,11 @@
   <h2>Four days from a disputed number to an agent you can trust with it</h2>
   <div class="cols cols-4 gap-s">
     <div class="card c-teal"><h4>Day 1 · Define</h4><p class="small mb0">Why reports disagree, definitions, ratios, metric trees.</p></div>
-    <div class="card c-cyan"><h4>Day 2 · Model</h4><p class="small mb0">Star schemas, a route that changed, fan-out, and each metric defined once in an open specification.</p></div>
-    <div class="card c-coral"><h4>Day 3 · Show</h4><p class="small mb0">A dashboard for one decision under three seconds; an anomaly traced.</p></div>
+    <div class="card c-cyan"><h4>Day 2 · Model</h4><p class="small mb0">Star schemas, history, fan-out, each metric defined once.</p></div>
+    <div class="card c-coral"><h4>Day 3 · Show</h4><p class="small mb0">A dashboard for one decision; an anomaly traced.</p></div>
     <div class="card c-purple"><h4>Day 4 · Test</h4><p class="small mb0">An agent on certified questions, and a go or no-go.</p></div>
   </div>
-  <div class="callout tip mt"><b>Day 5 · Capstone.</b> The same four pieces for a second subject area, fares and concessions, defended in a ten-minute review with a live trace of one figure.</div>
+  <div class="callout tip mt"><b>Day 5 · Capstone.</b> The same four pieces for fares and concessions, defended in a ten-minute review.</div>
   <aside class="notes"><p>One sentence per day; do not teach yet. The capstone rubric weights the catalogue 25, the semantic model 25, the dashboard 20, the agent evaluation 20 and reproducibility 10. Each day builds one of those pieces on the network area, so that the capstone repeats them on fares.</p></aside>
 </section>
 
@@ -20,22 +20,22 @@
   <div class="kicker">How this course works</div>
   <h2>Every number you show this week can be traced to its definition and its rows</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-navy"><h4>Reproduce first</h4><p class="small mb0">Before you argue about a number, compute it again from its written rule.</p></div>
-    <div class="card c-teal"><h4>Define once</h4><p class="small mb0">One name, one formula, one owner. A second meaning gets a second name.</p></div>
-    <div class="card c-coral"><h4>Test it</h4><p class="small mb0">Hand-computed values, source totals and reference queries, every day.</p></div>
+    <div class="card c-navy"><h4>Reproduce first</h4><p class="small mb0">Compute a number again from its written rule before you argue about it.</p></div>
+    <div class="card c-teal"><h4>Define once</h4><p class="small mb0">One name, one formula, one owner.</p></div>
+    <div class="card c-coral"><h4>Test it</h4><p class="small mb0">Hand values, source totals and reference queries.</p></div>
   </div>
-  <div class="callout warn small mt"><b>AI policy.</b> AI off for the first lab of each day and for the supervised check. A tutor in the other labs, explaining errors without writing your definitions. In the capstone an assistant may draft; every drafted definition carries a verification note. On Day 4 the agent is under test, not your helper.</div>
+  <div class="callout warn small mt"><b>AI policy.</b> AI off in the first lab of each day and in the supervised check. Elsewhere a tutor explains errors; it does not write definitions.</div>
   <aside class="notes"><p>Say the policy and why: the supervised check at the end asks for definitions, grain and joins in a locked console, so the skill has to be in the participant's hands. The policy comes from the catalog entry. Labs 1.1, 2.1, 3.1 and 4.1 are AI-off; each lab says so in its first cell.</p></aside>
 </section>
 
 <section class="slide" id="wadi-noor-transit" data-label="Case study">
   <div class="kicker">One case study all week</div>
   <h2>Wadi Noor Transit: twelve bus routes, three depots, three on-time figures</h2>
-  <p class="lead">A fictional city bus operator (<span class="ar">نقل وادي نور</span>). Synthetic data from January to October 2026. You are the new performance reporting analyst.</p>
+  <p class="lead">A fictional city bus operator (<span class="ar">نقل وادي نور</span>), with synthetic data for January to October 2026. You are its new performance analyst.</p>
   <div class="cols cols-3 gap-s mt-s">
-    <div class="card c-teal flat"><h4>Operations director</h4><p class="small mb0">Decides every Sunday where the reserve buses and supervisors go.</p></div>
-    <div class="card c-cyan flat"><h4>Three report owners</h4><p class="small mb0">The control centre manager, the network planning manager and the strategy and finance analyst (board pack).</p></div>
-    <div class="card c-coral flat"><h4>Platform and governance</h4><p class="small mb0">The data platform lead owns the warehouse; the data governance officer owns data classification.</p></div>
+    <div class="card c-teal flat"><h4>Operations director</h4><p class="small mb0">Decides each Sunday where reserve buses go.</p></div>
+    <div class="card c-cyan flat"><h4>Three report owners</h4><p class="small mb0">Control centre, network planning, and strategy and finance (the board pack).</p></div>
+    <div class="card c-coral flat"><h4>Platform and governance</h4><p class="small mb0">The data platform lead and the data governance officer.</p></div>
   </div>
   <aside class="notes"><p>All data is synthetic, written by labs/prepare_data.py with a fixed seed. Names of people are invented; no real operator, route or rider. Day 4 adds Nabih (نبيه), the conversational analytics agent under test. Planted problems wait in the data: do not reveal them.</p></aside>
 </section>
@@ -53,8 +53,8 @@
       <tr><td><code>fct_fare_sale</code></td><td class="num">121,133</td><td>a pass sold (capstone)</td></tr>
     </table>
     <div class="stack">
-      <div class="card c-teal flat"><h4>DuckDB in the notebook</h4><p class="small mb0"><code>W.db()</code> opens the Parquet files as read-only views. PostgreSQL would serve the same queries.</p></div>
-      <div class="card c-purple flat"><h4>Dimensions</h4><p class="small mb0">Dates with both calendars, routes with history, vehicles, depots, fare types and products.</p></div>
+      <div class="card c-teal flat"><h4>DuckDB in the notebook</h4><p class="small mb0"><code>W.db()</code> opens the Parquet files as read-only views.</p></div>
+      <div class="card c-purple flat"><h4>Dimensions</h4><p class="small mb0">Dates in two calendars, routes with history, vehicles, depots, fares.</p></div>
     </div>
   </div>
   <aside class="notes"><p>Counts are from the generated data. The data dictionary is labs/data/catalogue/data_dictionary.md: give participants a minute with it. Two columns are Restricted: card_id and complaint_text. Ask: which table would you count to answer "how many riders last week"? Do not answer; Session 2 does.</p></aside>
@@ -65,9 +65,9 @@
   <h2>Run the setup check before the first lab</h2>
   <div class="cols cols-2">
     <ol class="bullets">
-      <li>In <b>Google Colab</b>: open a lab from the course page; its first cell clones the course and installs what it needs.</li>
-      <li>On a laptop: install <b>uv</b>, then the commands on the right.</li>
-      <li>Run <code>00_setup_check.ipynb</code>. Every lab starts from supplied data, never from another lab of the same day.</li>
+      <li><b>Google Colab</b>: open a lab from the course page</li>
+      <li>On a laptop: install <b>uv</b>, then the commands on the right</li>
+      <li>Run <code>00_setup_check.ipynb</code> first</li>
     </ol>
     <pre class="code s" data-file="terminal (local option)"><code class="language-bash">git clone https://github.com/SDAIAAcademy/ds-307
 cd ds-307/labs
@@ -91,7 +91,7 @@ uv run jupyter lab</code></pre>
     <div class="stat center"><div class="big">58.4%</div><div class="lbl">Board pack, September meeting</div></div>
   </div>
   <p class="lead center mt">Nobody made an arithmetic error. Each figure is right for its own rule.</p>
-  <aside class="notes"><p>Figures are from Lab 1.1's run on the synthetic warehouse. Ask the room before showing the next slide: "Which one is right?" Collect two or three answers. The point of the session is that the question is wrong: each figure answers a different question, and the problem is that all three are called "on-time performance".</p></aside>
+  <aside class="notes"><p>Figures are from Lab 1.1's run on the synthetic warehouse. Ask the room before showing the next slide: "Which one is right?" Collect two or three answers. The point of the session is that the question is wrong: each figure answers a different question, and the problem is that all three are called "on-time performance". The cost: a disputed number spends the meeting on the number, not on the decision; each team quotes the figure that suits it, and an agent asked for "on-time performance" will pick one without saying which. The fix is one catalogue with one owner per metric, not a fourth report.</p></aside>
 </section>
 
 <section class="slide" id="rules-as-written" data-lo="LO1">
@@ -111,12 +111,12 @@ uv run jupyter lab</code></pre>
   <div class="kicker">Where definitions differ</div>
   <h2>Two definitions of one measure differ in four places</h2>
   <div class="cols cols-4 gap-s">
-    <div class="card c-teal"><h4>Grain</h4><p class="small mb0">What is counted: trips, timepoint arrivals, riders, cards.</p></div>
-    <div class="card c-cyan"><h4>Rule</h4><p class="small mb0">Where it is measured and the tolerance: first stop or terminus, early allowed or not.</p></div>
-    <div class="card c-coral"><h4>Filter</h4><p class="small mb0">What enters the denominator: cancelled trips, partial trips, holidays.</p></div>
-    <div class="card c-purple"><h4>Period</h4><p class="small mb0">Which dates: Gregorian month, Hijri month, a Sunday week or an ISO week.</p></div>
+    <div class="card c-teal"><h4>Grain</h4><p class="small mb0">What is counted: trips, timepoint arrivals, cards.</p></div>
+    <div class="card c-cyan"><h4>Rule</h4><p class="small mb0">Where it is measured, and the tolerance.</p></div>
+    <div class="card c-coral"><h4>Filter</h4><p class="small mb0">What enters: cancelled trips, partial trips, holidays.</p></div>
+    <div class="card c-purple"><h4>Period</h4><p class="small mb0">Gregorian or Hijri month, Sunday or ISO week.</p></div>
   </div>
-  <div class="callout tip mt"><b>Use it as a checklist.</b> Two figures that disagree differ in at least one of these four. Find which before you look for a bug.</div>
+  <div class="callout tip mt"><b>A checklist.</b> Two figures that disagree differ in at least one of these four. Find which before you look for a bug.</div>
   <aside class="notes"><p>These four headings are the vocabulary of the diagnosis in Lab 1.1, where "rule" is split into "point measured" and "tolerance". Arithmetic errors and bad data exist, but they are rarer than definitional differences, and they show up only after the definitions match.</p></aside>
 </section>
 
@@ -137,23 +137,11 @@ uv run jupyter lab</code></pre>
   <div class="kicker">The biggest step</div>
   <h2>Counting timepoints, not trips, asks a different question</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Per trip, at the first stop</h4><p class="small mb0">"Did the bus leave when the timetable said?" The rider waiting at the start can plan on it.</p></div>
+    <div class="card c-teal"><h4>Per trip, at the first stop</h4><p class="small mb0">"Did the bus leave when the timetable said?"</p></div>
     <div class="card c-cyan"><h4>Per timepoint arrival</h4><p class="small mb0">"Was the bus on time along the way?" Delays build up, so later timepoints pull the figure down.</p></div>
   </div>
-  <div class="callout note mt"><b>Neither is wrong.</b> Planning's 66.0% is the honest answer to its own question. The fault is the shared name.</div>
+  <div class="callout note mt"><b>Neither is wrong.</b> The fault is the shared name.</div>
   <aside class="notes"><p>Ask: which question does the operations director need answered every Sunday? Usually the trip-level one for reliability at the start, read beside the cancellation rate. Keep the debate short; Session 2 resolves it by giving each definition its own name.</p></aside>
-</section>
-
-<section class="slide" id="cost-of-disagreement" data-lo="LO1">
-  <div class="kicker">Why it matters</div>
-  <h2>A disputed number spends the meeting on the number, not the decision</h2>
-  <ul class="bullets">
-    <li>Three figures invite each team to <b>quote the one that suits it</b></li>
-    <li>Every new report adds a definition nobody wrote down</li>
-    <li>An agent asked "what was on-time performance?" will pick one, and <b>not say which</b></li>
-    <li>The fix is not a fourth report: it is one catalogue, one owner per metric</li>
-  </ul>
-  <aside class="notes"><p>The agent line foreshadows Day 4: a conversational agent has no way to know which of three definitions is meant unless the semantic layer tells it. Ask whether anyone has seen a meeting go this way.</p></aside>
 </section>
 
 <section class="slide" id="diagnosis-table" data-lo="LO1">
@@ -164,7 +152,7 @@ uv run jupyter lab</code></pre>
     <tr><td>Operations 80.7% vs planning 66.0%</td><td>grain (trips vs timepoint arrivals)</td></tr>
     <tr><td>Operations 80.7% vs board 58.4%</td><td>point measured, tolerance, cancelled trips, period</td></tr>
   </table>
-  <p class="small mt-s">This table, with the walk behind it, is the evidence for the first course outcome.</p>
+  
   <aside class="notes"><p>The diagnosis is short on purpose: one cause per difference, in the vocabulary of the four places. It is not a judgement of which report is better. That recommendation belongs in Session 2, as a catalogue entry.</p></aside>
 </section>
 
@@ -172,14 +160,14 @@ uv run jupyter lab</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>Why is the planning figure lower?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">Operations reports 80.7% and planning 66.0% for the same September, on the same warehouse, both with a tolerance of one minute early to five late. What explains most of the gap?</p>
+    <p class="lead">Operations reports 80.7% and planning 66.0% for the same September and warehouse, with the same tolerance. What explains most of the gap?</p>
     <div class="opts">
       <div class="opt" data-why="Assumes a disagreement is a data fault; both queries read the same rows">Planning reads a stale copy of the data</div>
       <div class="opt" data-ok>Planning counts every timepoint arrival, where delays have built up</div>
       <div class="opt" data-why="The planning rule never mentions cancelled trips; a cancelled trip has no arrivals to count">Planning counts cancelled trips as late</div>
       <div class="opt" data-why="Both reports use the calendar month of September">Planning reports a Hijri month</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Planning's unit is the timepoint arrival, not the trip. Later timepoints carry the delay built up along the route, so the share falls. One rule, the grain, explains the whole gap.</div>
+    <div class="callout tip why"><b>Why.</b> Planning counts timepoint arrivals, not trips. Later timepoints carry the delay built up along the route. The grain explains the gap.</div>
   </div>
   <aside class="notes"><p>Answer: B. If many choose the stale copy, return to the rules slide: the same warehouse, so look at the rule first. If many choose cancelled trips, point out that is the board's rule.</p></aside>
 </section>
@@ -216,7 +204,7 @@ uv run jupyter lab</code></pre>
     <div class="arrow">→</div>
     <div class="step c-purple"><b>Card</b>one card seen in the period</div>
   </div>
-  <div class="callout warn mt"><b>The trap.</b> Each step to the right is distinct within its period, so it is no longer additive: card-days add across days, cards do not.</div>
+  <div class="callout warn mt"><b>The trap.</b> Card-days add across days; cards do not.</div>
   <aside class="notes"><p>The 60-minute transfer window is Wadi Noor's fare rule (a transfer within 60 minutes is free), so the journey definition borrows it. A different window is a different metric, with a different name. Session 3 shows the non-additivity with numbers.</p></aside>
 </section>
 
@@ -237,7 +225,7 @@ uv run jupyter lab</code></pre>
       <li><b>Limits</b>: what it must not be used for</li>
     </ol>
   </div>
-  <div class="callout tip mt"><b>The test.</b> Give it to a colleague: if they compute your number without asking you anything, it is a definition.</div>
+  <div class="callout tip mt"><b>The test.</b> A colleague computes your number without asking you anything.</div>
   <aside class="notes"><p>The catalogue template in the labs has these eight parts plus the table the formula runs on. The peer checklist, W.lint(), checks that each part is present and has the right shape; the colleague checks that it means what it says. Both are needed for the LO2 evidence.</p></aside>
 </section>
 
@@ -263,10 +251,10 @@ uv run jupyter lab</code></pre>
   <ul class="bullets">
     <li>The <b>owner</b> answers questions about the definition and approves changes</li>
     <li>A change that moves the number is announced, dated and versioned</li>
-    <li>A second meaning is a <b>second metric</b> with its own name and owner</li>
-    <li>The board's measure stays, renamed <code>terminal_on_time_rate</code>, owned by the strategy and finance analyst</li>
+    <li>A second meaning is a <b>second metric</b> with its own name</li>
+    <li>The board's measure stays as <code>terminal_on_time_rate</code></li>
   </ul>
-  <aside class="notes"><p>This is how the three figures are resolved without anyone losing: on_time_rate (control centre), timepoint_on_time_rate (network planning) and terminal_on_time_rate (strategy and finance) are three metrics with three names. The dashboard and the agent use the names. The change log itself (pull requests on metric files, review in continuous integration) is DS-408's subject; here it is a dated line in the catalogue.</p></aside>
+  <aside class="notes"><p>This is how the three figures are resolved without anyone losing: on_time_rate (control centre), timepoint_on_time_rate (network planning) and terminal_on_time_rate (strategy and finance) are three metrics with three names. The dashboard and the agent use the names. A full change process (pull requests on metric files, review in continuous integration) is beyond this course; here a change is a dated line in the catalogue.</p></aside>
 </section>
 
 <section class="slide" id="reconcile-to-source" data-lo="LO2">
@@ -277,9 +265,9 @@ uv run jupyter lab</code></pre>
     got = W.measure(con, d, *WEEK)
     W.check(got == counts[d["name"]], d["name"])</code></pre>
     <ul class="bullets small">
-      <li>Run the formula on the table the definition names, for the period</li>
-      <li>Compare with the count taken directly from the source</li>
-      <li>Add a sum test: <b>taps by route plus taps without a route equal all taps</b></li>
+      <li>Run the formula as written, for the period</li>
+      <li>Compare with a count taken directly from the source</li>
+      <li>Sum test: <b>taps by route plus taps without a route equal all taps</b></li>
     </ul>
   </div>
   <aside class="notes"><p>The sum test matters on Day 3: in October some taps have no route, and a definition that silently drops them under-reports. "Taps without a route are counted" is written in the filters line of the taps definition for exactly that reason.</p></aside>
@@ -292,28 +280,66 @@ uv run jupyter lab</code></pre>
     <ul class="bullets small">
       <li><code>card_id</code> is pseudonymous personal data: <b>Restricted</b></li>
       <li>Counting distinct cards is allowed; listing them is not</li>
-      <li>The PDPL limits personal data to the minimum the purpose needs</li>
-      <li>Counts of cards are not shown below 10</li>
+      <li>The PDPL limits personal data to what the purpose needs</li>
     </ul>
     <div class="card c-purple"><h4>Four levels</h4><p class="small mb0">The NDMO Data Classification Policy has four: Top Secret, Secret, Restricted, Public. Label every field the catalogue uses.</p></div>
   </div>
   <aside class="notes"><p>The data governance officer owns the classification register. Which level a field gets is the organisation's decision under the policy; the course labels card numbers and complaint text Restricted as a working example. Sources: Personal Data Protection Law (personal data limited to the minimum necessary for the purpose); NDMO Data Classification Policy (the four levels).</p></aside>
 </section>
 
+<section class="slide" id="fare-two-figures" data-lo="LO2">
+  <div class="kicker">Money has the same problem</div>
+  <h2>September single-trip fares: SAR 181,563 gross, SAR 131,094 net</h2>
+  <div class="bars">
+    <div class="row"><span>Every tap at the adult fare (gross)</span><div class="bar c-teal" style="--w:100%"></div><span class="val">181,563</span></div>
+    <div class="row"><span>After concession fares</span><div class="bar c-cyan" style="--w:80.0%"></div><span class="val">145,322</span></div>
+    <div class="row"><span>After free transfers (net, charged)</span><div class="bar c-coral" style="--w:72.2%"></div><span class="val">131,094</span></div>
+  </div>
+  <p class="small mt-s">60,521 single-trip taps, 1 to 30 September 2026, in SAR. From the look-at cell of Lab 1.2.</p>
+  <aside class="notes"><p>Two reports call this "single-trip fare revenue". Finance books the net figure: what riders were charged. The concessions office claims compensation on the gross figure: the value of the same taps at the full adult fare of SAR 3. The walk: concession fares take off SAR 36,241.5 (students pay half; seniors and people with disability ride free), free transfers within 60 minutes take off SAR 14,227.5. Pass sales, SAR 1,002,500 in September, are a third figure: sold, not tapped. Ask the room which figure belongs in the board pack: both, under two names, each with its deductions.</p></aside>
+</section>
+
+<section class="slide" id="gross-net-deductions" data-lo="LO2">
+  <div class="kicker">Gross and net</div>
+  <h2>Gross is before deductions, net is after: the definition lists each deduction</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>gross_fare_value</h4><p class="small mb0">Every tap at the adult fare: "what would these taps pay at full fare?"</p></div>
+    <div class="card c-coral"><h4>net_fare_revenue</h4><p class="small mb0">The fare charged: "what did riders pay?" Concessions and free transfers are taken off.</p></div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> "Revenue" that does not say gross or net is two numbers.</div>
+  <aside class="notes"><p>Ask for other gross and net pairs from the room's work: sales before and after returns, salaries before and after deductions, visits before and after removing duplicates. Each deduction is a filter or a term of the formula, so it belongs in the definition, in the same way as the cancelled-trip rule of Session 1.</p></aside>
+</section>
+
 <section class="slide" id="checkpoint-2" data-lo="LO2">
   <div class="kicker">Checkpoint</div>
   <h2>Which definition can a colleague compute without asking?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">Four drafts of "weekly riders". Which one could the data platform lead compute for any week and get the number you would get?</p>
+    <p class="lead">Four drafts of "weekly riders". Which one gives a colleague your number for any week?</p>
     <div class="opts">
       <div class="opt" data-why="Names a table but not the week: Sunday or Monday start, service date or tap time">Distinct cards in fct_boarding per week</div>
       <div class="opt" data-why="A formula without a grain or a period: which rows, which dates?">COUNT(DISTINCT card_id)</div>
       <div class="opt" data-why="Names the purpose, not the computation: two analysts would write two queries">Riders who used the network last week, owned by planning</div>
       <div class="opt" data-ok>COUNT(DISTINCT card_id) on fct_boarding, by service_date, weeks Sunday to Saturday</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Only the last states the formula, the table that sets the grain, the date that places a tap in a week, and the week's first day. It still needs an owner and limits to enter the catalogue.</div>
+    <div class="callout tip why"><b>Why.</b> Only the last states the formula, the table that sets the grain, the date that places a tap in a week, and the week's first day.</div>
   </div>
   <aside class="notes"><p>Answer: D. Wrong choices each miss a part of the eight: the time logic, the grain and period, or the formula. If the room picks A, ask "which week?" and show that ISO weeks start on Monday.</p></aside>
+</section>
+
+<section class="slide" id="check-net-gross" data-lo="LO2">
+  <div class="kicker">Checkpoint</div>
+  <h2>Why do the two fare figures differ?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">October had 58,400 single-trip taps. Finance reports SAR 124,700 of fare revenue; the concessions office reports SAR 175,200 for the same taps. The adult fare is SAR 3. What explains the gap?</p>
+    <div class="opts">
+      <div class="opt" data-why="Pass sales are sold, not tapped; adding them would make finance's figure larger, not smaller">Finance left out the revenue from pass sales</div>
+      <div class="opt" data-why="A double count would not give exactly the taps times the adult fare">The concessions office counted transfers twice</div>
+      <div class="opt" data-ok>The concessions office values every tap at the adult fare: it is gross</div>
+      <div class="opt" data-why="Both figures cover the same taps, so the period cannot explain the gap">The two offices used different months</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> 58,400 × SAR 3 = SAR 175,200: every tap at full fare, before deductions. Finance's figure is net.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. The arithmetic is the clue: when a figure equals the count times the full price, it is a gross value. Ask what the two definitions should be called in the catalogue.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-2" data-auto="lab" data-lab="1.2">
@@ -336,7 +362,7 @@ uv run jupyter lab</code></pre>
     </table>
     <div class="stack">
       <div class="stat"><div class="big">71.7%</div><div class="lbl">mean of the three route rates</div></div>
-      <div class="card c-coral flat"><h4>Not the network</h4><p class="small mb0">The mean gives route B's ten trips the weight of route A's hundred.</p></div>
+      <div class="card c-coral flat"><h4>Not the network</h4><p class="small mb0">It gives route B's 10 trips the weight of route A's 100.</p></div>
     </div>
   </div>
   <aside class="notes"><p>The toy example of Lab 1.3; participants compute it by hand first. On the real September network the gap is smaller: 80.7% as a ratio of sums against 79.9% as a mean of the twelve route rates, because routes are closer in size. The rule does not change with the size of the gap.</p></aside>
@@ -348,8 +374,8 @@ uv run jupyter lab</code></pre>
   <ul class="bullets">
     <li>Network performance: <b>ratio of sums</b>, each trip counted once</li>
     <li>The typical route: <b>mean of route ratios</b>, each route counted once</li>
-    <li>Both are legitimate; they are <b>two metrics</b> with two names</li>
-    <li>A dashboard that averages a column of percentages has chosen the second without saying so</li>
+    <li>Both are legitimate: <b>two metrics</b>, two names</li>
+    <li>Averaging a column of percentages chooses the second without saying so</li>
   </ul>
   <aside class="notes"><p>The last bullet is the common way this goes wrong: an export of route rates, then AVERAGE in a spreadsheet. Ask participants to name a report at their own workplace that averages percentages.</p></aside>
 </section>
@@ -378,9 +404,9 @@ uv run jupyter lab</code></pre>
   <h2>Flows add over time; snapshots do not</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>Flow</h4><p class="small mb0">Taps, trips, complaints: events in a period. A month is the sum of its days.</p></div>
-    <div class="card c-coral"><h4>Snapshot</h4><p class="small mb0">Active passes, buses in service, open complaints: a state on a date. A month is a chosen day, or an average of days, never a sum.</p></div>
+    <div class="card c-coral"><h4>Snapshot</h4><p class="small mb0">Active passes, open complaints: a state on a date. A month is a chosen day or a mean of days, never a sum.</p></div>
   </div>
-  <div class="callout warn mt"><b>State the rule.</b> A snapshot metric's time logic names the day it is taken: the last day of the period, or the mean of daily values.</div>
+  <div class="callout warn mt"><b>State the rule.</b> The time logic of a snapshot names the day it is taken.</div>
   <aside class="notes"><p>The capstone's fares area has a snapshot: active 30-day passes on a date. Participants will meet it there. Ask for one more snapshot from the room's own work: headcount, open tickets, stock on hand.</p></aside>
 </section>
 
@@ -401,15 +427,15 @@ uv run jupyter lab</code></pre>
   <div class="kicker">Testing a metric</div>
   <h2>Test a metric on an example you computed by hand, then on the source</h2>
   <div class="flow">
-    <div class="step c-teal"><b>1 · By hand</b>a toy of three routes, with fractions on paper</div>
+    <div class="step c-teal"><b>1 · By hand</b>a toy of three routes, on paper</div>
     <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Same rows</b>the toy as a table the function can read</div>
+    <div class="step c-cyan"><b>2 · Same rows</b>the toy as a table</div>
     <div class="arrow">→</div>
-    <div class="step c-coral"><b>3 · Equal</b>the function returns the hand value exactly</div>
+    <div class="step c-coral"><b>3 · Equal</b>the function returns the hand value</div>
     <div class="arrow">→</div>
-    <div class="step c-purple"><b>4 · Network</b>the function on September, against a reference</div>
+    <div class="step c-purple"><b>4 · Network</b>September, against a reference</div>
   </div>
-  <div class="callout tip mt"><b>Also test what it must not equal.</b> The toy's ratio of sums must differ from its mean of ratios: a test that would pass with the wrong formula proves nothing.</div>
+  <div class="callout tip mt"><b>Also test what it must not equal.</b> A test that would pass with the wrong formula proves nothing.</div>
   <aside class="notes"><p>This is the shape of every test in the course, and the shape of the 25 test queries of Day 2. Lab 1.3 passes a table name to the function so the same code runs on toy_trip and fct_trip.</p></aside>
 </section>
 
@@ -417,14 +443,14 @@ uv run jupyter lab</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>How many cards travelled in September?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">A dashboard shows distinct cards per week. A manager wants the September total for a funding bid. What do you give?</p>
+    <p class="lead">A dashboard shows distinct cards per week. A manager wants the September total. What do you give?</p>
     <div class="opts">
       <div class="opt" data-ok>A new distinct count over all of September's service dates</div>
       <div class="opt" data-why="Distinct counts are not additive: cards that travel every week are counted again each week">The sum of the weekly figures</div>
       <div class="opt" data-why="An average of weeks is a typical week, not a month; it undercounts cards seen in only some weeks">The average of the weekly figures</div>
       <div class="opt" data-why="The largest week still misses cards that travelled only in other weeks">The largest weekly figure</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A distinct count is computed again over the period asked for. In Lab 1.3 the four weeks summed to 38,764 cards, the distinct count over the same four weeks was 22,962.</div>
+    <div class="callout tip why"><b>Why.</b> A distinct count is computed again over the period: in Lab 1.3 four weeks summed to 38,764 cards, but only 22,962 were distinct.</div>
   </div>
   <aside class="notes"><p>Answer: A. Remind the room that "cards" is still not "people": the bid should say so, using the limits line of the definition.</p></aside>
 </section>
@@ -448,7 +474,7 @@ uv run jupyter lab</code></pre>
     <div class="arrow">×</div>
     <div class="step c-coral"><b>Demand</b>taps per departed trip</div>
   </div>
-  <div class="callout note mt"><b>Guardrail.</b> Complaints per 10,000 taps: it watches for harm a driver could do, such as crowding more riders onto each bus.</div>
+  <div class="callout note mt"><b>Guardrail.</b> Complaints per 10,000 taps watch for harm, such as crowding.</div>
   <aside class="notes"><p>Check the algebra with the room: scheduled trips times one minus the cancellation rate is the departed trips; times taps per departed trip is the taps. A tree whose nodes do not combine back to the goal is only a list of related numbers. Each node is a catalogue metric.</p></aside>
 </section>
 
@@ -456,10 +482,10 @@ uv run jupyter lab</code></pre>
   <div class="kicker">Two kinds of tree</div>
   <h2>Multiply for rates and volumes, add for segments</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Multiplicative</h4><p class="small mb0">Taps = trips × (1 − cancelled) × taps per trip. Changes combine as products; log changes add.</p></div>
-    <div class="card c-cyan"><h4>Additive</h4><p class="small mb0">Taps = North + Central + East. Each segment's change adds to the total; Day 3 drills down this way.</p></div>
+    <div class="card c-teal"><h4>Multiplicative</h4><p class="small mb0">Taps = trips × (1 − cancelled) × taps per trip. Log changes add.</p></div>
+    <div class="card c-cyan"><h4>Additive</h4><p class="small mb0">Taps = North + Central + East. Day 3 drills down this way.</p></div>
   </div>
-  <div class="callout tip mt"><b>Use both.</b> Multiply to find which driver moved; add to find where it moved.</div>
+  <div class="callout tip mt"><b>Use both.</b> Multiply to find which driver moved; add to find where.</div>
   <aside class="notes"><p>The anomaly lab on Day 3 uses the additive form: the drop in weekly ridership is split by depot, then route, then day. The multiplicative form is today's lab.</p></aside>
 </section>
 
@@ -494,11 +520,27 @@ uv run jupyter lab</code></pre>
   <h2>A tree misleads when its drivers overlap or do not reconcile</h2>
   <ul class="bullets">
     <li>Two drivers that count the same thing double its effect</li>
-    <li>A driver measured at another grain or period breaks the product</li>
+    <li>A driver at another grain or period breaks the product</li>
     <li>A driver nobody owns is a number nobody acts on</li>
-    <li>A tree with no guardrail rewards crowding, skipping stops or cutting short trips</li>
+    <li>Without a guardrail, a tree rewards crowding or cut-short trips</li>
   </ul>
   <aside class="notes"><p>Reconciliation is the test: multiply back and compare with the goal, every week. Lab 1.4 checks it to a millionth of a tap. If a team proposes a driver "on-time rate", ask how it multiplies into taps: it does not, so it belongs beside the tree as a guardrail or a separate goal.</p></aside>
+</section>
+
+<section class="slide" id="agree-with-domain" data-lo="LO2">
+  <div class="kicker">Agreeing a KPI</div>
+  <h2>A KPI is agreed with the team that runs the service, then published</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>1 · Draft</b>the analyst writes the eight parts</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>2 · Domain review</b>the control centre tests the rule against how buses run</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>3 · Agree</b>the owner signs; a disagreement becomes two metrics</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>4 · Register</b>who agreed, when, next review</div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> A KPI the analyst publishes alone becomes a fourth on-time figure.</div>
+  <aside class="notes"><p>The domain team knows what the data does not say: a bus held at a timepoint to meet a connection, a diversion that makes a trip partial, a depot that logs cancellations late. Those facts change the rule, so they come before publication, not after the first complaint. Ask the room who would sign "trip on time" at their own organisation.</p></aside>
 </section>
 
 <section class="slide" id="nbia-kpis" data-lo="LO2">
@@ -507,10 +549,10 @@ uv run jupyter lab</code></pre>
   <div class="cols cols-2">
     <ul class="bullets small">
       <li>The Business Intelligence and Analytics domain has <b>5 controls</b> and <b>10 specifications</b></li>
-      <li>It asks for a plan, prioritised use cases, validation of their outcomes, KPIs and a register</li>
-      <li>A governed catalogue is the register of what each number means</li>
+      <li>It asks for prioritised use cases, validated outcomes, KPIs and a register</li>
+      <li>The governed catalogue is that register</li>
     </ul>
-    <div class="card c-teal"><h4>For this course</h4><p class="small mb0">Each dashboard is a use case: validate it, and record the metrics it shows with their owners.</p></div>
+    <div class="card c-teal"><h4>For this course</h4><p class="small mb0">Each dashboard is a use case: validate it and record its metrics with their owners.</p></div>
   </div>
   <aside class="notes"><p>Sources: NDMO Data Management and Personal Data Protection Standards, Business Intelligence and Analytics domain (controls BIA.1 to BIA.5). Do not quote clause wording; say what it asks in plain words, as on the slide.</p></aside>
 </section>
@@ -519,16 +561,32 @@ uv run jupyter lab</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>Which driver belongs in the tree?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">The tree is taps = scheduled trips × (1 − cancellation rate) × taps per departed trip. A colleague proposes adding "on-time rate" as a fourth driver. What do you say?</p>
+    <p class="lead">Taps = scheduled trips × (1 − cancellation rate) × taps per departed trip. A colleague proposes "on-time rate" as a fourth driver. What do you say?</p>
     <div class="opts">
       <div class="opt" data-why="A factor that does not appear in the identity breaks the reconciliation: the product no longer equals taps">Add it: punctuality drives demand</div>
       <div class="opt" data-why="Replacing a factor of the identity with an unrelated rate breaks the product just the same">Replace the cancellation rate with it</div>
       <div class="opt" data-ok>Keep it beside the tree, as a guardrail or its own goal</div>
       <div class="opt" data-why="Punctuality matters to riders; leaving it out of the review entirely loses it">Leave it out of the review</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The drivers of a multiplicative tree must multiply back to the goal. On-time rate does not appear in the identity, so it would break the reconciliation. It can still be watched beside the tree.</div>
+    <div class="callout tip why"><b>Why.</b> The drivers must multiply back to the goal. On-time rate is not in the identity, so it would break the reconciliation.</div>
   </div>
   <aside class="notes"><p>Answer: C. Some participants will argue punctuality causes demand. Agree, and point out that a causal link is a hypothesis to test, not a factor of an identity.</p></aside>
+</section>
+
+<section class="slide" id="check-kpi-agreed" data-lo="LO2">
+  <div class="kicker">Checkpoint</div>
+  <h2>The control centre objects to your draft. What now?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">Your draft KPI: on time is 1 minute early to 5 late. The control centre says buses on two routes (18% of trips) wait for the train by plan. The dashboard goes live on Sunday. What do you do?</p>
+    <div class="opts">
+      <div class="opt" data-why="Publishing an unagreed rule creates one more disputed figure">Publish the draft and revise it after complaints</div>
+      <div class="opt" data-ok>Agree the rule with the owner, record it, then publish</div>
+      <div class="opt" data-why="A silent filter changes the KPI without anyone agreeing to it">Drop the two routes quietly and publish</div>
+      <div class="opt" data-why="Two figures under one name are the problem of Session 1 again">Publish both rules under one name</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The domain team knows how the service runs; the owner decides what the KPI means. The agreed, dated version goes into the catalogue first.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. If Sunday cannot be met, the dashboard shows the panel with "definition under review" rather than an unagreed figure.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-4" data-auto="lab" data-lab="1.4">
@@ -539,9 +597,9 @@ uv run jupyter lab</code></pre>
   <div class="kicker">Day 1 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Diagnose before you debug</h4><p class="small mb0">Two figures differ in grain, rule, filter or period before they differ by a bug.</p></div>
-    <div class="card c-coral"><h4>One name, one meaning</h4><p class="small mb0">Eight parts and an owner; a second meaning gets a second name.</p></div>
-    <div class="card c-purple"><h4>Ratios and distinct counts</h4><p class="small mb0">Ratio of sums for a network; distinct counts are computed again, never summed.</p></div>
+    <div class="card c-teal"><h4>Diagnose before you debug</h4><p class="small mb0">Grain, rule, filter or period, before a bug.</p></div>
+    <div class="card c-coral"><h4>One name, one meaning</h4><p class="small mb0">Eight parts, agreed with the owner; gross and net are two metrics.</p></div>
+    <div class="card c-purple"><h4>Ratios and distinct counts</h4><p class="small mb0">Ratio of sums; distinct counts are never summed.</p></div>
   </div>
   <aside class="notes"><p>Ask each participant to say which of the three they will use at work next week. The catalogue they built today is the input of Day 2.</p></aside>
 </section>
@@ -549,6 +607,6 @@ uv run jupyter lab</code></pre>
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 2: Model once</h2>
-  <p class="lead">Tomorrow the catalogue becomes a star schema and a semantic model in which each metric is defined once. Finish today's labs if you can; Day 2 starts from the supplied catalogue either way.</p>
+  <p class="lead">Tomorrow the catalogue becomes a star schema and a semantic model. Day 2 starts from the supplied catalogue.</p>
   <aside class="notes"><p>Nothing to install. Participants who did not finish Lab 1.2 lose nothing: labs/data/catalogue/metric_catalogue.yaml is the reference state of Day 2.</p></aside>
 </section>

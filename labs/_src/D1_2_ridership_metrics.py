@@ -181,6 +181,29 @@ for d in defs:
     print(f"{d['name']:14s} label_ar: {d.get('label_ar', '(not yet)')} | catalogue: {catalogue[d['name']]['label_ar']}")
 
 # %% [markdown]
+# ## 🔍 Look at · Two fare figures for one month
+#
+# Money has the same problem as ridership. Finance books the fares riders were charged at the tap (**net**). The
+# concessions office values the same taps at the full adult fare to claim compensation (**gross**). Run the cell and
+# read the walk from one figure to the other: each step is a deduction that a definition must name.
+
+# %%
+fares = W.df(con, """
+    SELECT count(*) AS taps,
+           count(*) * (SELECT single_fare_sar FROM dim_fare_type WHERE fare_type = 'adult') AS gross_sar,
+           sum(t.single_fare_sar) AS after_concessions_sar,
+           sum(b.fare_sar) AS net_sar
+    FROM fct_boarding b JOIN dim_fare_type t USING (fare_type)
+    WHERE b.product = 'single' AND b.service_date BETWEEN DATE '2026-09-01' AND DATE '2026-09-30'""")
+f = fares.iloc[0]
+print(f"single-trip taps in September: {int(f.taps):,}")
+print(f"gross, every tap at the adult fare:  SAR {f.gross_sar:,.1f}")
+print(f"after concession fares:            SAR {f.after_concessions_sar:,.1f}  (concessions SAR {f.gross_sar - f.after_concessions_sar:,.1f})")
+print(f"net, charged at the tap:           SAR {f.net_sar:,.1f}  (free transfers SAR {f.after_concessions_sar - f.net_sar:,.1f})")
+W.check(int(f.taps) == 60521 and round(f.gross_sar, 1) == 181563.0 and round(f.net_sar, 1) == 131094.0,
+        "gross SAR 181,563 and net SAR 131,094 for the same 60,521 taps")
+
+# %% [markdown]
 # ## Checkpoint
 #
 # 1. A director asks for "riders last week". Which of the four numbers answers, and what do you say about it?
