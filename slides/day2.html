@@ -36,7 +36,7 @@
     <div class="arrow">→</div>
     <div class="step c-purple"><b>Every consumer</b>dashboard, notebook, agent</div>
   </div>
-  <aside class="notes"><p>The order of the day: Session 1 the star, Session 2 the history and the calendars, Session 3 the joins that go wrong, Session 4 the model written as an open document. Platform-scale semantic layers across many business areas are DS-408; here it is one area, network performance.</p></aside>
+  <aside class="notes"><p>The order of the day: Session 1 the star, Session 2 the history and the calendars, Session 3 the joins that go wrong, Session 4 the model written as an open document. Platform-scale semantic layers across many business areas are beyond this course; here it is one area, network performance.</p></aside>
 </section>
 
 <section class="slide" id="facts-and-dimensions" data-lo="LO3">
@@ -390,6 +390,32 @@ relationships:
   <aside class="notes"><p>The specification allows a model-scoped metric to read a dataset metric only through AGG(dataset.metric). That rule is how Day 1's ratio-of-sums discipline is enforced by the file itself. Cross-fact ratios such as complaints per 10,000 taps use the same form, and the layer aggregates the two facts separately, as in Session 3.</p></aside>
 </section>
 
+<section class="slide" id="share-and-count" data-lo="LO3">
+  <div class="kicker">Shares and counts</div>
+  <h2>Late-running complaints rose to 40% of all complaints, and their count barely moved</h2>
+  <table class="t small">
+    <tr><th></th><th class="num">May</th><th class="num">June</th></tr>
+    <tr><td>Late-running complaints</td><td class="num">89</td><td class="num">91</td></tr>
+    <tr><td>All complaints</td><td class="num">275</td><td class="num">227</td></tr>
+    <tr class="hl"><td>Share of all complaints</td><td class="num">32.4%</td><td class="num">40.1%</td></tr>
+    <tr><td>Per 10,000 taps</td><td class="num">10.95</td><td class="num">9.90</td></tr>
+  </table>
+  <p class="small mt-s">The share rose because complaints about crowding and accessibility fell. From the look-at cell of Lab 2.4.</p>
+  <aside class="notes"><p>Ask the room to write a one-line title for this table before you say anything. Most write "late running is getting worse". Then read the three rows: the count is flat (89 to 91), the share rose 7.7 points, and the rate per 10,000 taps fell, because June carried more riders. Three honest sentences, three different questions. Taps: 81,254 in May, 91,926 in June.</p></aside>
+</section>
+
+<section class="slide" id="share-needs-its-whole" data-lo="LO3">
+  <div class="kicker">A share is a ratio</div>
+  <h2>A share answers "which part of the whole?": define its whole and show the count beside it</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Count</h4><p class="small mb0">"How many?" The work that reaches the complaints team.</p></div>
+    <div class="card c-cyan"><h4>Share</h4><p class="small mb0">"Which part of the whole?" It moves when any other part moves.</p></div>
+    <div class="card c-coral"><h4>Rate</h4><p class="small mb0">"How often per rider?" It divides by the exposure, here taps.</p></div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> A share can rise because the rest fell. In the model a share is a model metric, AGG(part) / AGG(whole), and its panel shows the count too.</div>
+  <aside class="notes"><p>The share is a ratio of sums like on_time_rate: the part and the whole are both governed counts, aggregated first. The limits line of its definition says "read with the count". Ask which of the three a depot manager needs to staff the complaints desk (the count) and which a board member needs to compare months with different ridership (the rate).</p></aside>
+</section>
+
 <section class="slide" id="compiled-sql" data-lo="LO3">
   <div class="kicker">What the layer generates</div>
   <h2>One request, compiled to the SQL of Session 3</h2>
@@ -420,7 +446,7 @@ relationships:
       <li>Ossie defines no access rules: <b>every consumer must enforce them again</b></li>
     </ul>
   </div>
-  <aside class="notes"><p>The specification says plainly that non-portable extensions are vendor state Ossie carries and does not interpret. That is a design fact worth stating to a governance officer: moving a model between tools can silently drop its access rules. Access across many roles and areas is DS-408; here there are two roles. Source: Ossie core spec, "Non-portable Extensions".</p></aside>
+  <aside class="notes"><p>The specification says plainly that non-portable extensions are vendor state Ossie carries and does not interpret. That is a design fact worth stating to a governance officer: moving a model between tools can silently drop its access rules. Access across many roles and areas is beyond this course; here there are two roles. Source: Ossie core spec, "Non-portable Extensions".</p></aside>
 </section>
 
 <section class="slide" id="test-queries" data-lo="LO3">
@@ -449,6 +475,22 @@ relationships:
     <div class="callout tip why"><b>Why.</b> It reuses the two governed counts and divides after aggregating, so it is a ratio of sums for any grouping, written once.</div>
   </div>
   <aside class="notes"><p>Answer: D. Option A gives the right number for this particular metric and is a fair discussion point; the reason to prefer D is that the same pattern serves every ratio and keeps the parts governed.</p></aside>
+</section>
+
+<section class="slide" id="check-share-count" data-lo="LO3">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which title can the panel carry?</h2>
+  <div class="quiz" data-type="single" data-lo="LO3">
+    <p class="lead">A panel says "Card complaints up in June". Card complaints were 41 of 275 in May (14.9%) and 38 of 227 in June (16.7%). Which title is honest?</p>
+    <div class="opts">
+      <div class="opt" data-why="Reads a rise in the share as more complaints, when the count fell">One complaint in six is now about cards: card problems are growing</div>
+      <div class="opt" data-why="Treats the relative change of a share as a change in the number of complaints">Card complaints rose 12% from May to June</div>
+      <div class="opt" data-ok>Card complaints fell from 41 to 38; their share rose as all complaints fell</div>
+      <div class="opt" data-why="Different totals are the reason to name the whole, not a reason to say nothing">No title is possible because the two months had different totals</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The count fell by 3, while the whole fell from 275 to 227, so the share rose from 14.9% to 16.7%. The title states both.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. The figures are real, from the same look-at cell. If many choose B, write 16.7 / 14.9 = 1.12 on the board and ask what the 12% is a change of.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-4" data-auto="lab" data-lab="2.4">

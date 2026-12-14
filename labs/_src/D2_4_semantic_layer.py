@@ -179,6 +179,29 @@ except S.AccessDenied as e:
     print("refused:", e)
 
 # %% [markdown]
+# ## 🔍 Look at · A share, a count and a rate
+#
+# A share is a ratio: its whole is part of its definition. Compare late-running and card complaints in May and June
+# three ways: the count, the share of all complaints, and the rate per 10,000 taps.
+
+# %%
+share = W.df(con, """
+    WITH c AS (SELECT strftime(received_date, '%Y-%m') AS month, category, count(*) AS n
+               FROM fct_complaint WHERE received_date BETWEEN DATE '2026-05-01' AND DATE '2026-06-30' GROUP BY ALL),
+         t AS (SELECT strftime(service_date, '%Y-%m') AS month, count(*) AS taps
+               FROM fct_boarding WHERE service_date BETWEEN DATE '2026-05-01' AND DATE '2026-06-30' GROUP BY 1)
+    SELECT c.month, c.category, c.n AS complaints, sum(c.n) OVER (PARTITION BY c.month) AS all_complaints, t.taps
+    FROM c JOIN t USING (month)""")
+share["share"] = share.complaints / share.all_complaints
+share["per_10k_taps"] = 10000 * share.complaints / share.taps
+look = share[share.category.isin(["late", "card"])].sort_values(["category", "month"]).reset_index(drop=True)
+W.show(look.round(4))
+late = look[look.category == "late"].set_index("month")
+W.check(list(late.complaints) == [89, 91] and late.share.iloc[1] > late.share.iloc[0]
+        and late.per_10k_taps.iloc[1] < late.per_10k_taps.iloc[0],
+        "late running: the count is flat, the share rose, the rate per 10,000 taps fell")
+
+# %% [markdown]
 # ## Checkpoint
 #
 # 1. Why is `unique_cards` a dataset-scoped metric and `on_time_rate` a model-scoped one?
