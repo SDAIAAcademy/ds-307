@@ -81,22 +81,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Three on-time figures | [`D1_1_three_on_time.ipynb`](labs/D1_1_three_on_time.ipynb) |
-| 1.2 | Day 1 · Session 2 | Four ridership definitions | [`D1_2_ridership_metrics.ipynb`](labs/D1_2_ridership_metrics.ipynb) |
-| 1.3 | Day 1 · Session 3 | Two ratio metrics, tested | [`D1_3_ratio_metrics.ipynb`](labs/D1_3_ratio_metrics.ipynb) |
-| 1.4 | Day 1 · Session 4 | A network metric tree | [`D1_4_metric_tree.ipynb`](labs/D1_4_metric_tree.ipynb) |
-| 2.1 | Day 2 · Session 1 | Facts, dimensions and their grain | [`D2_1_star_schema.ipynb`](labs/D2_1_star_schema.ipynb) |
-| 2.2 | Day 2 · Session 2 | A re-routed line and two calendars | [`D2_2_route_history.ipynb`](labs/D2_2_route_history.ipynb) |
-| 2.3 | Day 2 · Session 3 | The double-counting join | [`D2_3_fan_out.ipynb`](labs/D2_3_fan_out.ipynb) |
-| 2.4 | Day 2 · Session 4 | Five metrics in the semantic layer | [`D2_4_semantic_layer.ipynb`](labs/D2_4_semantic_layer.ipynb) |
-| 3.1 | Day 3 · Session 1 | A wireframe from the brief | [`D3_1_wireframe.ipynb`](labs/D3_1_wireframe.ipynb) |
-| 3.2 | Day 3 · Session 2 | Three bilingual panels | [`D3_2_bilingual_panels.ipynb`](labs/D3_2_bilingual_panels.ipynb) |
-| 3.3 | Day 3 · Session 3 | Under three seconds | [`D3_3_load_time.ipynb`](labs/D3_3_load_time.ipynb) |
-| 3.4 | Day 3 · Session 4 | The October ridership drop | [`D3_4_ridership_drop.ipynb`](labs/D3_4_ridership_drop.ipynb) |
-| 4.1 | Day 4 · Session 1 | Ten questions, raw schema | [`D4_1_agent_raw.ipynb`](labs/D4_1_agent_raw.ipynb) |
-| 4.2 | Day 4 · Session 2 | Ten certified answers | [`D4_2_certified_answers.ipynb`](labs/D4_2_certified_answers.ipynb) |
-| 4.3 | Day 4 · Session 3 | Forty questions, two configurations | [`D4_3_score_configs.ipynb`](labs/D4_3_score_configs.ipynb) |
-| 4.4 | Day 4 · Session 4 | The go or no-go memo | [`D4_4_go_no_go.ipynb`](labs/D4_4_go_no_go.ipynb) |
+| 1.1 | Day 1 · Session 1 | Three on-time figures | [`D1_1_three_on_time.ipynb`](labs/D1_1_three_on_time.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_1_three_on_time.ipynb) |
+| 1.2 | Day 1 · Session 2 | Four ridership definitions | [`D1_2_ridership_metrics.ipynb`](labs/D1_2_ridership_metrics.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_2_ridership_metrics.ipynb) |
+| 1.3 | Day 1 · Session 3 | Two ratio metrics, tested | [`D1_3_ratio_metrics.ipynb`](labs/D1_3_ratio_metrics.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_3_ratio_metrics.ipynb) |
+| 1.4 | Day 1 · Session 4 | A network metric tree | [`D1_4_metric_tree.ipynb`](labs/D1_4_metric_tree.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_4_metric_tree.ipynb) |
+| 2.1 | Day 2 · Session 1 | Facts, dimensions and their grain | [`D2_1_star_schema.ipynb`](labs/D2_1_star_schema.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_1_star_schema.ipynb) |
+| 2.2 | Day 2 · Session 2 | A re-routed line and two calendars | [`D2_2_route_history.ipynb`](labs/D2_2_route_history.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_2_route_history.ipynb) |
+| 2.3 | Day 2 · Session 3 | The double-counting join | [`D2_3_fan_out.ipynb`](labs/D2_3_fan_out.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_3_fan_out.ipynb) |
+| 2.4 | Day 2 · Session 4 | Five metrics in the semantic layer | [`D2_4_semantic_layer.ipynb`](labs/D2_4_semantic_layer.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_4_semantic_layer.ipynb) |
+| 3.1 | Day 3 · Session 1 | A wireframe from the brief | [`D3_1_wireframe.ipynb`](labs/D3_1_wireframe.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_1_wireframe.ipynb) |
+| 3.2 | Day 3 · Session 2 | Three bilingual panels | [`D3_2_bilingual_panels.ipynb`](labs/D3_2_bilingual_panels.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_2_bilingual_panels.ipynb) |
+| 3.3 | Day 3 · Session 3 | Under three seconds | [`D3_3_load_time.ipynb`](labs/D3_3_load_time.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_3_load_time.ipynb) |
+| 3.4 | Day 3 · Session 4 | The October ridership drop | [`D3_4_ridership_drop.ipynb`](labs/D3_4_ridership_drop.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_4_ridership_drop.ipynb) |
+| 4.1 | Day 4 · Session 1 | Ten questions, raw schema | [`D4_1_agent_raw.ipynb`](labs/D4_1_agent_raw.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_1_agent_raw.ipynb) |
+| 4.2 | Day 4 · Session 2 | Ten certified answers | [`D4_2_certified_answers.ipynb`](labs/D4_2_certified_answers.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_2_certified_answers.ipynb) |
+| 4.3 | Day 4 · Session 3 | Forty questions, two configurations | [`D4_3_score_configs.ipynb`](labs/D4_3_score_configs.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_3_score_configs.ipynb) |
+| 4.4 | Day 4 · Session 4 | The go or no-go memo | [`D4_4_go_no_go.ipynb`](labs/D4_4_go_no_go.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_4_go_no_go.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
