@@ -1,5 +1,9 @@
 # Changes
 
+## 2027.2.1 (2026-12-15)
+
+- Notes: `guardrail-and-owners` (day 1) points to DS-310 for designing guardrails against gaming.
+
 ## 2027.2.0 (2026-12-14)
 
 - Case names (rule: no invented proper names for case organisations, no real places): the case organisation is now "a public city bus operator" (Arabic «مشغّل عام للنقل بالحافلات»), the agent under test is "the agent", and the routes that carried real district names are coded ("District D-01 Feeder" to "District D-04 Loop", R07 now reaches "the hospital in district D-03"). The helper modules are now `transit*.py`, the environment variables `TRANSIT_*`, and the semantic model file is `data/semantic/bus_network.yaml`. The warehouse was regenerated from the same seed: every value is unchanged, only the route names.
