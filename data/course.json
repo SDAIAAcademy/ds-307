@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.0.4",
   "build": {
-    "at": "2026-12-15T07:48:18Z",
-    "version": "2027.2.0",
-    "commit": "196dcee"
+    "at": "2026-12-15T11:40:45Z",
+    "version": "2027.2.1",
+    "commit": "7cacafb"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-307",
     "code": "DS-307",
-    "version": "2027.2.0",
+    "version": "2027.2.1",
     "title": "Metrics, Semantic Models and Dashboards",
     "tagline": "Define each number once, model it, show it to the person who decides, and test the agent that answers questions about it",
     "description": "Participants take over performance reporting for a fictional city bus operator (the case organisation) whose three reports give three different on-time figures. On a synthetic warehouse of trips, boardings and routes they write governed metric definitions, build a semantic model that defines each metric once, design a dashboard for one decision within a load-time budget, trace an anomaly to its source, and test a conversational analytics agent on certified questions with and without the semantic layer. Platform-scale semantic layer design is DS-408.",
