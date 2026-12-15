@@ -141,7 +141,7 @@ Lab 3.1 · 25 min
 
 Turn the operations director's brief into a wireframe specification of at most six panels, each with its question, metric, comparison and owner, and run the brief checker.
 
-[D3_1_wireframe.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_1_wireframe.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_1_wireframe.ipynb)
 
 - [ ] Read the brief: audience, decision, cadence (5 min)
 - [ ] Turn each question into a panel with a comparison (10 min)
@@ -269,7 +269,7 @@ Lab 3.2 · 25 min
 
 Build three panels from the semantic layer with targets and prior periods, render them in Arabic and English, and suppress small counts.
 
-[D3_2_bilingual_panels.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_2_bilingual_panels.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_2_bilingual_panels.ipynb)
 
 - [ ] Query the three panels from the semantic layer (6 min)
 - [ ] Add a target and the prior period (7 min)
@@ -358,7 +358,7 @@ Lab 3.3 · 25 min
 
 Time a slow dashboard panel by panel, find where the time goes, pre-aggregate a daily table and bring the whole page under the three-second budget.
 
-[D3_3_load_time.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_3_load_time.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_3_load_time.ipynb)
 
 - [ ] Time the tile-by-tile dashboard (5 min)
 - [ ] Build a route-day table with the parts of each ratio (8 min)
@@ -499,7 +499,7 @@ Lab 3.4 · 25 min
 
 Drill into the seeded drop in weekly ridership, segment it by depot, route, day, fare type and vehicle, restate the week and write the anomaly note.
 
-[D3_4_ridership_drop.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_4_ridership_drop.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_4_ridership_drop.ipynb)
 
 - [ ] Confirm the drop on the dashboard metric (4 min)
 - [ ] Drill down by depot, route and day (7 min)

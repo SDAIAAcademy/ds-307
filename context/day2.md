@@ -132,7 +132,7 @@ Lab 2.1 · 25 min
 
 Name the grain of each warehouse table, prove it with key tests, draw the star and find the dimension whose natural key is not unique.
 
-[D2_1_star_schema.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_1_star_schema.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_1_star_schema.ipynb)
 
 - [ ] Name the grain of each table (5 min)
 - [ ] Prove the grains with key tests (8 min)
@@ -232,7 +232,7 @@ Lab 2.2 · 25 min
 
 Query the re-routed R07 through the type 2 route dimension and report ridership by Hijri month and in Ramadan from the dual-calendar date table.
 
-[D2_2_route_history.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_2_route_history.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_2_route_history.ipynb)
 
 - [ ] Read the two versions of R07 (4 min)
 - [ ] Join trips to the version valid on the service date (8 min)
@@ -343,7 +343,7 @@ Lab 2.3 · 25 min
 
 Find the join that inflates boardings in a route report, write a reconciliation test that fails on it, and fix the query by aggregating before joining.
 
-[D2_3_fan_out.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_3_fan_out.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_3_fan_out.ipynb)
 
 - [ ] Run the route report as written (5 min)
 - [ ] Find the join that repeats rows (6 min)
@@ -497,7 +497,7 @@ Lab 2.4 · 25 min
 
 Validate the starter model against the Ossie schema, add five catalogue metrics, and run the 25 test queries against their reference values.
 
-[D2_4_semantic_layer.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_4_semantic_layer.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_4_semantic_layer.ipynb)
 
 - [ ] Validate the starter model (4 min)
 - [ ] Add the three boardings metrics (7 min)

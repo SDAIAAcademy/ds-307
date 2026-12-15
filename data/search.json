@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.5",
   "build": {
     "at": "2026-12-15T11:40:45Z",
     "version": "2027.2.1",
@@ -150,7 +150,7 @@
       "n": 16,
       "session": 1,
       "title": "Three on-time figures",
-      "text": "Lab 1.1 · 25 min Three on-time figures Compute the operations, planning and board on-time figures for September from their written rules, walk from one to the next one rule at a time, and write the diagnosis. D1_1_three_on_time.ipynb Compute the operations figure from its rule 6 min Compute the planning and board figures 7 min Walk from one figure to the next, one rule at a time 8 min Write the diagnosis: one cause per difference 4 min ✱ Stretch: Which figure answers the question the operations director asks every Sunday?",
+      "text": "Lab 1.1 · 25 min Three on-time figures Compute the operations, planning and board on-time figures for September from their written rules, walk from one to the next one rule at a time, and write the diagnosis. Open in Colab Compute the operations figure from its rule 6 min Compute the planning and board figures 7 min Walk from one figure to the next, one rule at a time 8 min Write the diagnosis: one cause per difference 4 min ✱ Stretch: Which figure answers the question the operations director asks every Sunday?",
       "href": "../slides/day1.html#lab-1-1"
     },
     {
@@ -267,7 +267,7 @@
       "n": 29,
       "session": 2,
       "title": "Four ridership definitions",
-      "text": "Lab 1.2 · 25 min Four ridership definitions Count four ridership numbers for one week, write each as a governed definition, run the peer checklist and reconcile every definition to the source totals. D1_2_ridership_metrics.ipynb Count four ridership numbers for one week 6 min Write the four definitions in the catalogue template 8 min Run the peer checklist 5 min Reconcile each definition to the source totals 6 min ✱ Stretch: Add the Arabic name and a limits line to each definition",
+      "text": "Lab 1.2 · 25 min Four ridership definitions Count four ridership numbers for one week, write each as a governed definition, run the peer checklist and reconcile every definition to the source totals. Open in Colab Count four ridership numbers for one week 6 min Write the four definitions in the catalogue template 8 min Run the peer checklist 5 min Reconcile each definition to the source totals 6 min ✱ Stretch: Add the Arabic name and a limits line to each definition",
       "href": "../slides/day1.html#lab-1-2"
     },
     {
@@ -348,7 +348,7 @@
       "n": 38,
       "session": 3,
       "title": "Two ratio metrics, tested",
-      "text": "Lab 1.3 · 25 min Two ratio metrics, tested Implement the on-time rate and the cancellation rate as functions and test them against hand-computed values and the network totals; see why weekly distinct cards do not add to a month. D1_3_ratio_metrics.ipynb Hand-compute the on-time rate of a small example 5 min Implement the two ratio metrics 8 min Test them against the hand values and the network 6 min Show that weekly distinct cards do not add to a month 6 min ✱ Stretch: The same two metrics by Hijri month",
+      "text": "Lab 1.3 · 25 min Two ratio metrics, tested Implement the on-time rate and the cancellation rate as functions and test them against hand-computed values and the network totals; see why weekly distinct cards do not add to a month. Open in Colab Hand-compute the on-time rate of a small example 5 min Implement the two ratio metrics 8 min Test them against the hand values and the network 6 min Show that weekly distinct cards do not add to a month 6 min ✱ Stretch: The same two metrics by Hijri month",
       "href": "../slides/day1.html#lab-1-3"
     },
     {
@@ -447,7 +447,7 @@
       "n": 49,
       "session": 4,
       "title": "A network metric tree",
-      "text": "Lab 1.4 · 25 min A network metric tree Build a tree from weekly boardings to three drivers and a guardrail, reconcile it for two weeks and say which driver moved. D1_4_metric_tree.ipynb Choose the goal and its decomposition 5 min Compute the three drivers for two weeks 8 min Reconcile the tree to the goal 6 min Add the guardrail and the owners 6 min ✱ Stretch: Attribute the week-on-week change to each driver with log changes",
+      "text": "Lab 1.4 · 25 min A network metric tree Build a tree from weekly boardings to three drivers and a guardrail, reconcile it for two weeks and say which driver moved. Open in Colab Choose the goal and its decomposition 5 min Compute the three drivers for two weeks 8 min Reconcile the tree to the goal 6 min Add the guardrail and the owners 6 min ✱ Stretch: Attribute the week-on-week change to each driver with log changes",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
@@ -573,7 +573,7 @@
       "n": 12,
       "session": 1,
       "title": "Facts, dimensions and their grain",
-      "text": "Lab 2.1 · 25 min Facts, dimensions and their grain Name the grain of each warehouse table, prove it with key tests, draw the star and find the dimension whose natural key is not unique. D2_1_star_schema.ipynb Name the grain of each table 5 min Prove the grains with key tests 8 min Draw the star: facts, dimensions, keys 6 min Find the dimension whose natural key fails 6 min ✱ Stretch: Check that dates conform across the two facts",
+      "text": "Lab 2.1 · 25 min Facts, dimensions and their grain Name the grain of each warehouse table, prove it with key tests, draw the star and find the dimension whose natural key is not unique. Open in Colab Name the grain of each table 5 min Prove the grains with key tests 8 min Draw the star: facts, dimensions, keys 6 min Find the dimension whose natural key fails 6 min ✱ Stretch: Check that dates conform across the two facts",
       "href": "../slides/day2.html#lab-2-1"
     },
     {
@@ -645,7 +645,7 @@
       "n": 20,
       "session": 2,
       "title": "A re-routed line and two calendars",
-      "text": "Lab 2.2 · 25 min A re-routed line and two calendars Query the re-routed R07 through the type 2 route dimension and report ridership by Hijri month and in Ramadan from the dual-calendar date table. D2_2_route_history.ipynb Read the two versions of R07 4 min Join trips to the version valid on the service date 8 min Compare boardings per kilometre before and after 6 min Report ridership by Hijri month and in Ramadan 7 min ✱ Stretch: Eid days against ordinary Fridays",
+      "text": "Lab 2.2 · 25 min A re-routed line and two calendars Query the re-routed R07 through the type 2 route dimension and report ridership by Hijri month and in Ramadan from the dual-calendar date table. Open in Colab Read the two versions of R07 4 min Join trips to the version valid on the service date 8 min Compare boardings per kilometre before and after 6 min Report ridership by Hijri month and in Ramadan 7 min ✱ Stretch: Eid days against ordinary Fridays",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
@@ -726,7 +726,7 @@
       "n": 29,
       "session": 3,
       "title": "The double-counting join",
-      "text": "Lab 2.3 · 25 min The double-counting join Find the join that inflates boardings in a route report, write a reconciliation test that fails on it, and fix the query by aggregating before joining. D2_3_fan_out.ipynb Run the route report as written 5 min Find the join that repeats rows 6 min Write a reconciliation test that fails on it 6 min Fix the query by aggregating before joining 8 min ✱ Stretch: Ask the semantic layer for the same report and read its refusal",
+      "text": "Lab 2.3 · 25 min The double-counting join Find the join that inflates boardings in a route report, write a reconciliation test that fails on it, and fix the query by aggregating before joining. Open in Colab Run the route report as written 5 min Find the join that repeats rows 6 min Write a reconciliation test that fails on it 6 min Fix the query by aggregating before joining 8 min ✱ Stretch: Ask the semantic layer for the same report and read its refusal",
       "href": "../slides/day2.html#lab-2-3"
     },
     {
@@ -843,7 +843,7 @@
       "n": 42,
       "session": 4,
       "title": "Five metrics in the semantic layer",
-      "text": "Lab 2.4 · 25 min Five metrics in the semantic layer Validate the starter model against the Ossie schema, add five catalogue metrics, and run the 25 test queries against their reference values. D2_4_semantic_layer.ipynb Validate the starter model 4 min Add the three boardings metrics 7 min Add the two model-level ratios 6 min Run the 25 test queries 8 min ✱ Stretch: Run the same queries as the East depot manager",
+      "text": "Lab 2.4 · 25 min Five metrics in the semantic layer Validate the starter model against the Ossie schema, add five catalogue metrics, and run the 25 test queries against their reference values. Open in Colab Validate the starter model 4 min Add the three boardings metrics 7 min Add the two model-level ratios 6 min Run the 25 test queries 8 min ✱ Stretch: Run the same queries as the East depot manager",
       "href": "../slides/day2.html#lab-2-4"
     },
     {
@@ -969,7 +969,7 @@
       "n": 12,
       "session": 1,
       "title": "A wireframe from the brief",
-      "text": "Lab 3.1 · 25 min A wireframe from the brief Turn the operations director's brief into a wireframe specification of at most six panels, each with its question, metric, comparison and owner, and run the brief checker. D3_1_wireframe.ipynb Read the brief: audience, decision, cadence 5 min Turn each question into a panel with a comparison 10 min Cut to six panels and order them 5 min Run the brief checker 5 min ✱ Stretch: One panel for a reader who reads Arabic only",
+      "text": "Lab 3.1 · 25 min A wireframe from the brief Turn the operations director's brief into a wireframe specification of at most six panels, each with its question, metric, comparison and owner, and run the brief checker. Open in Colab Read the brief: audience, decision, cadence 5 min Turn each question into a panel with a comparison 10 min Cut to six panels and order them 5 min Run the brief checker 5 min ✱ Stretch: One panel for a reader who reads Arabic only",
       "href": "../slides/day3.html#lab-3-1"
     },
     {
@@ -1068,7 +1068,7 @@
       "n": 23,
       "session": 2,
       "title": "Three bilingual panels",
-      "text": "Lab 3.2 · 25 min Three bilingual panels Build three panels from the semantic layer with targets and prior periods, render them in Arabic and English, and suppress small counts. D3_2_bilingual_panels.ipynb Query the three panels from the semantic layer 6 min Add a target and the prior period 7 min Render the panels in Arabic and English 8 min Suppress small counts and check the layout 4 min ✱ Stretch: Check the colours for colour-blind readers",
+      "text": "Lab 3.2 · 25 min Three bilingual panels Build three panels from the semantic layer with targets and prior periods, render them in Arabic and English, and suppress small counts. Open in Colab Query the three panels from the semantic layer 6 min Add a target and the prior period 7 min Render the panels in Arabic and English 8 min Suppress small counts and check the layout 4 min ✱ Stretch: Check the colours for colour-blind readers",
       "href": "../slides/day3.html#lab-3-2"
     },
     {
@@ -1140,7 +1140,7 @@
       "n": 31,
       "session": 3,
       "title": "Under three seconds",
-      "text": "Lab 3.3 · 25 min Under three seconds Time a slow dashboard panel by panel, find where the time goes, pre-aggregate a daily table and bring the whole page under the three-second budget. D3_3_load_time.ipynb Time the tile-by-tile dashboard 5 min Build a route-day table with the parts of each ratio 8 min Redraw the dashboard from the table and time it 7 min Prove the numbers did not change, and date the data 5 min ✱ Stretch: Refresh only the newest day",
+      "text": "Lab 3.3 · 25 min Under three seconds Time a slow dashboard panel by panel, find where the time goes, pre-aggregate a daily table and bring the whole page under the three-second budget. Open in Colab Time the tile-by-tile dashboard 5 min Build a route-day table with the parts of each ratio 8 min Redraw the dashboard from the table and time it 7 min Prove the numbers did not change, and date the data 5 min ✱ Stretch: Refresh only the newest day",
       "href": "../slides/day3.html#lab-3-3"
     },
     {
@@ -1257,7 +1257,7 @@
       "n": 44,
       "session": 4,
       "title": "The October ridership drop",
-      "text": "Lab 3.4 · 25 min The October ridership drop Drill into the seeded drop in weekly ridership, segment it by depot, route, day, fare type and vehicle, restate the week and write the anomaly note. D3_4_ridership_drop.ipynb Confirm the drop on the dashboard metric 4 min Drill down by depot, route and day 7 min Segment by fare type and vehicle 6 min Restate the week and write the note 8 min ✱ Stretch: The September on-time paradox by route type",
+      "text": "Lab 3.4 · 25 min The October ridership drop Drill into the seeded drop in weekly ridership, segment it by depot, route, day, fare type and vehicle, restate the week and write the anomaly note. Open in Colab Confirm the drop on the dashboard metric 4 min Drill down by depot, route and day 7 min Segment by fare type and vehicle 6 min Restate the week and write the note 8 min ✱ Stretch: The September on-time paradox by route type",
       "href": "../slides/day3.html#lab-3-4"
     },
     {
@@ -1374,7 +1374,7 @@
       "n": 11,
       "session": 1,
       "title": "Ten questions, raw schema",
-      "text": "Lab 4.1 · 25 min Ten questions, raw schema Run the agent on ten questions against the raw warehouse schema, log the SQL it writes, mark each answer against the governed figure and name each error. D4_1_agent_raw.ipynb Read the schema the agent is given 4 min Run the agent on ten questions and log its SQL 8 min Mark each answer against the governed figure 8 min Name what went wrong in each wrong answer 5 min ✱ Stretch: Change one line of the instruction and run again",
+      "text": "Lab 4.1 · 25 min Ten questions, raw schema Run the agent on ten questions against the raw warehouse schema, log the SQL it writes, mark each answer against the governed figure and name each error. Open in Colab Read the schema the agent is given 4 min Run the agent on ten questions and log its SQL 8 min Mark each answer against the governed figure 8 min Name what went wrong in each wrong answer 5 min ✱ Stretch: Change one line of the instruction and run again",
       "href": "../slides/day4.html#lab-4-1"
     },
     {
@@ -1437,7 +1437,7 @@
       "n": 18,
       "session": 2,
       "title": "Ten certified answers",
-      "text": "Lab 4.2 · 25 min Ten certified answers Write certified answers for ten questions: eight with value, query, time logic and tolerance, and two the agent should refuse, with the reason. D4_2_certified_answers.ipynb Certify the metric questions 10 min Add tolerances and the time logic 5 min Write the two refusals 5 min Check your set against the supplied key 5 min ✱ Stretch: Three of the questions in Arabic",
+      "text": "Lab 4.2 · 25 min Ten certified answers Write certified answers for ten questions: eight with value, query, time logic and tolerance, and two the agent should refuse, with the reason. Open in Colab Certify the metric questions 10 min Add tolerances and the time logic 5 min Write the two refusals 5 min Check your set against the supplied key 5 min ✱ Stretch: Three of the questions in Arabic",
       "href": "../slides/day4.html#lab-4-2"
     },
     {
@@ -1500,7 +1500,7 @@
       "n": 25,
       "session": 3,
       "title": "Forty questions, two configurations",
-      "text": "Lab 4.3 · 25 min Forty questions, two configurations Score a batch run of 40 certified questions in both configurations, classify every error and compare accuracy by question type. D4_3_score_configs.ipynb Load the batch run and the certified set 3 min Score each answer 8 min Classify each wrong answer by error type 8 min Accuracy by question type and configuration 6 min ✱ Stretch: Find the wrong answers a reader would believe",
+      "text": "Lab 4.3 · 25 min Forty questions, two configurations Score a batch run of 40 certified questions in both configurations, classify every error and compare accuracy by question type. Open in Colab Load the batch run and the certified set 3 min Score each answer 8 min Classify each wrong answer by error type 8 min Accuracy by question type and configuration 6 min ✱ Stretch: Find the wrong answers a reader would believe",
       "href": "../slides/day4.html#lab-4-3"
     },
     {
@@ -1563,7 +1563,7 @@
       "n": 32,
       "session": 4,
       "title": "The go or no-go memo",
-      "text": "Lab 4.4 · 25 min The go or no-go memo From a supplied scoring table, decide per question type whether the agent answers alone, with review, or not at all, and draft the memo. D4_4_go_no_go.ipynb Read the scoring table and the tolerance 4 min Decide per question type 8 min Draft the memo with its evidence 10 min Check the memo against the checklist 3 min ✱ Stretch: Name the result that would change your decision",
+      "text": "Lab 4.4 · 25 min The go or no-go memo From a supplied scoring table, decide per question type whether the agent answers alone, with review, or not at all, and draft the memo. Open in Colab Read the scoring table and the tolerance 4 min Decide per question type 8 min Draft the memo with its evidence 10 min Check the memo against the checklist 3 min ✱ Stretch: Name the result that would change your decision",
       "href": "../slides/day4.html#lab-4-4"
     },
     {

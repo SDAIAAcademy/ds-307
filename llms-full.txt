@@ -200,7 +200,7 @@ Lab 1.1 · 25 min
 
 Compute the operations, planning and board on-time figures for September from their written rules, walk from one to the next one rule at a time, and write the diagnosis.
 
-[D1_1_three_on_time.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_1_three_on_time.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_1_three_on_time.ipynb)
 
 - [ ] Compute the operations figure from its rule (6 min)
 - [ ] Compute the planning and board figures (7 min)
@@ -360,7 +360,7 @@ Lab 1.2 · 25 min
 
 Count four ridership numbers for one week, write each as a governed definition, run the peer checklist and reconcile every definition to the source totals.
 
-[D1_2_ridership_metrics.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_2_ridership_metrics.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_2_ridership_metrics.ipynb)
 
 - [ ] Count four ridership numbers for one week (6 min)
 - [ ] Write the four definitions in the catalogue template (8 min)
@@ -464,7 +464,7 @@ Lab 1.3 · 25 min
 
 Implement the on-time rate and the cancellation rate as functions and test them against hand-computed values and the network totals; see why weekly distinct cards do not add to a month.
 
-[D1_3_ratio_metrics.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_3_ratio_metrics.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_3_ratio_metrics.ipynb)
 
 - [ ] Hand-compute the on-time rate of a small example (5 min)
 - [ ] Implement the two ratio metrics (8 min)
@@ -583,7 +583,7 @@ Lab 1.4 · 25 min
 
 Build a tree from weekly boardings to three drivers and a guardrail, reconcile it for two weeks and say which driver moved.
 
-[D1_4_metric_tree.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_4_metric_tree.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_4_metric_tree.ipynb)
 
 - [ ] Choose the goal and its decomposition (5 min)
 - [ ] Compute the three drivers for two weeks (8 min)
@@ -726,7 +726,7 @@ Lab 2.1 · 25 min
 
 Name the grain of each warehouse table, prove it with key tests, draw the star and find the dimension whose natural key is not unique.
 
-[D2_1_star_schema.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_1_star_schema.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_1_star_schema.ipynb)
 
 - [ ] Name the grain of each table (5 min)
 - [ ] Prove the grains with key tests (8 min)
@@ -826,7 +826,7 @@ Lab 2.2 · 25 min
 
 Query the re-routed R07 through the type 2 route dimension and report ridership by Hijri month and in Ramadan from the dual-calendar date table.
 
-[D2_2_route_history.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_2_route_history.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_2_route_history.ipynb)
 
 - [ ] Read the two versions of R07 (4 min)
 - [ ] Join trips to the version valid on the service date (8 min)
@@ -937,7 +937,7 @@ Lab 2.3 · 25 min
 
 Find the join that inflates boardings in a route report, write a reconciliation test that fails on it, and fix the query by aggregating before joining.
 
-[D2_3_fan_out.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_3_fan_out.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_3_fan_out.ipynb)
 
 - [ ] Run the route report as written (5 min)
 - [ ] Find the join that repeats rows (6 min)
@@ -1091,7 +1091,7 @@ Lab 2.4 · 25 min
 
 Validate the starter model against the Ossie schema, add five catalogue metrics, and run the 25 test queries against their reference values.
 
-[D2_4_semantic_layer.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_4_semantic_layer.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_4_semantic_layer.ipynb)
 
 - [ ] Validate the starter model (4 min)
 - [ ] Add the three boardings metrics (7 min)
@@ -1243,7 +1243,7 @@ Lab 3.1 · 25 min
 
 Turn the operations director's brief into a wireframe specification of at most six panels, each with its question, metric, comparison and owner, and run the brief checker.
 
-[D3_1_wireframe.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_1_wireframe.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_1_wireframe.ipynb)
 
 - [ ] Read the brief: audience, decision, cadence (5 min)
 - [ ] Turn each question into a panel with a comparison (10 min)
@@ -1371,7 +1371,7 @@ Lab 3.2 · 25 min
 
 Build three panels from the semantic layer with targets and prior periods, render them in Arabic and English, and suppress small counts.
 
-[D3_2_bilingual_panels.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_2_bilingual_panels.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_2_bilingual_panels.ipynb)
 
 - [ ] Query the three panels from the semantic layer (6 min)
 - [ ] Add a target and the prior period (7 min)
@@ -1460,7 +1460,7 @@ Lab 3.3 · 25 min
 
 Time a slow dashboard panel by panel, find where the time goes, pre-aggregate a daily table and bring the whole page under the three-second budget.
 
-[D3_3_load_time.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_3_load_time.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_3_load_time.ipynb)
 
 - [ ] Time the tile-by-tile dashboard (5 min)
 - [ ] Build a route-day table with the parts of each ratio (8 min)
@@ -1601,7 +1601,7 @@ Lab 3.4 · 25 min
 
 Drill into the seeded drop in weekly ridership, segment it by depot, route, day, fare type and vehicle, restate the week and write the anomaly note.
 
-[D3_4_ridership_drop.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_4_ridership_drop.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_4_ridership_drop.ipynb)
 
 - [ ] Confirm the drop on the dashboard metric (4 min)
 - [ ] Drill down by depot, route and day (7 min)
@@ -1757,7 +1757,7 @@ Lab 4.1 · 25 min
 
 Run the agent on ten questions against the raw warehouse schema, log the SQL it writes, mark each answer against the governed figure and name each error.
 
-[D4_1_agent_raw.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_1_agent_raw.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_1_agent_raw.ipynb)
 
 - [ ] Read the schema the agent is given (4 min)
 - [ ] Run the agent on ten questions and log its SQL (8 min)
@@ -1847,7 +1847,7 @@ Lab 4.2 · 25 min
 
 Write certified answers for ten questions: eight with value, query, time logic and tolerance, and two the agent should refuse, with the reason.
 
-[D4_2_certified_answers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_2_certified_answers.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_2_certified_answers.ipynb)
 
 - [ ] Certify the metric questions (10 min)
 - [ ] Add tolerances and the time logic (5 min)
@@ -1935,7 +1935,7 @@ Lab 4.3 · 25 min
 
 Score a batch run of 40 certified questions in both configurations, classify every error and compare accuracy by question type.
 
-[D4_3_score_configs.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_3_score_configs.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_3_score_configs.ipynb)
 
 - [ ] Load the batch run and the certified set (3 min)
 - [ ] Score each answer (8 min)
@@ -2019,7 +2019,7 @@ Lab 4.4 · 25 min
 
 From a supplied scoring table, decide per question type whether the agent answers alone, with review, or not at all, and draft the memo.
 
-[D4_4_go_no_go.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_4_go_no_go.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_4_go_no_go.ipynb)
 
 - [ ] Read the scoring table and the tolerance (4 min)
 - [ ] Decide per question type (8 min)

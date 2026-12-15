@@ -35,24 +35,24 @@ Slides: https://sdaiaacademy.github.io/ds-307/slides/day1.md
   - Name the four places two definitions of one measure can differ
   - Reproduce a published figure from its written rule
   - Explain a gap between two figures one rule at a time
-  - [Lab 1.1: Three on-time figures (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_1_three_on_time.ipynb)
+  - [Lab 1.1: Three on-time figures](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_1_three_on_time.ipynb)
 - **Session 2: Anatomy of a metric definition**
   - Write a definition with formula, grain, filters, time logic, owner and limits
   - Tell taps, cards and journeys apart
   - Reconcile a definition to the source totals
   - Tell a gross amount from a net one by the deductions its definition names
-  - [Lab 1.2: Four ridership definitions (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_2_ridership_metrics.ipynb)
+  - [Lab 1.2: Four ridership definitions](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_2_ridership_metrics.ipynb)
 - **Session 3: Ratios, distinct counts and time logic**
   - Compute a ratio of sums and say why it differs from a mean of ratios
   - Explain why distinct counts do not add across periods
   - Test a metric against hand-computed values
-  - [Lab 1.3: Two ratio metrics, tested (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_3_ratio_metrics.ipynb)
+  - [Lab 1.3: Two ratio metrics, tested](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_3_ratio_metrics.ipynb)
 - **Session 4: Metric trees**
   - Decompose a goal metric into drivers that multiply back to it
   - Add a guardrail that a driver could harm
   - Assign an owner to each node
   - Agree a KPI definition with the team that runs the service before it is published
-  - [Lab 1.4: A network metric tree (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_4_metric_tree.ipynb)
+  - [Lab 1.4: A network metric tree](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_4_metric_tree.ipynb)
 
 ### Day 2: Model once
 
@@ -62,23 +62,23 @@ Slides: https://sdaiaacademy.github.io/ds-307/slides/day2.md
   - State the grain of each fact table
   - Prove a key by counting
   - Draw the star of a subject area
-  - [Lab 2.1: Facts, dimensions and their grain (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_1_star_schema.ipynb)
+  - [Lab 2.1: Facts, dimensions and their grain](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_1_star_schema.ipynb)
 - **Session 2: Changing dimensions and calendars**
   - Join a fact to the dimension version valid on its date
   - Compare a route before and after a change
   - Report by Hijri month and in Ramadan from one date table
-  - [Lab 2.2: A re-routed line and two calendars (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_2_route_history.ipynb)
+  - [Lab 2.2: A re-routed line and two calendars](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_2_route_history.ipynb)
 - **Session 3: Fan-out and join paths**
   - Recognise a join that repeats rows
   - Write a reconciliation test against a source total
   - Aggregate each fact before joining
-  - [Lab 2.3: The double-counting join (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_3_fan_out.ipynb)
+  - [Lab 2.3: The double-counting join](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_3_fan_out.ipynb)
 - **Session 4: Metrics in an open specification**
   - Write datasets, fields, relationships and metrics in an Apache Ossie document
   - Tell a dataset-scoped from a model-scoped metric
   - Validate a model and run test queries against it
   - Tell a share from a count and define a share with its whole
-  - [Lab 2.4: Five metrics in the semantic layer (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_4_semantic_layer.ipynb)
+  - [Lab 2.4: Five metrics in the semantic layer](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_4_semantic_layer.ipynb)
 
 ### Day 3: Show and investigate
 
@@ -88,24 +88,24 @@ Slides: https://sdaiaacademy.github.io/ds-307/slides/day3.md
   - Turn a brief into a decision, an audience and a cadence
   - Give every panel a comparison
   - Cut a dashboard to the panels the decision needs
-  - [Lab 3.1: A wireframe from the brief (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_1_wireframe.ipynb)
+  - [Lab 3.1: A wireframe from the brief](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_1_wireframe.ipynb)
 - **Session 2: Comparisons and bilingual layout**
   - Show a number against a target and a prior period
   - Lay out the same panel in Arabic and English
   - Suppress small counts before publishing
   - Show period values to judge change and cumulative values to judge progress
-  - [Lab 3.2: Three bilingual panels (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_2_bilingual_panels.ipynb)
+  - [Lab 3.2: Three bilingual panels](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_2_bilingual_panels.ipynb)
 - **Session 3: Load time is a design constraint**
   - Measure a dashboard tile by tile
   - Replace per-tile queries with one grouped query
   - Pre-aggregate to the grain the panels need, keeping the parts of each ratio
-  - [Lab 3.3: Under three seconds (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_3_load_time.ipynb)
+  - [Lab 3.3: Under three seconds](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_3_load_time.ipynb)
 - **Session 4: Investigating an anomaly**
   - Drill a change down a tree of segments
   - Tell a data fault from a change in demand
   - Write an anomaly note with cause, segments and correction
   - Estimate how many alerts chance alone raises when many checks run each week
-  - [Lab 3.4: The October ridership drop (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_4_ridership_drop.ipynb)
+  - [Lab 3.4: The October ridership drop](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_4_ridership_drop.ipynb)
 
 ### Day 4: Let an agent answer
 
@@ -115,22 +115,22 @@ Slides: https://sdaiaacademy.github.io/ds-307/slides/day4.md
   - Describe the steps from a question to a query
   - Log every query an agent runs
   - Judge an answer against a governed figure
-  - [Lab 4.1: Ten questions, raw schema (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_1_agent_raw.ipynb)
+  - [Lab 4.1: Ten questions, raw schema](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_1_agent_raw.ipynb)
 - **Session 2: Certified questions**
   - Write a certified answer with value, query and tolerance
   - Write a refusal with its reason
   - Mark the fields an agent may never read
-  - [Lab 4.2: Ten certified answers (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_2_certified_answers.ipynb)
+  - [Lab 4.2: Ten certified answers](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_2_certified_answers.ipynb)
 - **Session 3: With and without the semantic layer**
   - Score agent answers against certified ones
   - Classify wrong answers by error type
   - Compare accuracy by question type and configuration
-  - [Lab 4.3: Forty questions, two configurations (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_3_score_configs.ipynb)
+  - [Lab 4.3: Forty questions, two configurations](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_3_score_configs.ipynb)
 - **Session 4: What the agent may answer**
   - Set a tolerance for wrong figures
   - Decide per question type: answer, review or refuse
   - Write the decision with its evidence
-  - [Lab 4.4: The go or no-go memo (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_4_go_no_go.ipynb)
+  - [Lab 4.4: The go or no-go memo](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_4_go_no_go.ipynb)
 
 ### Capstone: Capstone: fares and concessions
 
@@ -209,4 +209,4 @@ Catalogue, semantic model, dashboard and agent memo for a second subject area (f
 
 SDAIA Academy · Data Science Track · Metrics, Semantic Models and Dashboards
 
-Course version 2027.2.1 · engine 1.0.4 · built 2026-12-15 · commit 7cacafb
+Course version 2027.2.1 · engine 1.0.5 · built 2026-12-15 · commit 7cacafb

@@ -145,7 +145,7 @@ Lab 4.1 · 25 min
 
 Run the agent on ten questions against the raw warehouse schema, log the SQL it writes, mark each answer against the governed figure and name each error.
 
-[D4_1_agent_raw.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_1_agent_raw.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_1_agent_raw.ipynb)
 
 - [ ] Read the schema the agent is given (4 min)
 - [ ] Run the agent on ten questions and log its SQL (8 min)
@@ -235,7 +235,7 @@ Lab 4.2 · 25 min
 
 Write certified answers for ten questions: eight with value, query, time logic and tolerance, and two the agent should refuse, with the reason.
 
-[D4_2_certified_answers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_2_certified_answers.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_2_certified_answers.ipynb)
 
 - [ ] Certify the metric questions (10 min)
 - [ ] Add tolerances and the time logic (5 min)
@@ -323,7 +323,7 @@ Lab 4.3 · 25 min
 
 Score a batch run of 40 certified questions in both configurations, classify every error and compare accuracy by question type.
 
-[D4_3_score_configs.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_3_score_configs.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_3_score_configs.ipynb)
 
 - [ ] Load the batch run and the certified set (3 min)
 - [ ] Score each answer (8 min)
@@ -407,7 +407,7 @@ Lab 4.4 · 25 min
 
 From a supplied scoring table, decide per question type whether the agent answers alone, with review, or not at all, and draft the memo.
 
-[D4_4_go_no_go.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_4_go_no_go.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D4_4_go_no_go.ipynb)
 
 - [ ] Read the scoring table and the tolerance (4 min)
 - [ ] Decide per question type (8 min)
