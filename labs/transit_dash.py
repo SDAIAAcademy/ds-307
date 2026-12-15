@@ -1,6 +1,6 @@
 """Dashboard helpers of the DS-307 labs (Day 3): the wireframe checker, small-count suppression, bilingual panels.
 
-    import wnt_dash as D
+    import transit_dash as D
     D.check_wireframe(spec, brief, model)    # findings of the brief checker ([] is a pass)
     D.suppress(df, "trips", ["on_time_rate"])  # hide values computed from fewer than 10 rows
     D.bar_panel(df, ...)                       # one Altair (Vega-Lite) bar panel, in English or Arabic

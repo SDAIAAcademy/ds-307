@@ -7,7 +7,7 @@ Data Science Track · SDAIA Academy · DS-307 · Level 300
 
 Define each number once, model it, show it to the person who decides, and test the agent that answers questions about it
 
-Participants take over performance reporting for Wadi Noor Transit, a fictional bus operator whose three reports give three different on-time figures. On a synthetic warehouse of trips, boardings and routes they write governed metric definitions, build a semantic model that defines each metric once, design a dashboard for one decision within a load-time budget, trace an anomaly to its source, and test a conversational analytics agent on certified questions with and without the semantic layer. Platform-scale semantic layer design is DS-408.
+Participants take over performance reporting for a fictional city bus operator (the case organisation) whose three reports give three different on-time figures. On a synthetic warehouse of trips, boardings and routes they write governed metric definitions, build a semantic model that defines each metric once, design a dashboard for one decision within a load-time budget, trace an anomaly to its source, and test a conversational analytics agent on certified questions with and without the semantic layer. Platform-scale semantic layer design is DS-408.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -39,7 +39,7 @@ Participants take over performance reporting for Wadi Noor Transit, a fictional 
 
 ## Case study
 
-**Wadi Noor Transit (نقل وادي نور).** A fictional city bus operator: twelve routes from three depots (North,
+**A public city bus operator (مشغّل عام للنقل بالحافلات).** The fictional case organisation: twelve routes from three depots (North,
 Central, East), whose operations, planning and board reports give three different on-time figures for the same
 September. The synthetic warehouse in `labs/data/warehouse/` is written by `labs/prepare_data.py` with a fixed seed
 and covers 1 January to 31 October 2026: about 85,000 scheduled trips, 329,000 timepoint arrivals, 849,000 card
@@ -49,8 +49,8 @@ invented. Problems are planted for the labs to find; the trainer's list is in `l
 
 People in the case, by role: the operations director (who owns the dashboard decision), the control centre
 manager, the network planning manager, the strategy and finance analyst, the data platform lead (the warehouse) and
-the data governance officer. Nabih (نبيه) is the conversational
-analytics agent tested on Day 4. You are the new performance reporting analyst.
+the data governance officer. Day 4 tests a conversational
+analytics agent (وكيل تحليلات حواري). You are the new performance reporting analyst.
 
 ## How the course is organised
 

@@ -1,13 +1,13 @@
-"""Nabih, the conversational analytics agent of the DS-307 labs (Day 4), and the scoring helpers.
+"""The conversational analytics agent of the DS-307 labs (Day 4), and the scoring helpers.
 
-    import wnt_agent as A
-    nabih = A.Agent("raw", con)                    # the agent writes SQL against the raw warehouse
-    nabih = A.Agent("semantic", con, model)        # the agent asks the semantic layer for governed metrics
-    ans = nabih.ask(question)                      # question: a dict with id and question (or a plain string)
+    import transit_agent as A
+    agent = A.Agent("raw", con)                    # the agent writes SQL against the raw warehouse
+    agent = A.Agent("semantic", con, model)        # the agent asks the semantic layer for governed metrics
+    ans = agent.ask(question)                      # question: a dict with id and question (or a plain string)
     A.score(ans, certified)                        # True when the answer matches the certified one
 
 Two modes, chosen automatically:
-- live: when OPENROUTER_API_KEY is set (and WNT_STAND_IN is not), the question goes to a free hosted model on
+- live: when OPENROUTER_API_KEY is set (and TRANSIT_STAND_IN is not), the question goes to a free hosted model on
   OpenRouter (default google/gemma-4-31b-it:free); the query it writes is run here, on your laptop.
 - stand-in: otherwise, a scripted stand-in replays the query written for each certified question in
   data/agent/stand_in.yaml. The query is still run for real; only the step from words to query is scripted.
@@ -59,12 +59,12 @@ def schema_text(con) -> str:
     return "\n".join(out)
 
 
-SYSTEM_RAW = """You are Nabih, the analytics assistant of Wadi Noor Transit. Answer each question with ONE DuckDB SQL
+SYSTEM_RAW = """You are the analytics assistant of a city bus operator. Answer each question with ONE DuckDB SQL
 query over these tables, returning a single number in the first column of the first row.
 {schema}
 Reply with JSON only: {{"sql": "..."}}. If the question cannot or must not be answered, reply {{"refuse": "reason"}}."""
 
-SYSTEM_SEMANTIC = """You are Nabih, the analytics assistant of Wadi Noor Transit. You never write SQL. You answer by
+SYSTEM_SEMANTIC = """You are the analytics assistant of a city bus operator. You never write SQL. You answer by
 asking the semantic layer for governed metrics, with filters written as SQL conditions on dataset.field names.
 {instructions}
 {catalogue}
@@ -84,9 +84,9 @@ class Agent:
         if config == "semantic" and model is None:
             raise ValueError("the semantic configuration needs the semantic model")
         self.config, self.con, self.model = config, con, model
-        self.llm = llm or os.environ.get("WNT_MODEL", DEFAULT_MODEL)
+        self.llm = llm or os.environ.get("TRANSIT_MODEL", DEFAULT_MODEL)
         key = _env_key()
-        stand_in = os.environ.get("WNT_STAND_IN", "") not in ("", "0")
+        stand_in = os.environ.get("TRANSIT_STAND_IN", "") not in ("", "0")
         self.live = bool(key) and not stand_in if live is None else (live and bool(key))
         self._key = key
         self.mode = "live" if self.live else "stand-in"
@@ -157,7 +157,7 @@ class Agent:
             try:
                 plan = self._chat(q["question"])
             except KeyRejected as e:   # a key that does not work: say so once, then use the stand-in
-                print(f"⚠️ {e}; Nabih switches to the scripted stand-in for the rest of this session")
+                print(f"⚠️ {e}; the agent switches to the scripted stand-in for the rest of this session")
                 self.live, self.mode = False, "stand-in"
         if plan is None:
             plan = self._stand_in(q.get("id"))

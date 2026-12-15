@@ -7,7 +7,7 @@
 #
 # Run this notebook **before Day 1** (about 5 minutes). It checks:
 #
-# - the packages and the synthetic warehouse of Wadi Noor Transit,
+# - the packages and the synthetic warehouse of a public city bus operator (the case organisation),
 # - that the semantic model validates and answers a test query,
 # - that a query over all card taps runs fast enough on your machine,
 # - the model key for Day 4, if you have one (optional).
@@ -30,7 +30,7 @@ if IN_COLAB:
     os.chdir("/content/ds-307/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("wnt.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("transit.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -42,7 +42,7 @@ import platform
 from importlib.metadata import PackageNotFoundError, version
 
 import pandas as pd
-import wnt as W
+import transit as W
 
 rows = []
 for name in ["duckdb", "pandas", "pyarrow", "pyyaml", "jsonschema", "altair", "hijridate"]:
@@ -57,15 +57,15 @@ W.check(all(v != "MISSING" for _, v in rows), "all packages installed")
 con = W.db()
 counts = {t: W.scalar(con, f"SELECT count(*) FROM {t}") for t in W.TABLES}
 W.show(pd.DataFrame(counts.items(), columns=["table", "rows"]))
-W.check(counts["fct_trip"] > 80_000 and counts["fct_boarding"] > 800_000, "the Wadi Noor Transit warehouse is ready")
+W.check(counts["fct_trip"] > 80_000 and counts["fct_boarding"] > 800_000, "the bus operator's warehouse is ready")
 
 # %% [markdown]
 # ## 2 · The semantic model
 
 # %%
-import wnt_semantic as S
+import transit_semantic as S
 
-model = S.Model(S.load("data/semantic/wadi_noor_transit.yaml"), con)
+model = S.Model(S.load("data/semantic/bus_network.yaml"), con)
 otr = model.value("on_time_rate", ["dates.gregorian_month = '2026-09'"])
 print(f"on-time departures, September 2026: {W.pct(otr)}")
 W.check(abs(otr - 0.8065) < 0.001, "the semantic model validates and answers")
@@ -76,20 +76,20 @@ W.check(abs(otr - 0.8065) < 0.001, "the semantic model validates and answers")
 # %%
 _, secs = W.timed(lambda: W.scalar(con, "SELECT count(DISTINCT card_id) FROM fct_boarding"), repeat=3)
 print(f"distinct cards over all taps: {secs:.2f} s")
-W.check(secs < 3, "fast enough for the labs" if secs < 3 else "slow: run the labs with WNT_QUICK=1")
+W.check(secs < 3, "fast enough for the labs" if secs < 3 else "slow: run the labs with TRANSIT_QUICK=1")
 
 # %% [markdown]
 # ## 4 · The model key for Day 4 (optional)
 #
-# With a key, Nabih sends one question to a free model. Without one, the labs use the scripted stand-in and say so
+# With a key, the agent sends one question to a free model. Without one, the labs use the scripted stand-in and say so
 # in every answer. A refused key (`401`) is reported and the stand-in takes over.
 
 # %%
-import wnt_agent as A
+import transit_agent as A
 
-nabih = A.Agent("semantic", con, model)
-ans = nabih.ask({"id": "Q01", "question": "How many card taps were recorded in September 2026?"})
+agent = A.Agent("semantic", con, model)
+ans = agent.ask({"id": "Q01", "question": "How many card taps were recorded in September 2026?"})
 print("mode:", ans["mode"], "|", ans["llm"], "|", ans["value"], "|", ans["note"] or "")
-W.check(ans["value"] == 84063, "Nabih answered Q01 through the semantic layer")
+W.check(ans["value"] == 84063, "the agent answered Q01 through the semantic layer")
 if ans["mode"] == "stand-in":
     print("No working key: Day 4 runs with the scripted stand-in. That is enough for every lab.")

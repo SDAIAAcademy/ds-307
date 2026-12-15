@@ -5,7 +5,7 @@
 # %% [markdown]
 # # Lab 2.2 · A re-routed line and two calendars
 #
-# Day 2 · Session 2 (Changing dimensions and calendars) · 25 min. Route R07 was extended to Al-Rawdah Hospital on
+# Day 2 · Session 2 (Changing dimensions and calendars) · 25 min. Route R07 was extended to the hospital in district D-03 on
 # 1 June 2026, and `dim_route` keeps both versions (type 2). You join trips to the version valid on their service date,
 # compare R07 before and after per kilometre, and report ridership by Hijri month and in Ramadan from `dim_date`.
 #
@@ -32,11 +32,11 @@ if IN_COLAB:
     os.chdir("/content/ds-307/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("wnt.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("transit.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import wnt as W
+import transit as W
 con = W.db()
 
 # %% [markdown]

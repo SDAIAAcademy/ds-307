@@ -28,16 +28,16 @@
   <aside class="notes"><p>Say the policy and why: the supervised check at the end asks for definitions, grain and joins in a locked console, so the skill has to be in the participant's hands. The policy comes from the catalog entry. Labs 1.1, 2.1, 3.1 and 4.1 are AI-off; each lab says so in its first cell.</p></aside>
 </section>
 
-<section class="slide" id="wadi-noor-transit" data-label="Case study">
+<section class="slide" id="bus-operator" data-label="Case study">
   <div class="kicker">One case study all week</div>
-  <h2>Wadi Noor Transit: twelve bus routes, three depots, three on-time figures</h2>
-  <p class="lead">A fictional city bus operator (<span class="ar">نقل وادي نور</span>), with synthetic data for January to October 2026. You are its new performance analyst.</p>
+  <h2>A public city bus operator: twelve bus routes, three depots, three on-time figures</h2>
+  <p class="lead">The case organisation (<span class="ar">مشغّل عام للنقل بالحافلات</span>), fictional, with synthetic data for January to October 2026. You are its new performance analyst.</p>
   <div class="cols cols-3 gap-s mt-s">
     <div class="card c-teal flat"><h4>Operations director</h4><p class="small mb0">Decides each Sunday where reserve buses go.</p></div>
     <div class="card c-cyan flat"><h4>Three report owners</h4><p class="small mb0">Control centre, network planning, and strategy and finance (the board pack).</p></div>
     <div class="card c-coral flat"><h4>Platform and governance</h4><p class="small mb0">The data platform lead and the data governance officer.</p></div>
   </div>
-  <aside class="notes"><p>All data is synthetic, written by labs/prepare_data.py with a fixed seed. Names of people are invented; no real operator, route or rider. Day 4 adds Nabih (نبيه), the conversational analytics agent under test. Planted problems wait in the data: do not reveal them.</p></aside>
+  <aside class="notes"><p>All data is synthetic, written by labs/prepare_data.py with a fixed seed. Names of people are invented; no real operator, route or rider. Day 4 adds the conversational analytics agent under test. Planted problems wait in the data: do not reveal them.</p></aside>
 </section>
 
 <section class="slide" id="the-warehouse" data-label="The warehouse">
@@ -205,7 +205,7 @@ uv run jupyter lab</code></pre>
     <div class="step c-purple"><b>Card</b>one card seen in the period</div>
   </div>
   <div class="callout warn mt"><b>The trap.</b> Card-days add across days; cards do not.</div>
-  <aside class="notes"><p>The 60-minute transfer window is Wadi Noor's fare rule (a transfer within 60 minutes is free), so the journey definition borrows it. A different window is a different metric, with a different name. Session 3 shows the non-additivity with numbers.</p></aside>
+  <aside class="notes"><p>The 60-minute transfer window is the bus operator's fare rule (a transfer within 60 minutes is free), so the journey definition borrows it. A different window is a different metric, with a different name. Session 3 shows the non-additivity with numbers.</p></aside>
 </section>
 
 <section class="slide" id="eight-parts" data-lo="LO2">
@@ -414,7 +414,7 @@ uv run jupyter lab</code></pre>
   <div class="kicker">Time logic</div>
   <h2>Which date, which week, which calendar</h2>
   <table class="t small">
-    <tr><th>Choice</th><th>At Wadi Noor</th><th>What goes wrong otherwise</th></tr>
+    <tr><th>Choice</th><th>At the bus operator</th><th>What goes wrong otherwise</th></tr>
     <tr><td>The date that places a row</td><td>the service date of the trip</td><td>a trip after midnight lands on the next day</td></tr>
     <tr><td>The week</td><td>Sunday to Saturday</td><td>ISO weeks start on Monday and split the working week</td></tr>
     <tr><td>The month</td><td>Gregorian unless a Hijri month is named</td><td>Ramadan and the Eids move eleven days a year</td></tr>

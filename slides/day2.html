@@ -50,7 +50,7 @@
   <aside class="notes"><p>A quick exercise: call out columns and ask the room to say "fact" or "dimension": arr_delay_min (fact measure), depot (dimension), fare_type (an attribute of the tap kept on the fact, a degenerate dimension), route_name_ar (dimension).</p></aside>
 </section>
 
-<section class="slide" id="star-of-wadi-noor" data-lo="LO3" data-read="scaled">
+<section class="slide" id="star-of-the-network" data-lo="LO3" data-read="scaled">
   <div class="kicker">The star</div>
   <h2>Four facts share dates, routes and vehicles</h2>
   <div class="figure">
@@ -98,14 +98,14 @@ FROM fct_timepoint;</code></pre>
   <h2>dim_route has 13 rows for 12 routes</h2>
   <table class="t small">
     <tr><th>route_key</th><th>route_id</th><th>route_name_en</th><th class="num">length_km</th><th>valid_from</th><th>valid_to</th></tr>
-    <tr><td>7</td><td>R07</td><td>Al-Rawdah Feeder</td><td class="num">11.4</td><td><time>2026-01-01</time></td><td><time>2026-05-31</time></td></tr>
-    <tr class="hl"><td>8</td><td>R07</td><td>Al-Rawdah Hospital Feeder</td><td class="num">15.8</td><td><time>2026-06-01</time></td><td>(open)</td></tr>
+    <tr><td>7</td><td>R07</td><td>District D-03 Feeder</td><td class="num">11.4</td><td><time>2026-01-01</time></td><td><time>2026-05-31</time></td></tr>
+    <tr class="hl"><td>8</td><td>R07</td><td>District D-03 Hospital Feeder</td><td class="num">15.8</td><td><time>2026-06-01</time></td><td>(open)</td></tr>
   </table>
   <ul class="bullets small mt-s">
     <li><code>route_id</code> is the natural key riders use; <code>route_key</code> identifies one version</li>
     <li>A join on <code>route_id</code> returns <b>91,418 rows for 85,010 trips</b>: every R07 trip twice</li>
   </ul>
-  <aside class="notes"><p>From Lab 2.1, task 4. R07 was extended to Al-Rawdah Hospital on 1 June 2026. Ask: which version should a January trip join? Session 2 answers with the as-of join.</p></aside>
+  <aside class="notes"><p>From Lab 2.1, task 4. R07 was extended to the hospital in district D-03 on 1 June 2026. Ask: which version should a January trip join? Session 2 answers with the as-of join.</p></aside>
 </section>
 
 <section class="slide" id="conformed-dimensions" data-lo="LO3">
@@ -172,8 +172,8 @@ JOIN dim_route r
   <h2>Per kilometre, R07 barely changed; per trip, it jumped</h2>
   <table class="t">
     <tr><th>Version</th><th class="num">Length</th><th class="num">Departed trips</th><th class="num">Taps</th><th class="num">Taps per trip-km</th></tr>
-    <tr><td>Al-Rawdah Feeder (Jan to May)</td><td class="num">11.4</td><td class="num">3,068</td><td class="num">22,716</td><td class="num">0.649</td></tr>
-    <tr><td>Al-Rawdah Hospital Feeder (Jun to Oct)</td><td class="num">15.8</td><td class="num">3,187</td><td class="num">33,513</td><td class="num">0.666</td></tr>
+    <tr><td>District D-03 Feeder (Jan to May)</td><td class="num">11.4</td><td class="num">3,068</td><td class="num">22,716</td><td class="num">0.649</td></tr>
+    <tr><td>District D-03 Hospital Feeder (Jun to Oct)</td><td class="num">15.8</td><td class="num">3,187</td><td class="num">33,513</td><td class="num">0.666</td></tr>
   </table>
   <div class="callout warn mt"><b>With the current row for every date</b> the first five months show 0.469 taps per km: a fall that never happened.</div>
   <aside class="notes"><p>From Lab 2.2. Taps per trip went from 7.4 to 10.5 because the route got longer and reaches a hospital. Per kilometre, demand density is almost unchanged. Which number goes to planning depends on the question; either way it must use the right version.</p></aside>
@@ -365,7 +365,7 @@ FROM taps JOIN punct USING (route_id)</code></pre>
 <section class="slide" id="ossie-document" data-lo="LO3">
   <div class="kicker">What the file holds</div>
   <h2>Datasets with fields, relationships from many to one, metrics</h2>
-  <pre class="code s" data-file="labs/data/semantic/wadi_noor_transit.yaml (excerpt)"><code class="language-yaml">datasets:
+  <pre class="code s" data-file="labs/data/semantic/bus_network.yaml (excerpt)"><code class="language-yaml">datasets:
   - name: trips
     source: SELECT t.*, r.route_key FROM fct_trip t LEFT JOIN dim_route r ON ...
     primary_key: [trip_id]
@@ -433,7 +433,7 @@ relationships:
   <h2>Access rules ride in an extension that other tools may ignore</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="the model's extension"><code class="language-yaml">nonportable_extensions:
-  - vendor_name: WADI_NOOR
+  - vendor_name: BUS_OPERATOR
     data:
       roles:
         network_analyst: {clearance: Public}
@@ -458,7 +458,7 @@ relationships:
     <li>They cover ratios, distinct counts, Hijri months, the R07 versions, holidays and the October week</li>
     <li>25 of 25 is the evidence for the third course outcome</li>
   </ul>
-  <aside class="notes"><p>The reference queries live in labs/_tools/make_reference.py, written in plain SQL over the warehouse and never through wnt_semantic.py; participants receive only the expected rows in data/semantic/test_queries.yaml. A test whose reference was produced by the system under test proves only that the system agrees with itself. The capstone asks for the same on the fares area.</p></aside>
+  <aside class="notes"><p>The reference queries live in labs/_tools/make_reference.py, written in plain SQL over the warehouse and never through transit_semantic.py; participants receive only the expected rows in data/semantic/test_queries.yaml. A test whose reference was produced by the system under test proves only that the system agrees with itself. The capstone asks for the same on the fares area.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO3">

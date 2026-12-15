@@ -5,7 +5,7 @@
 # %% [markdown]
 # # Lab 4.3 · Forty questions, two configurations
 #
-# Day 4 · Session 3 (With and without the semantic layer) · 25 min. Nabih answered the 40 certified questions twice:
+# Day 4 · Session 3 (With and without the semantic layer) · 25 min. The agent answered the 40 certified questions twice:
 # once writing SQL against the raw warehouse, once asking the semantic layer for governed metrics. You score both
 # runs, classify every wrong answer and compare accuracy by question type.
 #
@@ -34,13 +34,13 @@ if IN_COLAB:
     os.chdir("/content/ds-307/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("wnt.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("transit.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import wnt as W
-import wnt_agent as A
+import transit as W
+import transit_agent as A
 OUT = W.lab_dir("D4_3")
 
 # %% [markdown]
@@ -56,14 +56,14 @@ W.show(batch[["id", "type", "config", "value", "refused"]].head(6))
 def rerun_live():
     """With OPENROUTER_API_KEY set: your own batch run of the 40 questions (about 80 model calls; free models are
     rate-limited, so allow several minutes)."""
-    import wnt_semantic as S
+    import transit_semantic as S
     con = W.db()
-    model = S.Model(S.load("data/semantic/wadi_noor_transit.yaml"), con)
+    model = S.Model(S.load("data/semantic/bus_network.yaml"), con)
     rows = []
     for cfg in ("raw", "semantic"):
-        nabih = A.Agent(cfg, con, model if cfg == "semantic" else None, log=OUT / "batch_live.jsonl")
+        agent = A.Agent(cfg, con, model if cfg == "semantic" else None, log=OUT / "batch_live.jsonl")
         for c in CERT.values():
-            a = nabih.ask(c)
+            a = agent.ask(c)
             rows.append({"id": c["id"], "type": c["type"], "config": cfg, "mode": a["mode"], "value": a["value"],
                          "refused": a["refused"], "query": str(a["query"]), "note": a["note"] or ""})
     return pd.DataFrame(rows).astype({"value": str})

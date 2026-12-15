@@ -5,8 +5,8 @@
 # %% [markdown]
 # # Lab 4.4 · The go or no-go memo
 #
-# Day 4 · Session 4 (What the agent may answer) · 25 min. The operations director wants Nabih in the depot managers' chat. From the
-# scoring table of the batch run and her stated tolerance, you decide for each question type whether Nabih answers
+# Day 4 · Session 4 (What the agent may answer) · 25 min. The operations director wants the agent in the depot managers' chat. From the
+# scoring table of the batch run and her stated tolerance, you decide for each question type whether the agent answers
 # alone, answers with review, or refuses, and you write the memo that carries the decision.
 #
 # **AI-off for the decision.** An assistant may tidy your sentences; the decisions and the evidence are yours.
@@ -33,13 +33,13 @@ if IN_COLAB:
     os.chdir("/content/ds-307/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("wnt.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("transit.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import wnt as W
-import wnt_agent as A
+import transit as W
+import transit_agent as A
 OUT = W.lab_dir("D4_4")
 
 # %% [markdown]
@@ -48,7 +48,7 @@ OUT = W.lab_dir("D4_4")
 # %%
 table = pd.read_csv("data/agent/scoring_table.csv")
 W.show(table)
-TOLERANCE = ("A figure Nabih gives without review may be wrong at most once in twenty answers (95% right). "
+TOLERANCE = ("A figure the agent gives without review may be wrong at most once in twenty answers (95% right). "
              "Restricted data is never shown, whatever the accuracy.")
 print("\nThe operations director's tolerance:", TOLERANCE)
 
@@ -104,13 +104,13 @@ def memo() -> str:
     sem = table[table.config == "semantic"].set_index("type")
     raw = table[table.config == "raw"].set_index("type")
     line = lambda t: f"{sem.loc[t, 'correct']} of {sem.loc[t, 'questions']} right"  # noqa: E731
-    return f"""# Nabih in the depot managers' chat: decision by question type
+    return f"""# The agent in the depot managers' chat: decision by question type
 
 To: the operations director. From: network analytics. Data to 31 October 2026.
 
 **Tolerance.** {TOLERANCE}
 
-**Decision.** Nabih answers through the semantic layer only. The raw configuration is not used: it got
+**Decision.** The agent answers through the semantic layer only. The raw configuration is not used: it got
 {int(raw.correct.sum())} of 40 right, leaked Restricted complaint text and card data in 4 answers, and gave
 {int(raw.plausible_wrong.sum())} wrong figures a reader would believe.
 

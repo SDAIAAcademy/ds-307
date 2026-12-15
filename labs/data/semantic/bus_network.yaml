@@ -1,8 +1,8 @@
-# The semantic model of Wadi Noor Transit's network performance, as an Apache Ossie document (spec 0.3.0.dev0).
+# The semantic model of the network performance of a public city bus operator, as an Apache Ossie document (spec 0.3.0.dev0).
 # The reference state of Days 3 and 4. Lab 2.4 starts from model_starter.yaml, which lacks five metrics.
 version: 0.3.0.dev0
-name: wadi_noor_network_performance
-description: Trips, timepoints, boardings and complaints of Wadi Noor Transit, January to October 2026 (synthetic).
+name: bus_network_performance
+description: Trips, timepoints, boardings and complaints of a public city bus operator, January to October 2026 (synthetic).
 ai_context:
   instructions: >-
     Answer with the metrics defined here; never compute a metric from raw columns. Weeks start on Sunday.
@@ -80,7 +80,7 @@ datasets:
         datatype: Integer
         description: Pseudonymous card number. Personal data; never grouped, filtered or shown.
         nonportable_extensions:
-          - {vendor_name: WADI_NOOR, data: {classification: Restricted}}
+          - {vendor_name: BUS_OPERATOR, data: {classification: Restricted}}
     metrics:
       - name: boardings
         expression: {sql: COUNT(tap_id)}
@@ -111,7 +111,7 @@ datasets:
         datatype: String
         description: The complainant's own words; may hold names and phone numbers.
         nonportable_extensions:
-          - {vendor_name: WADI_NOOR, data: {classification: Restricted}}
+          - {vendor_name: BUS_OPERATOR, data: {classification: Restricted}}
     metrics:
       - name: complaints
         expression: {sql: COUNT(complaint_id)}
@@ -187,7 +187,7 @@ metrics:
     description: Complaints received per 10,000 card taps. The guardrail of the network tree.
     datatype: Decimal
 nonportable_extensions:
-  - vendor_name: WADI_NOOR
+  - vendor_name: BUS_OPERATOR
     data:
       owner: Data platform lead, data platform
       roles:

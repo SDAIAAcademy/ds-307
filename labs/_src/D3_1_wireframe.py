@@ -11,7 +11,7 @@
 #
 # **AI-off.** The choice of panels is the design skill; make it yourself.
 #
-# **Reference state.** `data/dashboard/brief.yaml` and the semantic model `data/semantic/wadi_noor_transit.yaml`.
+# **Reference state.** `data/dashboard/brief.yaml` and the semantic model `data/semantic/bus_network.yaml`.
 #
 # **Tasks**
 # - [ ] 1 · Read the brief: audience, decision, cadence (5')
@@ -32,16 +32,16 @@ if IN_COLAB:
     os.chdir("/content/ds-307/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("wnt.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("transit.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import yaml
-import wnt as W
-import wnt_semantic as S
-import wnt_dash as D
+import transit as W
+import transit_semantic as S
+import transit_dash as D
 con = W.db()
-model = S.Model(S.load("data/semantic/wadi_noor_transit.yaml"), con)
+model = S.Model(S.load("data/semantic/bus_network.yaml"), con)
 brief = W.yaml_load("data/dashboard/brief.yaml")
 
 # %% [markdown]

@@ -1,6 +1,6 @@
-# The scripted stand-in of Nabih: for each certified question and configuration, the query the agent runs
+# The scripted stand-in of the agent: for each certified question and configuration, the query the agent runs
 # when no model key is set. Written to resemble errors that text-to-SQL agents make; it is NOT a recording
-# of a model. The query is run for real by wnt_agent.Agent.
+# of a model. The query is run for real by transit_agent.Agent.
 answers:
   Q01:
     raw:

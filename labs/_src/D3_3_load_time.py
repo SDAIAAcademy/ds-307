@@ -12,7 +12,7 @@
 #
 # **AI-tutor.** An assistant may explain a DuckDB plan; the timings and the equality test are yours.
 #
-# **Reference state.** The semantic model `data/semantic/wadi_noor_transit.yaml` and the reference route-day table
+# **Reference state.** The semantic model `data/semantic/bus_network.yaml` and the reference route-day table
 # `data/reference/d3_3_route_day.json`.
 #
 # **Tasks**
@@ -34,19 +34,19 @@ if IN_COLAB:
     os.chdir("/content/ds-307/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("wnt.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("transit.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import json
 import pandas as pd
-import wnt as W
-import wnt_semantic as S
+import transit as W
+import transit_semantic as S
 con = W.db()
-model = S.Model(S.load("data/semantic/wadi_noor_transit.yaml"), con)
+model = S.Model(S.load("data/semantic/bus_network.yaml"), con)
 BUDGET = W.yaml_load("data/dashboard/brief.yaml")["load_time_budget_seconds"]
 DAYS = pd.date_range("2026-10-04", "2026-10-31").strftime("%Y-%m-%d").tolist()
-DAYS = W.pick(DAYS, DAYS[-7:])           # quick mode (WNT_QUICK=1): the last week only
+DAYS = W.pick(DAYS, DAYS[-7:])           # quick mode (TRANSIT_QUICK=1): the last week only
 ROUTES = sorted(model.query(["trips.scheduled_trips"], ["routes.route_id"]).route_id)
 OUT = W.lab_dir("D3_3")
 print(len(ROUTES), "routes x", len(DAYS), "days =", len(ROUTES) * len(DAYS), "tiles; budget", BUDGET, "s")

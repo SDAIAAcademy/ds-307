@@ -5,7 +5,7 @@
 [Metrics, Semantic Models and Dashboards (DS-307) - SDAIA Academy](https://github.com/SDAIAAcademy/ds-307)
 
 **Author:** <name>
-**Area:** fares and concessions of Wadi Noor Transit (synthetic data)
+**Area:** fares and concessions of a public city bus operator (synthetic data)
 **Agent mode:** <live, with which free model / scripted stand-in, with your own stand-in file>
 
 ## The decision

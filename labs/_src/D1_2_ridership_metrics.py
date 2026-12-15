@@ -5,8 +5,8 @@
 # %% [markdown]
 # # Lab 1.2 · Four ridership definitions
 #
-# Day 1 · Session 2 (Anatomy of a metric definition) · 25 min. "Ridership" means four different numbers at Wadi Noor
-# Transit. You count all four for the week of 13 to 19 September 2026, write each as a governed definition that
+# Day 1 · Session 2 (Anatomy of a metric definition) · 25 min. "Ridership" means four different numbers at a public city bus
+# operator (the case organisation). You count all four for the week of 13 to 19 September 2026, write each as a governed definition that
 # someone else can compute, run the peer checklist and reconcile every definition to the source totals.
 #
 # **AI-tutor.** An assistant may explain an error message; it does not write the definitions.
@@ -33,12 +33,12 @@ if IN_COLAB:
     os.chdir("/content/ds-307/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("wnt.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("transit.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import yaml
-import wnt as W
+import transit as W
 con = W.db()
 W.linked_view(con)   # boarding_linked: every tap, with journey_start = 1 when the card made no tap in the hour before
 WEEK = ("2026-09-13", "2026-09-19")

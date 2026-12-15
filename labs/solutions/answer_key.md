@@ -1,6 +1,6 @@
 # Trainer's answer key
 
-What is planted in the Wadi Noor Transit data, where each lab finds it, and the answers of the deck checkpoints.
+What is planted in the data of the bus operator (the case organisation), where each lab finds it, and the answers of the deck checkpoints.
 Every figure below is produced by `prepare_data.py` (seed 307) and checked by the labs; rerun
 `_tools/make_reference.py` after any change to the generator.
 

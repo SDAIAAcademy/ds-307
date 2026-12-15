@@ -5,7 +5,7 @@
 # %% [markdown]
 # # Lab 1.1 · Three on-time figures
 #
-# Day 1 · Session 1 (Why three reports disagree) · 25 min. The September reports of Wadi Noor Transit give three
+# Day 1 · Session 1 (Why three reports disagree) · 25 min. The September reports of a public city bus operator (the case organisation) give three
 # on-time figures: 80.7%, 66.0% and 58.4%. You reproduce each from the rule its owner wrote, walk from one figure to
 # another one rule at a time, and write the diagnosis that names the cause of each difference.
 #
@@ -32,11 +32,11 @@ if IN_COLAB:
     os.chdir("/content/ds-307/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("wnt.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("transit.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import wnt as W
+import transit as W
 con = W.db()
 REPORTS = W.yaml_load("data/reports/three_reports.yaml")
 for key, r in REPORTS.items():

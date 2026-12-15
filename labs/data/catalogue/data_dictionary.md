@@ -1,4 +1,4 @@
-# Data dictionary: the Wadi Noor Transit warehouse (synthetic, 1 January to 31 October 2026)
+# Data dictionary: the warehouse of a public city bus operator (synthetic, 1 January to 31 October 2026)
 
 Owner of the warehouse: the data platform lead. Classification of every table is Public unless a
 column says otherwise. Weeks start on Sunday. Dates are service dates: a trip after midnight belongs to the day it

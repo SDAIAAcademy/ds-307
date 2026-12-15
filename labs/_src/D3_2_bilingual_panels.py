@@ -12,7 +12,7 @@
 #
 # **AI-tutor.** An assistant may explain an Altair error; the panels are yours.
 #
-# **Reference state.** `data/semantic/wadi_noor_transit.yaml`, `data/dashboard/brief.yaml` and the wireframe of
+# **Reference state.** `data/semantic/bus_network.yaml`, `data/dashboard/brief.yaml` and the wireframe of
 # Lab 3.1 (its reference is in `data/reference/d3_1_wireframe.json`).
 #
 # **Tasks**
@@ -34,17 +34,17 @@ if IN_COLAB:
     os.chdir("/content/ds-307/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("wnt.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("transit.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import re
 import pandas as pd
-import wnt as W
-import wnt_semantic as S
-import wnt_dash as D
+import transit as W
+import transit_semantic as S
+import transit_dash as D
 con = W.db()
-model = S.Model(S.load("data/semantic/wadi_noor_transit.yaml"), con)
+model = S.Model(S.load("data/semantic/bus_network.yaml"), con)
 brief = W.yaml_load("data/dashboard/brief.yaml")
 WEEK, PREV, PRIOR4 = "2026-10-25", "2026-10-18", ("2026-09-27", "2026-10-18")
 OUT = W.lab_dir("D3_2")
@@ -153,7 +153,7 @@ def render(panels: dict, lang: str) -> Path:
     ]
     # END SOLUTION
     return D.page(charts, lang, t["page"], OUT / f"dashboard_{lang}.html",
-                  notes=[D.TEXT[lang]["target"] + ": 85%", "Wadi Noor Transit (synthetic data)"])
+                  notes=[D.TEXT[lang]["target"] + ": 85%", "City bus operator (synthetic data)"])
 
 
 # %%
@@ -169,7 +169,7 @@ for lang, p in pages.items():
         W.check(f'dir="{"rtl" if lang == "ar" else "ltr"}"' in html, f"{p.name}: written, direction {'right to left' if lang == 'ar' else 'left to right'}")
         W.check(not re.search("[٠-٩]", html), f"{p.name}: Western digits only")
 if pages.get("ar"):
-    W.check("خط الروضة" in pages["ar"].read_text(encoding="utf-8") or "خط مستشفى الروضة" in pages["ar"].read_text(encoding="utf-8"),
+    W.check("خط حي D-03" in pages["ar"].read_text(encoding="utf-8") or "خط مستشفى حي D-03" in pages["ar"].read_text(encoding="utf-8"),
             "the Arabic page labels routes with their Arabic names")
 
 # %% [markdown]

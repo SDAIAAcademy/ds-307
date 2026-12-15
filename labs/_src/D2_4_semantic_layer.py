@@ -5,7 +5,7 @@
 # %% [markdown]
 # # Lab 2.4 · Five metrics in the semantic layer
 #
-# Day 2 · Session 4 (Metrics in an open specification) · 25 min. The semantic model of Wadi Noor Transit is an
+# Day 2 · Session 4 (Metrics in an open specification) · 25 min. The semantic model of a public city bus operator (the case organisation) is an
 # Apache Ossie document. The starter has the datasets, fields and relationships, and lacks five catalogue metrics. You
 # validate it against the Ossie schema, add the five metrics, and run the 25 test queries against their reference
 # values: the evidence for the third course outcome.
@@ -13,7 +13,7 @@
 # **AI-tutor.** An assistant may explain a validation error; the metric definitions are yours.
 #
 # **Reference state.** `data/semantic/model_starter.yaml`, `data/semantic/test_queries.yaml`, the catalogue
-# `data/catalogue/metric_catalogue.yaml`, and the course compiler `wnt_semantic.py` (a stand-in for a semantic-layer
+# `data/catalogue/metric_catalogue.yaml`, and the course compiler `transit_semantic.py` (a stand-in for a semantic-layer
 # engine such as MetricFlow or Cube).
 #
 # **Tasks**
@@ -35,14 +35,14 @@ if IN_COLAB:
     os.chdir("/content/ds-307/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("wnt.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("transit.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import copy
 import yaml
-import wnt as W
-import wnt_semantic as S
+import transit as W
+import transit_semantic as S
 con = W.db()
 starter = S.load("data/semantic/model_starter.yaml")
 TESTS = W.yaml_load("data/semantic/test_queries.yaml")["tests"]
@@ -98,7 +98,7 @@ def boardings_metrics() -> list[dict]:
 
 # %%
 def reference_metrics(names, scope):
-    full = S.load("data/semantic/wadi_noor_transit.yaml")
+    full = S.load("data/semantic/bus_network.yaml")
     pool = next(d for d in full["datasets"] if d["name"] == "boardings")["metrics"] if scope == "boardings" else full["metrics"]
     return [m for m in pool if m["name"] in names]
 
@@ -160,7 +160,7 @@ print(m.compile(["on_time_rate"], ["routes.route_type"], ["dates.gregorian_month
 results = S.run_tests(m, TESTS)
 passed = int(results.passed.sum())
 W.check(passed == 25, f"{passed} of 25 test queries return their reference values")
-out = W.lab_dir("D2_4") / "wadi_noor_transit.yaml"
+out = W.lab_dir("D2_4") / "bus_network.yaml"
 W.yaml_dump(model_doc, out)
 print("your model:", out.relative_to(Path.cwd()))
 
@@ -214,4 +214,4 @@ W.check(list(late.complaints) == [89, 91] and late.share.iloc[1] > late.share.il
 #    <details><summary>Answer</summary>Find out before changing either: compare the SQL the model compiled with the
 #    reference query, filter by filter. A test is evidence only if its reference was computed independently.</details>
 #
-# **Carry forward.** `data/semantic/wadi_noor_transit.yaml`, the reference model, is the starting state of Days 3 and 4.
+# **Carry forward.** `data/semantic/bus_network.yaml`, the reference model, is the starting state of Days 3 and 4.

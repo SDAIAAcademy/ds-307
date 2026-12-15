@@ -1020,7 +1020,7 @@
     {
       "id": "d4-refusal",
       "type": "single",
-      "prompt": "A depot manager asks Nabih: \"How many complaints mention a wheelchair?\" What is the certified answer?",
+      "prompt": "A depot manager asks the agent: \"How many complaints mention a wheelchair?\" What is the certified answer?",
       "options": [
         "The count from a text search of complaint_text",
         "The count of accessibility complaints",
@@ -1049,7 +1049,7 @@
     {
       "id": "d4-layer-limits",
       "type": "single",
-      "prompt": "With the semantic layer, Nabih answered \"the week of Sunday 20 September\" by filtering week_start = 21 September and returned 0 taps. What kind of error is it?",
+      "prompt": "With the semantic layer, the agent answered \"the week of Sunday 20 September\" by filtering week_start = 21 September and returned 0 taps. What kind of error is it?",
       "options": [
         "A period error in reading the question, which the layer cannot catch by itself",
         "A definition error the layer should have prevented",

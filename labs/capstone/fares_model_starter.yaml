@@ -2,8 +2,8 @@
 # It validates and answers two questions. You add the datasets, relationships, metrics and access rules your
 # catalogue needs. Search for CAPSTONE: below.
 version: 0.3.0.dev0
-name: wadi_noor_fares
-description: Pass sales of Wadi Noor Transit, January to October 2026 (synthetic). CAPSTONE - extend to single fares and taps.
+name: bus_fares
+description: Pass sales of a public city bus operator, January to October 2026 (synthetic). CAPSTONE - extend to single fares and taps.
 ai_context:
   instructions: >-
     Answer with the metrics defined here; never compute a metric from raw columns. "Month" means the Gregorian month
@@ -25,7 +25,7 @@ datasets:
         datatype: Integer
         description: Pseudonymous card number. Personal data; never grouped, filtered or shown.
         nonportable_extensions:
-          - {vendor_name: WADI_NOOR, data: {classification: Restricted}}
+          - {vendor_name: BUS_OPERATOR, data: {classification: Restricted}}
     metrics:
       - name: passes_sold
         expression: {sql: COUNT(sale_id)}
@@ -51,7 +51,7 @@ relationships:
 metrics: []
   # CAPSTONE: model-scoped metrics with AGG(), for example revenue per tap across sales and boardings
 nonportable_extensions:
-  - vendor_name: WADI_NOOR
+  - vendor_name: BUS_OPERATOR
     data:
       owner: Strategy and finance analyst, strategy and finance
       roles:

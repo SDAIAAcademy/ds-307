@@ -5,7 +5,7 @@
 # %% [markdown]
 # # Pre-work · Five warm-up queries
 #
-# Guided self-study before Day 1, about two hours with the reading. You meet the warehouse of Wadi Noor Transit and
+# Guided self-study before Day 1, about two hours with the reading. You meet the warehouse of a public city bus operator (the case organisation) and
 # check that the SQL this course assumes (joins, grouping, window functions) is at your fingertips. Then run
 # `00_setup_check.ipynb`.
 #
@@ -31,11 +31,11 @@ if IN_COLAB:
     os.chdir("/content/ds-307/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("wnt.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("transit.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import wnt as W
+import transit as W
 con = W.db()
 
 # %% [markdown]

@@ -8,7 +8,7 @@ No personal data leaves your entity's systems; what you hand in contains definit
 
 1. **Three governed definitions.** Pick one measure your team reports and two that feed it (a metric tree of three).
    Write each with name, question, formula, table, grain, filters, time logic, unit, owner and limits, and check it
-   with `wnt.lint()`. Reconcile each to a source total and note the query.
+   with `transit.lint()`. Reconcile each to a source total and note the query.
 2. **Ten certified questions.** Write ten questions a manager asks about these measures: at least two ratios, two
    that depend on the calendar (a Hijri month, a week that starts on Sunday, a holiday) and two that must be refused,
    with the reason. Give each the value, the query, the time logic and the tolerance.

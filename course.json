@@ -10,7 +10,7 @@
     "ar": "المقاييس والنماذج الدلالية ولوحات المعلومات"
   },
   "tagline": "Define each number once, model it, show it to the person who decides, and test the agent that answers questions about it",
-  "description": "Participants take over performance reporting for Wadi Noor Transit, a fictional bus operator whose three reports give three different on-time figures. On a synthetic warehouse of trips, boardings and routes they write governed metric definitions, build a semantic model that defines each metric once, design a dashboard for one decision within a load-time budget, trace an anomaly to its source, and test a conversational analytics agent on certified questions with and without the semantic layer. Platform-scale semantic layer design is DS-408.",
+  "description": "Participants take over performance reporting for a fictional city bus operator (the case organisation) whose three reports give three different on-time figures. On a synthetic warehouse of trips, boardings and routes they write governed metric definitions, build a semantic model that defines each metric once, design a dashboard for one decision within a load-time budget, trace an anomaly to its source, and test a conversational analytics agent on certified questions with and without the semantic layer. Platform-scale semantic layer design is DS-408.",
   "track": "data-science",
   "level": 300,
   "badge": {
@@ -67,7 +67,7 @@
     }
   ],
   "case_study": {
-    "name": "Wadi Noor Transit",
+    "name": "A public city bus operator",
     "summary": "A fictional city bus operator with twelve routes from three depots, whose operations, planning and board reports give three different on-time figures for the same month. A synthetic warehouse (January to October 2026, fixed seed) holds about 85,000 trips, 329,000 timepoint arrivals, 849,000 card taps, 2,400 complaints and 121,000 fare sales, with planted problems for every session."
   },
   "format": "intensive",
@@ -588,7 +588,7 @@
           "lab": {
             "id": "4.1",
             "title": "Ten questions, raw schema",
-            "summary": "Run Nabih on ten questions against the raw warehouse schema, log the SQL it writes, mark each answer against the governed figure and name each error.",
+            "summary": "Run the agent on ten questions against the raw warehouse schema, log the SQL it writes, mark each answer against the governed figure and name each error.",
             "minutes": 25,
             "href": "D4_1_agent_raw.ipynb",
             "steps": [

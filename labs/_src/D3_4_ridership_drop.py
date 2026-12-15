@@ -11,7 +11,7 @@
 #
 # **AI-tutor.** An assistant may suggest the next cut; the conclusion and the note are yours.
 #
-# **Reference state.** The warehouse in `data/warehouse/` and the semantic model `data/semantic/wadi_noor_transit.yaml`.
+# **Reference state.** The warehouse in `data/warehouse/` and the semantic model `data/semantic/bus_network.yaml`.
 #
 # **Tasks**
 # - [ ] 1 · Confirm the drop on the dashboard metric (4')
@@ -32,15 +32,15 @@ if IN_COLAB:
     os.chdir("/content/ds-307/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("wnt.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("transit.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import wnt as W
-import wnt_semantic as S
+import transit as W
+import transit_semantic as S
 con = W.db()
-model = S.Model(S.load("data/semantic/wadi_noor_transit.yaml"), con)
+model = S.Model(S.load("data/semantic/bus_network.yaml"), con)
 OUT = W.lab_dir("D3_4")
 WEEKS = ["dates.week_start BETWEEN DATE '2026-09-06' AND DATE '2026-10-25'"]
 

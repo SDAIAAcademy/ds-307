@@ -32,11 +32,11 @@ if IN_COLAB:
     os.chdir("/content/ds-307/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("wnt.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("transit.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import wnt as W
+import transit as W
 con = W.db()
 TABLES = ["fct_trip", "fct_timepoint", "fct_boarding", "fct_complaint", "dim_route", "dim_date", "dim_vehicle"]
 for t in TABLES:

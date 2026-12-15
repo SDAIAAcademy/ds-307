@@ -14,7 +14,7 @@ from pathlib import Path
 
 LABS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(LABS))
-import wnt as W  # noqa: E402
+import transit as W  # noqa: E402
 
 REF = LABS / "data" / "reference"
 OUT = {}
@@ -218,13 +218,13 @@ def day2(con):
     W.yaml_dump({"tests": tests}, LABS / "data" / "semantic" / "test_queries.yaml")
     print("wrote data/semantic/test_queries.yaml")
     # The starter model of Lab 2.4: the reference model without the five metrics the lab adds
-    doc = W.yaml_load(LABS / "data" / "semantic" / "wadi_noor_transit.yaml")
+    doc = W.yaml_load(LABS / "data" / "semantic" / "bus_network.yaml")
     for d in doc["datasets"]:
         if d["name"] == "boardings":
             d.pop("metrics")
     doc["metrics"] = [m for m in doc["metrics"] if m["name"] not in ("on_time_rate", "cancellation_rate")]
     head = ("# The starter model of Lab 2.4: the reference model without five metrics (boardings, unique_cards, journeys,\n"
-            "# on_time_rate, cancellation_rate). Written by _tools/make_reference.py from wadi_noor_transit.yaml.\n")
+            "# on_time_rate, cancellation_rate). Written by _tools/make_reference.py from bus_network.yaml.\n")
     (LABS / "data" / "semantic" / "model_starter.yaml").write_text(head + W.yaml_dump(doc), encoding="utf-8", newline="\n")
     print("wrote data/semantic/model_starter.yaml")
 
@@ -315,7 +315,7 @@ def day3(con):
         WHERE d.week_start BETWEEN DATE '2026-09-06' AND DATE '2026-10-25' GROUP BY 1 ORDER BY 1"""))
 
 
-# ---------------------------------------------------------------- Day 4: the certified questions of Nabih
+# ---------------------------------------------------------------- Day 4: the certified questions of the agent
 def _between(col, a, b):
     return f"{col} BETWEEN DATE '{a}' AND DATE '{b}'"
 
@@ -543,8 +543,8 @@ def _plan(x):
 
 def day4(con):
     import pandas as pd
-    import wnt_agent as A
-    import wnt_semantic as S
+    import transit_agent as A
+    import transit_semantic as S
 
     agent_dir = LABS / "data" / "agent"
     agent_dir.mkdir(parents=True, exist_ok=True)
@@ -564,20 +564,20 @@ def day4(con):
     head = ("# The 40 certified questions of Day 4: value, query, time logic and tolerance, or the refusal and its reason.\n"
             "# Written by _tools/make_reference.py from independent SQL over the warehouse. Weeks start on Sunday.\n")
     (agent_dir / "certified_questions.yaml").write_text(head + W.yaml_dump({"questions": certified}), encoding="utf-8", newline="\n")
-    head = ("# The scripted stand-in of Nabih: for each certified question and configuration, the query the agent runs\n"
+    head = ("# The scripted stand-in of the agent: for each certified question and configuration, the query the agent runs\n"
             "# when no model key is set. Written to resemble errors that text-to-SQL agents make; it is NOT a recording\n"
-            "# of a model. The query is run for real by wnt_agent.Agent.\n")
+            "# of a model. The query is run for real by transit_agent.Agent.\n")
     (agent_dir / "stand_in.yaml").write_text(head + W.yaml_dump({"answers": script}), encoding="utf-8", newline="\n")
     print("wrote data/agent/certified_questions.yaml and stand_in.yaml")
 
     # the batch run of Lab 4.3, and the scoring table of Lab 4.4
-    model = S.Model(S.load(LABS / "data/semantic/wadi_noor_transit.yaml"), con)
+    model = S.Model(S.load(LABS / "data/semantic/bus_network.yaml"), con)
     by_id = {c["id"]: c for c in certified}
     rows = []
     for cfg in ("raw", "semantic"):
-        nabih = A.Agent(cfg, con, model if cfg == "semantic" else None, live=False)
+        agent = A.Agent(cfg, con, model if cfg == "semantic" else None, live=False)
         for c in certified:
-            a = nabih.ask(c)
+            a = agent.ask(c)
             rows.append({"id": c["id"], "type": c["type"], "config": cfg, "mode": a["mode"],
                          "value": a["value"] if not isinstance(a["value"], str) else a["value"][:120],
                          "refused": a["refused"], "query": json.dumps(a["query"], ensure_ascii=False) if not isinstance(a["query"], str) else a["query"],

@@ -2,6 +2,7 @@
 
 ## 2027.2.0 (2026-12-14)
 
+- Case names (rule: no invented proper names for case organisations, no real places): the case organisation is now "a public city bus operator" (Arabic «مشغّل عام للنقل بالحافلات»), the agent under test is "the agent", and the routes that carried real district names are coded ("District D-01 Feeder" to "District D-04 Loop", R07 now reaches "the hospital in district D-03"). The helper modules are now `transit*.py`, the environment variables `TRANSIT_*`, and the semantic model file is `data/semantic/bus_network.yaml`. The warehouse was regenerated from the same seed: every value is unchanged, only the route names.
 - Added: `fare-two-figures` and `gross-net-deductions` (day 1, session 2): September single-trip fares as SAR 181,563 gross and SAR 131,094 net, and a definition that lists each deduction; checkpoint `check-net-gross`. Lab 1.2 has a look-at cell that computes the three fare figures.
 - Added: `agree-with-domain` (day 1, session 4): a KPI is drafted, reviewed with the team that runs the service, agreed and registered before it is published; checkpoint `check-kpi-agreed`.
 - Added: `share-and-count` and `share-needs-its-whole` (day 2, session 4): late-running complaints rose to 40% of all complaints while their count barely moved and their rate per 10,000 taps fell; checkpoint `check-share-count`. Lab 2.4 has a look-at cell that prints the share, the count and the rate.

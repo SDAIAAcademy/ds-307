@@ -1,6 +1,6 @@
-"""Shared helpers of the DS-307 labs (case: Wadi Noor Transit).
+"""Shared helpers of the DS-307 labs (case: a public city bus operator).
 
-    import wnt as W
+    import transit as W
     con = W.db()                  # an in-memory DuckDB connection with the eleven warehouse tables as views
     W.check(cond, "message")      # prints a pass or a fail mark, never stops the notebook
     W.reference("name")           # a supplied reference result, for the safety-net cells
@@ -19,13 +19,13 @@ LABS = Path(__file__).resolve().parent
 DATA = LABS / "data"
 WAREHOUSE = DATA / "warehouse"
 REF = DATA / "reference"
-QUICK = os.environ.get("WNT_QUICK", "") not in ("", "0")
+QUICK = os.environ.get("TRANSIT_QUICK", "") not in ("", "0")
 TABLES = ["dim_date", "dim_route", "dim_depot", "dim_vehicle", "dim_fare_type", "dim_fare_product",
           "fct_trip", "fct_timepoint", "fct_boarding", "fct_complaint", "fct_fare_sale"]
 
 
 def pick(full, quick):
-    """The small value in quick mode (WNT_QUICK=1), the full one otherwise."""
+    """The small value in quick mode (TRANSIT_QUICK=1), the full one otherwise."""
     return quick if QUICK else full
 
 
