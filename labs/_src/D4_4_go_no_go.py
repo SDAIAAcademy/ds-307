@@ -55,6 +55,9 @@ print("\nThe operations director's tolerance:", TOLERANCE)
 # %% [markdown]
 # 🔍 Read the `low90` column of the semantic rows. Eight of eight right is consistent with a true accuracy as low as
 # 75%: eight questions cannot prove 95%. The decision must say so.
+
+# %% [markdown]
+# ## 2 · Decide for each type (8')
 #
 # The decision rule agreed with the operations director:
 #

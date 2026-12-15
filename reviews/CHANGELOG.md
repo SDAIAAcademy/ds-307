@@ -14,3 +14,4 @@
 - Course outcome LO2 and the session outcomes of day 1 sessions 2 and 4, day 2 session 4 and day 3 sessions 2 and 4 name the new content.
 - Capstone: the next Academy course is DS-308 Data Storytelling and Decision Briefings. Notes that pointed to a course outside the track now say the topic is beyond this course.
 - Review fixes: in 35 practice items the right answer was the longest option (44 of 62 single-answer items before, 9 after); the key was shortened or a wrong option was given more detail. Every key is unchanged.
+- Review fixes: lab 4.4 had no heading for its step 2, so the notebook showed 17 of the 25 minutes; the step "Decide for each type (8')" now has its heading, as in the manifest.
