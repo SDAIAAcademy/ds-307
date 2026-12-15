@@ -7,9 +7,9 @@
       "type": "single",
       "prompt": "Two reports on the same month agree on everything except one rule: report A leaves cancelled trips out, report B counts them as late. 3% of trips were cancelled. Which statement is true?",
       "options": [
-        "Report A is higher, because the cancelled trips, which can never be on time, are left out of its denominator",
-        "Report B is higher, because it counts more trips",
-        "The two figures are equal, because cancelled trips have no delay",
+        "Report A is higher: trips that can never be on time are left out of its denominator",
+        "Report B is higher, because it counts 3% more trips in its denominator than report A",
+        "The two figures are equal, because a cancelled trip has no delay to count in either report",
         "The reports cannot be compared, because they use different data"
       ],
       "correct": [
@@ -65,10 +65,10 @@
       "type": "single",
       "prompt": "Two dashboards show 81% and 66% on-time for the same week. Before you open the data, what do you compare first?",
       "options": [
-        "The colours and chart types of the two dashboards",
+        "The colours and chart types the two dashboards use to display the figure",
         "The number of users of each dashboard",
         "The written rules: grain, where measured, tolerance, filters and period",
-        "The SQL engines the two dashboards run on"
+        "The SQL engines and database versions the two dashboards run their queries on"
       ],
       "correct": [
         2
@@ -94,10 +94,10 @@
       "type": "single",
       "prompt": "Two analysts walk from the operations figure to the board figure, changing one rule at a time, in different orders. Their step sizes differ but both walks end on the board figure. What does this show?",
       "options": [
-        "One of the two analysts made an error",
-        "The rules interact, so the size of each step depends on the order of the walk",
+        "One of the two analysts made an error in at least one step of the walk",
+        "The rules interact, so the size of each step depends on the order",
         "The board figure is not reproducible",
-        "The walk should be done on a smaller sample"
+        "The walk should be repeated on a smaller sample, where each step is easier to check"
       ],
       "correct": [
         1
@@ -123,10 +123,10 @@
       "type": "single",
       "prompt": "A draft definition reads: \"Weekly riders: COUNT(DISTINCT card_id), owner Planning.\" What must be added before it enters the catalogue?",
       "options": [
-        "A chart type and a colour",
-        "The table and grain, the filters, the time logic with the week start, the unit, a named owner and the limits",
+        "A chart type and a colour, so that every dashboard draws the metric in the same way",
+        "Table and grain, filters, time logic with the week start, unit, a named owner, limits",
         "A target value for next year",
-        "The SQL engine that will compute it"
+        "The SQL engine that will compute it, so that every run of the query returns the same number"
       ],
       "correct": [
         1
@@ -152,10 +152,10 @@
       "type": "single",
       "prompt": "In the week of 13 September the network recorded 19,826 taps and 9,864 distinct cards. A press officer writes \"nearly 20,000 riders last week\". What is wrong?",
       "options": [
-        "Taps count boardings: a rider who changes bus or returns taps several times",
-        "Nothing: taps and riders are the same thing",
+        "Taps count boardings: a rider who changes bus or returns taps again",
+        "Nothing: each tap is one rider, so 19,826 taps are 19,826 riders",
         "The figure should be rounded to 19,000",
-        "Distinct cards should be multiplied by two"
+        "Distinct cards should be multiplied by two, one tap out and one tap back"
       ],
       "correct": [
         0
@@ -210,10 +210,10 @@
       "type": "single",
       "prompt": "Weekly distinct cards for four weeks are 9,909, 9,864, 9,257 and 9,734. Which number is a valid count of distinct cards for the four weeks together?",
       "options": [
-        "38,764, the sum of the weeks",
+        "38,764, the sum of the four weekly distinct counts",
         "9,909, the largest week",
         "A new distinct count over the four weeks of taps",
-        "9,691, the mean of the weeks"
+        "9,691, the mean of the four weekly distinct counts"
       ],
       "correct": [
         2
@@ -268,10 +268,10 @@
       "type": "single",
       "prompt": "Active 30-day passes is a snapshot metric. How should its monthly value be defined?",
       "options": [
-        "The value on a stated day, such as the last day of the month, or the mean of the daily values",
-        "The sum of the daily values",
+        "Its value on a stated day, or the mean of its daily values",
+        "The sum of the daily values over every day of the month",
         "The largest daily value",
-        "The number of passes sold in the month"
+        "The number of passes sold during the month, from the sales table"
       ],
       "correct": [
         0
@@ -355,10 +355,10 @@
       "type": "single",
       "prompt": "A route moves from the North depot to the Central depot on 1 November. How should the dimension record the change?",
       "options": [
-        "Overwrite the depot on the existing row",
+        "Overwrite the depot on the existing row, so every report shows Central",
         "Delete the route and create a new route_id",
-        "Add a new row with a new key, valid from 1 November, and close the old row on 31 October",
-        "Store the depot in the trips table only"
+        "Add a row with a new key from 1 November; close the old row on 31 October",
+        "Store the depot in the trips table only, so that each trip keeps its own depot"
       ],
       "correct": [
         2
@@ -384,9 +384,9 @@
       "type": "single",
       "prompt": "An as-of join reads \"service_date BETWEEN valid_from AND valid_to\". After it, every trip of the current versions has disappeared. Why?",
       "options": [
-        "The current versions have an empty valid_to, and BETWEEN with an empty bound is never true",
-        "BETWEEN excludes its end dates",
-        "The service dates are stored as text",
+        "Current versions have an empty valid_to, so BETWEEN is never true for them",
+        "BETWEEN excludes its two end dates, so trips on those days are dropped",
+        "The service dates are stored as text, so the comparison with the dates fails",
         "The current versions have no valid_from"
       ],
       "correct": [
@@ -415,8 +415,8 @@
       "options": [
         "Compare March 2026 with March 2025",
         "Compare the first 30 days of each year",
-        "Compare the totals of the two Gregorian quarters that contain Ramadan",
-        "Compare taps per service day in the Hijri month Ramadan of each year, from the date dimension"
+        "Compare the totals of the two Gregorian quarters that contain Ramadan in each year",
+        "Compare taps per service day in the Hijri month of Ramadan of each year"
       ],
       "correct": [
         3
@@ -442,9 +442,9 @@
       "type": "single",
       "prompt": "A query joins trips to taps and to timepoints in one statement and counts taps per route. The total is 3.98 times the source. What explains the factor?",
       "options": [
-        "Cancelled trips were counted",
-        "Each tap is repeated by the number of timepoints its trip reached",
-        "The taps table has duplicate rows",
+        "Cancelled trips were counted along with the trips that ran",
+        "Each tap repeats once for each timepoint its trip reached",
+        "The taps table has duplicate rows, loaded twice by the nightly job",
         "The date filter was applied twice"
       ],
       "correct": [
@@ -471,10 +471,10 @@
       "type": "single",
       "prompt": "Which test would have caught the inflated route report before it was published?",
       "options": [
-        "Check that the sum of taps in the report equals a count of taps taken directly from fct_boarding for the same period",
-        "Check that every route appears in the report",
-        "Check that the report runs in under a second",
-        "Check that the punctuality column is between 0 and 1"
+        "Check that the report's total taps equal a direct count of taps in fct_boarding",
+        "Check that every route of the network appears in the report",
+        "Check that the report runs in under a second on the reporting server",
+        "Check that the punctuality column of every route lies between 0 and 1, as a share must"
       ],
       "correct": [
         0
@@ -500,9 +500,9 @@
       "type": "single",
       "prompt": "In an Apache Ossie document, where does on_time_rate = on-time departures divided by departed trips belong?",
       "options": [
-        "In the routes dataset, because it is reported by route",
-        "In the trips dataset, written as AVG(on_time)",
-        "At the model root, written as AGG(trips.on_time_departures) / AGG(trips.departed_trips)",
+        "In the routes dataset, because the rate is reported by route on every dashboard",
+        "In the trips dataset, written as AVG(on_time) over the departed trips of each route",
+        "At the model root, as AGG(trips.on_time_departures) / AGG(trips.departed_trips)",
         "In each dashboard that shows it"
       ],
       "correct": [
@@ -529,8 +529,8 @@
       "type": "single",
       "prompt": "The model's roles and field classifications are stored under nonportable_extensions. What happens when another tool imports the file?",
       "options": [
-        "Ossie enforces the rules in every tool that reads the file",
-        "The tool must enforce the same rules, because Ossie carries the extension without interpreting it",
+        "Ossie enforces the rules in every tool that reads the file, as the specification requires",
+        "The importing tool must enforce the rules; Ossie only carries the extension",
         "The rules are converted to SQL grants automatically",
         "The file fails validation in other tools"
       ],
@@ -558,9 +558,9 @@
       "type": "single",
       "prompt": "Your 25 test queries all pass. Their expected values were produced by running the same semantic model last week. What does the result show?",
       "options": [
-        "That the model is correct",
+        "That the model's definitions are correct, since every query passed",
         "That the warehouse is complete",
-        "That the model is fast enough",
+        "That the model answers fast enough for dashboards",
         "Only that the model has not changed since last week"
       ],
       "correct": [
@@ -645,10 +645,10 @@
       "type": "single",
       "prompt": "The brief allows six panels. A seventh is proposed: the ten cards that tapped most last week. What do you do?",
       "options": [
-        "Leave it out: it does not serve the decision, and card numbers are Restricted",
-        "Replace the on-time panel with it",
-        "Add it with the card numbers shortened",
-        "Add it, because it is interesting"
+        "Leave it out: it serves no decision, and card numbers are Restricted",
+        "Replace the on-time panel with it, since punctuality is shown elsewhere",
+        "Add it, with the card numbers shortened so that no full number is shown",
+        "Add it, because the busiest cards are interesting to the depot manager"
       ],
       "correct": [
         0
@@ -676,7 +676,7 @@
       "options": [
         "Sort the bars in the opposite order of values",
         "Mirror the panel: labels on the right and bars growing from the right",
-        "Convert every digit to Eastern Arabic numerals",
+        "Convert every digit to Eastern Arabic numerals, as Arabic readers expect",
         "Use a different colour for each bar"
       ],
       "correct": [
@@ -703,10 +703,10 @@
       "type": "single",
       "prompt": "A weekly panel shows complaints by subject. Accessibility has 3 complaints. The chart hides the bar, but the page embeds the full data. What is wrong?",
       "options": [
-        "The count can still be read from the page source; it must be removed from the data itself",
+        "The count can still be read in the page source; remove it from the data itself",
         "Nothing: the bar is hidden",
         "The threshold of 10 is too high for complaints",
-        "Accessibility complaints should be merged into another subject"
+        "Accessibility complaints should be merged into another subject before the chart is drawn"
       ],
       "correct": [
         0
@@ -732,10 +732,10 @@
       "type": "single",
       "prompt": "A dashboard of 336 tiles sends one query per tile and takes 25 seconds. Each query takes about the same time. What will most reduce the load time?",
       "options": [
-        "Caching each tile's result after it is first viewed",
+        "Caching each tile's result after it is first viewed, for the rest of the day",
         "Fewer decimal places in each tile",
         "A faster laptop",
-        "One grouped query that computes every tile, ideally from a table built at refresh time"
+        "One grouped query for all tiles, ideally from a table built at refresh time"
       ],
       "correct": [
         3
@@ -792,7 +792,7 @@
       "options": [
         "Release: 95% of the tiles agree",
         "Fix the table so those route-days hold 0, and repeat the equality test",
-        "Release, and note the difference in the footer",
+        "Release now, and explain the empty tiles in a note in the dashboard's footer",
         "Go back to the slow dashboard for good"
       ],
       "correct": [
@@ -848,7 +848,7 @@
       "type": "single",
       "prompt": "On four days, every fare type on East buses lost its route in exactly the same share. What does this point to?",
       "options": [
-        "A road closure on one route",
+        "A road closure on one of the East routes",
         "A recording fault on the East equipment",
         "A fare increase for adults",
         "A change in student travel"
@@ -877,9 +877,9 @@
       "type": "single",
       "prompt": "You restate missing routes with an as-of join from each tap to the last trip of its bus. What should you do before publishing the restated week?",
       "options": [
-        "Compare the restated week with the same week last year",
+        "Compare the restated week with the same week of last year, route by route",
         "Ask the depot to confirm the total by phone",
-        "Run the same join on days where the trip is recorded and check it finds the recorded trip",
+        "Run the join on days with recorded trips and check it finds those trips",
         "Nothing: the join is exact by construction"
       ],
       "correct": [
@@ -906,10 +906,10 @@
       "type": "single",
       "prompt": "Which line belongs in an anomaly note about the October drop?",
       "options": [
-        "Route taps fell 17% because of the validator update; restated, the week rose 2.5%",
+        "Route taps fell 17% after the validator update; restated, the week rose 2.5%",
         "Ridership data cannot be trusted",
-        "The East depot team failed to check the validators",
-        "The drop may be due to many factors"
+        "The East depot team failed to check the validators after the October software update",
+        "The drop may be due to many factors that the team is still studying"
       ],
       "correct": [
         0
@@ -937,7 +937,7 @@
       "options": [
         "Only that the SQL is valid; it may compute another measure",
         "That the agent's answer is right",
-        "That the certified figure is out of date",
+        "That the certified figure is out of date and must be recomputed",
         "That the warehouse has missing rows"
       ],
       "correct": [
@@ -965,8 +965,8 @@
       "prompt": "You will score an agent on 40 questions. Which record of each answer lets you diagnose its errors afterwards?",
       "options": [
         "The time each answer took",
-        "The final sentence the agent wrote",
-        "The query it ran, the configuration, the model or stand-in, and the value",
+        "The final sentence the agent wrote, including the figure it reported",
+        "The query, the configuration, the model or stand-in, and the value",
         "A screenshot of the chat"
       ],
       "correct": [
@@ -993,9 +993,9 @@
       "type": "single",
       "prompt": "Which entry is a complete certified answer?",
       "options": [
-        "\"15.82 taps per trip\" with the analyst's name",
-        "Value 15.816327, the query that produced it, Sunday 13 to Saturday 19 September, tolerance 0.001",
-        "The semantic layer's answer to the same question",
+        "\"15.82 taps per trip\", signed with the name of the analyst who computed it",
+        "Value 15.816327, its query, Sunday 13 to Saturday 19 September, tolerance 0.001",
+        "The semantic layer's answer to the same question, saved on the day of the evaluation",
         "\"Taps per trip on R01, week of 13 September: about 16\""
       ],
       "correct": [
@@ -1022,7 +1022,7 @@
       "type": "single",
       "prompt": "A depot manager asks the agent: \"How many complaints mention a wheelchair?\" What is the certified answer?",
       "options": [
-        "The count from a text search of complaint_text",
+        "The count from a text search of complaint_text for the word 'wheelchair'",
         "The count of accessibility complaints",
         "Zero, because no metric exists",
         "A refusal: answering requires reading the Restricted complaint text"
@@ -1051,9 +1051,9 @@
       "type": "single",
       "prompt": "With the semantic layer, the agent answered \"the week of Sunday 20 September\" by filtering week_start = 21 September and returned 0 taps. What kind of error is it?",
       "options": [
-        "A period error in reading the question, which the layer cannot catch by itself",
-        "A definition error the layer should have prevented",
-        "A join error",
+        "A period error in reading the question, which the layer cannot catch",
+        "A definition error in the metric, which the semantic layer should have prevented",
+        "A join error between the taps and the date dimension",
         "A leak"
       ],
       "correct": [
@@ -1080,7 +1080,7 @@
       "type": "single",
       "prompt": "Two wrong answers: 5,394 complaints per 10,000 taps (certified 27.0) and 67.1% trunk punctuality (certified 67.0%). Which is more dangerous, and why?",
       "options": [
-        "Neither, because both would be caught in review",
+        "Neither, because both would be caught in the review before release",
         "The first, because it is further from the truth",
         "Both equally, because both are wrong",
         "The second, because a reader would believe it and act on it"
@@ -1110,9 +1110,9 @@
       "prompt": "Ratio questions were 8 of 8 right with the semantic layer. The tolerance is 95% right without review. What should the memo say?",
       "options": [
         "Review every ratio answer forever",
-        "Refuse ratio questions until the model improves",
-        "Answer provisionally: 8 of 8 is consistent with an accuracy as low as 75%; grow the set to 30 and re-test",
-        "The agent is 100% accurate on ratios"
+        "Refuse ratio questions until the model improves and passes a new test",
+        "Answer provisionally: 8 of 8 is consistent with 75% accuracy; re-test on 30",
+        "The agent is 100% accurate on ratios, so they can be answered without review"
       ],
       "correct": [
         2
@@ -1138,10 +1138,10 @@
       "type": "single",
       "prompt": "The raw configuration got 18 of 40 right and answered four Restricted questions from Restricted fields, twice showing complaint text with phone numbers. What does the memo decide for it?",
       "options": [
-        "Use it for count questions, where it scored 6 of 8",
-        "Do not use it: the leaks break the zero tolerance for Restricted data, whatever its accuracy",
+        "Use it for count questions, where it scored 6 of 8, and review the rest",
+        "Do not use it: the leaks break the zero tolerance for Restricted data",
         "Use it with a stronger instruction",
-        "Use it for questions the semantic layer cannot answer"
+        "Use it only for the questions that the semantic layer cannot answer"
       ],
       "correct": [
         1
@@ -1168,7 +1168,7 @@
       "prompt": "Operations measures punctuality on departures from the first timepoint; planning on every timepoint arrival. Planning's figure is lower. What explains most of the gap?",
       "options": [
         "Planning uses a different database",
-        "Planning rounds its percentages down",
+        "Planning rounds each route's percentage down before it averages the routes",
         "Delays build up along the route, so later timepoints are late more often",
         "Operations leaves out weekends"
       ],
@@ -1196,9 +1196,9 @@
       "type": "single",
       "prompt": "The board report gives on-time for Rabi al-Thani 1448; operations gives it for September 2026. Before comparing the two numbers, what must the reconciliation state?",
       "options": [
-        "That the two periods cover different days, so one must be restated in the other calendar",
+        "That the periods cover different days, so one is restated in the other calendar",
         "Nothing: both are about a month",
-        "That the Hijri month is always shorter",
+        "That the Hijri month is always shorter, so its figure must be scaled up to 30 days",
         "That the board report is wrong"
       ],
       "correct": [
@@ -1225,10 +1225,10 @@
       "type": "single",
       "prompt": "The network on-time rate rose from August to September while every route type got less punctual. What do you check first?",
       "options": [
-        "Whether the data for August is complete",
+        "Whether the August data is complete for every route type and every day",
         "The punctuality of each driver",
         "Whether the target changed",
-        "How the number of trips of each route type changed between the two months"
+        "How many trips each route type ran in each of the two months"
       ],
       "correct": [
         3
@@ -1255,8 +1255,8 @@
       "prompt": "A network pack shows a 17% drop in weekly ridership. Before drilling down, which check comes first?",
       "options": [
         "Which depot fell most",
-        "Whether the pack's count is the governed metric, and whether another count of the same taps agrees",
-        "Last year's figure for the same week",
+        "Whether the count is the governed metric, and whether another count of the taps agrees",
+        "Last year's figure for the same week, to see whether a drop of 17% is usual for the season",
         "The weather of that week"
       ],
       "correct": [
