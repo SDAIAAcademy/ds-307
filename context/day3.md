@@ -1,7 +1,7 @@
 ---
 course: "Metrics, Semantic Models and Dashboards"
 code: "DS-307"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -28,9 +28,9 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 *Today*
 
 - **Session 1 · Dashboards start from a decision**: One audience, one decision, few panels
-- **Session 2 · Comparisons and bilingual layout**: Targets, prior periods and a layout that works in two directions
+- **Session 2 · Comparisons and bilingual layout**: Targets, prior periods, period against cumulative values, and a layout that works in two directions
 - **Session 3 · Load time is a design constraint**: Where the seconds go, and how to get them back
-- **Session 4 · Investigating an anomaly**: Drill down, segment, and separate data from demand
+- **Session 4 · Investigating an anomaly**: How many alerts chance raises, then drill down, segment, and separate data from demand
 
 #### [day3#review-day2] What does the semantic layer do with this request?
 
@@ -158,6 +158,7 @@ Turn the operations director's brief into a wireframe specification of at most s
 - Show a number against a target and a prior period
 - Lay out the same panel in Arabic and English
 - Suppress small counts before publishing
+- Show period values to judge change and cumulative values to judge progress
 
 #### [day3#three-panels] Every panel asks the semantic layer, never the raw tables
 
@@ -181,11 +182,31 @@ model.query(["on_time_rate", "trips.departed_trips"],
 | Route | Last week | Usual (4 weeks) | Reading |
 | --- | --- | --- | --- |
 | R09 East Trunk | 60.8% | 65.7% | always far below: timetable |
-| R01 Al-Nakheel to City Centre | 66.4% | 69.6% | always below: timetable |
-| R11 Al-Faisaliyah Feeder | 76.4% | 85.5% | a bad week: reserve bus |
-| R02 Al-Wurud Loop | 77.7% | 85.2% | a bad week: reserve bus |
+| R01 District D-02 to City Centre | 66.4% | 69.6% | always below: timetable |
+| R11 District D-01 Feeder | 76.4% | 85.5% | a bad week: reserve bus |
+| R02 District D-04 Loop | 77.7% | 85.2% | a bad week: reserve bus |
 
 > **Two comparisons, two actions.** The target says "below"; the usual level says "unusual".
+
+#### [day3#cumulative-climbs] A year-to-date line climbs even in a bad month
+
+*Period or cumulative*
+
+| Card taps | July | August | September | September against August |
+| --- | --- | --- | --- | --- |
+| In the month (period) | 91,883 | 95,536 | 84,063 | -12.0% |
+| Year to date (cumulative) | 582,396 | 677,932 | 761,995 | +12.4% |
+
+> **What goes wrong.** A cumulative total can only rise while events keep arriving. A rising year-to-date line says nothing about whether this month was better.
+
+#### [day3#period-for-decisions] Compare periods to see change; keep the cumulative for progress to an annual target
+
+*Which to show*
+
+- **Period value.** This week or this month, against the same period before or a year ago. It answers "did it change?"
+- **Cumulative value.** Year to date, against the target's path to the same date. It answers "are we on track for the year?"
+
+> **Say which in the title and the time logic.** "Taps in September" and "taps, 1 January to 30 September" are two metrics.
 
 #### [day3#rtl-mirroring] In Arabic the panel mirrors; it is not only translated
 
@@ -230,6 +251,17 @@ model.query(["on_time_rate", "trips.departed_trips"],
 - B. The numbers must be recomputed for Arabic readers
 - C. The colours must change
 - D. The route labels and the start of the bars must move to the right, with Arabic route names
+
+#### [day3#check-cumulative] Are complaints still growing?
+
+*Checkpoint*
+
+**Question:** A panel shows complaints this year: 1,675 at the end of July, 1,938 at the end of August and 2,165 at the end of September. A manager writes "complaints keep growing". Which reading is right?
+
+- A. Monthly complaints fell from 263 in August to 227 in September
+- B. Complaints grew 11.7% from August to September
+- C. Complaints run at about 240 a month and are stable
+- D. The panel cannot say anything about single months
 
 #### [day3#lab-3-2] Three bilingual panels
 
@@ -343,6 +375,7 @@ Time a slow dashboard panel by panel, find where the time goes, pre-aggregate a 
 - Drill a change down a tree of segments
 - Tell a data fault from a change in demand
 - Write an anomaly note with cause, segments and correction
+- Estimate how many alerts chance alone raises when many checks run each week
 
 #### [day3#the-alarm] "Route ridership down 17% in the week of 4 October"
 
@@ -404,6 +437,29 @@ Time a slow dashboard panel by panel, find where the time goes, pre-aggregate a 
 - size: restated by bus, 20,112 taps (+2.5%); no route lost riders
 - change: the pack shows taps without a route; a test fails above 1% a day
 
+#### [day3#many-checks] Check 24 numbers a week and chance alone raises an alert in almost half the weeks
+
+*Alerts and chance*
+
+| Rule: alert when a route is 2 standard deviations worse than its usual level | Value |
+| --- | --- |
+| Checks per week: 12 routes × 2 metrics (on-time rate, cancellation rate) | 24 |
+| Chance that one stable check breaks the rule | about 2.3% |
+| Expected chance alerts in 27 ordinary weeks: 648 × 0.023 | about 15 |
+| Alerts raised in those 27 weeks, with no event behind them | 17 |
+| Weeks with at least one alert | 13 of 27 |
+
+#### [day3#fewer-false-alerts] Declare few checks, ask for more evidence, and confirm before acting
+
+*Fewer false alerts*
+
+- **Fewer checks**: only the metrics the decision uses, chosen before the season
+- **A stricter rule**: 3 standard deviations raised 1 alert in the 27 weeks
+- **Persistence**: two weeks in a row raised none; a real fault lasts
+- **Confirm**: a second count of the same events, as for the October drop
+
+- **The price.** A stricter or slower rule also finds a real problem later. Choose it by what a missed week costs against a wasted investigation.
+
 #### [day3#simpson] The network improved while every route type got worse
 
 *When the mix moves*
@@ -426,6 +482,17 @@ Time a slow dashboard panel by panel, find where the time goes, pre-aggregate a 
 - C. A school holiday in the East
 - D. East trips were cancelled
 
+#### [day3#check-false-alerts] Three alerts this week. What first?
+
+*Checkpoint*
+
+**Question:** A dashboard checks 6 metrics on 20 routes every week. A stable metric breaks its alert rule in 2.5% of weeks. This week 3 alerts fired. What do you do first?
+
+- A. Send a supervisor to each of the three routes today
+- B. Lower the rule to 1 standard deviation to catch problems early
+- C. Report the alert rule as broken to the data platform lead
+- D. Expect about 3 chance alerts; confirm each with a second count first
+
 #### [day3#lab-3-4] The October ridership drop
 
 Lab 3.4 · 25 min
@@ -446,7 +513,7 @@ Drill into the seeded drop in weekly ridership, segment it by depot, route, day,
 
 - **Decision first.** One audience, one decision, at most six panels, each with a comparison and an owner.
 - **Fast and the same.** Aggregate once, keep the parts of each ratio, prove every tile equal.
-- **Data before demand.** Drill down, segment, validate a restatement, write four lines.
+- **Data before demand.** Expect chance alerts; drill down, segment, validate, write four lines.
 
 #### [day3#next] Day 4: Let an agent answer
 

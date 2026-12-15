@@ -147,9 +147,9 @@ tests:
   where:
   - routes.route_id = 'R07'
   expected:
-  - route_name_en: Al-Rawdah Feeder
+  - route_name_en: District D-03 Feeder
     boardings: 22716
-  - route_name_en: Al-Rawdah Hospital Feeder
+  - route_name_en: District D-03 Hospital Feeder
     boardings: 33513
 - id: t15
   question: On-time rate by month, August to October

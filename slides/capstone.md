@@ -1,7 +1,7 @@
 ---
 course: "Metrics, Semantic Models and Dashboards"
 code: "DS-307"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -105,7 +105,7 @@ Rehearse once, record a backup, try the demo on this screen.
 
 - **Your project stays yours:** keep it reproducible and add the next improvement you named today
 - **Follow-up task:** three governed definitions and ten certified questions for a measure your own team reports (`labs/followup/README.md`)
-- **Next Academy course:** DS-408 Analytics Products: Semantic Layers and Conversational Analytics
+- **Next Academy course:** DS-308 Data Storytelling and Decision Briefings
 
 #### [capstone#thanks] Thank you
 

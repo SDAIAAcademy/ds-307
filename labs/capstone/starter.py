@@ -26,9 +26,9 @@ HERE = Path(__file__).resolve().parent
 LABS = HERE.parent
 sys.path.insert(0, str(LABS))
 
-import wnt as W  # noqa: E402
-import wnt_agent as A  # noqa: E402
-import wnt_semantic as S  # noqa: E402
+import transit as W  # noqa: E402
+import transit_agent as A  # noqa: E402
+import transit_semantic as S  # noqa: E402
 
 RESULTS = HERE / "results"
 
@@ -76,11 +76,11 @@ def cmd_score(a):
     con = W.db()
     model = _model(a.model, con)
     cert = W.yaml_load(a.certified)["questions"]
-    nabih = A.Agent("semantic", con, model, script=a.stand_in, log=RESULTS / "agent_log.jsonl")
+    agent = A.Agent("semantic", con, model, script=a.stand_in, log=RESULTS / "agent_log.jsonl")
     RESULTS.mkdir(exist_ok=True)
     rows = []
     for c in cert:
-        ans = nabih.ask(c)
+        ans = agent.ask(c)
         rows.append({"id": c["id"], "type": c["type"], "mode": ans["mode"], "value": ans["value"],
                      "refused": ans["refused"], "correct": A.score(ans, c)})
     import pandas as pd

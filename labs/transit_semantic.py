@@ -1,7 +1,7 @@
 """A small semantic-layer compiler for Apache Ossie documents (the course's stand-in for MetricFlow or Cube).
 
-    import wnt_semantic as S
-    doc = S.load("data/semantic/wadi_noor_transit.yaml")
+    import transit_semantic as S
+    doc = S.load("data/semantic/bus_network.yaml")
     S.validate(doc)                          # [] when the document passes the Ossie JSON Schema and the course rules
     m = S.Model(doc, con)
     m.query(["on_time_rate"], ["routes.route_type", "dates.gregorian_month"], where=["dates.gregorian_month = '2026-09'"])
@@ -13,7 +13,7 @@ What it does, as a semantic layer engine does:
   (from -> to), so a grouping never fans out; a request that would need a one-to-many join is refused;
 - metrics of different datasets are aggregated first, then joined on the requested dimensions;
 - a model-scoped metric written with AGG(dataset.metric) is computed from those aggregates;
-- access: the model's nonportable extension (vendor WADI_NOOR) names roles with a row filter, and fields carry a
+- access: the model's nonportable extension (vendor BUS_OPERATOR) names roles with a row filter, and fields carry a
   classification; a role may not group by, filter on or select a field above its clearance.
 Ossie itself defines no access rules: they ride in the extension, which another tool would ignore.
 """
@@ -27,7 +27,7 @@ from pathlib import Path
 
 LABS = Path(__file__).resolve().parent
 SCHEMA = LABS / "data" / "semantic" / "ossie-schema.json"
-VENDOR = "WADI_NOOR"
+VENDOR = "BUS_OPERATOR"
 LEVELS = ["Public", "Restricted", "Secret", "Top Secret"]
 
 

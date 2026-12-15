@@ -1,7 +1,7 @@
 ---
 course: "Metrics, Semantic Models and Dashboards"
 code: "DS-307"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -30,7 +30,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Session 1 · Star schemas for analysis**: Facts at a stated grain, dimensions that describe them
 - **Session 2 · Changing dimensions and calendars**: Type 2 history for a re-routed line, and two calendars in one date table
 - **Session 3 · Fan-out and join paths**: Fan and chasm traps, and the test that catches them
-- **Session 4 · Metrics in an open specification**: A semantic model as an open document: datasets, relationships, metrics
+- **Session 4 · Metrics in an open specification**: A semantic model as an open document: datasets, relationships, metrics, and shares defined with their whole
 
 #### [day2#review-day1] Which part of the definition is missing?
 
@@ -71,7 +71,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 > **Ask of every column:** do I add it up, or do I slice by it? The answer places it in a fact or in a dimension.
 
-#### [day2#star-of-wadi-noor] Four facts share dates, routes and vehicles
+#### [day2#star-of-the-network] Four facts share dates, routes and vehicles
 
 *The star*
 
@@ -100,8 +100,8 @@ FROM fct_timepoint;
 
 | route_key | route_id | route_name_en | length_km | valid_from | valid_to |
 | --- | --- | --- | --- | --- | --- |
-| 7 | R07 | Al-Rawdah Feeder | 11.4 | 2026-01-01 | 2026-05-31 |
-| 8 | R07 | Al-Rawdah Hospital Feeder | 15.8 | 2026-06-01 | (open) |
+| 7 | R07 | District D-03 Feeder | 11.4 | 2026-01-01 | 2026-05-31 |
+| 8 | R07 | District D-03 Hospital Feeder | 15.8 | 2026-06-01 | (open) |
 
 - `route_id` is the natural key riders use; `route_key` identifies one version
 - A join on `route_id` returns **91,418 rows for 85,010 trips**: every R07 trip twice
@@ -181,8 +181,8 @@ JOIN dim_route r
 
 | Version | Length | Departed trips | Taps | Taps per trip-km |
 | --- | --- | --- | --- | --- |
-| Al-Rawdah Feeder (Jan to May) | 11.4 | 3,068 | 22,716 | 0.649 |
-| Al-Rawdah Hospital Feeder (Jun to Oct) | 15.8 | 3,187 | 33,513 | 0.666 |
+| District D-03 Feeder (Jan to May) | 11.4 | 3,068 | 22,716 | 0.649 |
+| District D-03 Hospital Feeder (Jun to Oct) | 15.8 | 3,187 | 33,513 | 0.666 |
 
 > **With the current row for every date** the first five months show 0.469 taps per km: a fall that never happened.
 
@@ -360,6 +360,7 @@ Find the join that inflates boardings in a route report, write a reconciliation 
 - Write datasets, fields, relationships and metrics in an Apache Ossie document
 - Tell a dataset-scoped from a model-scoped metric
 - Validate a model and run test queries against it
+- Tell a share from a count and define a share with its whole
 
 #### [day2#define-once] Write each metric once; every tool asks for it by name
 
@@ -384,7 +385,7 @@ Tools: MetricFlow, Cube Core, Apache Ossie files
 *What the file holds*
 
 ```yaml
-# file: labs/data/semantic/wadi_noor_transit.yaml (excerpt)
+# file: labs/data/semantic/bus_network.yaml (excerpt)
 datasets:
   - name: trips
     source: SELECT t.*, r.route_key FROM fct_trip t LEFT JOIN dim_route r ON ...
@@ -407,6 +408,29 @@ relationships:
 
 > **AGG() is the ratio of sums.** The division happens after both parts are aggregated, so the layer cannot average ratios by mistake.
 
+#### [day2#share-and-count] Late-running complaints rose to 40% of all complaints, and their count barely moved
+
+*Shares and counts*
+
+|  | May | June |
+| --- | --- | --- |
+| Late-running complaints | 89 | 91 |
+| All complaints | 275 | 227 |
+| Share of all complaints | 32.4% | 40.1% |
+| Per 10,000 taps | 10.95 | 9.90 |
+
+The share rose because complaints about crowding and accessibility fell. From the look-at cell of Lab 2.4.
+
+#### [day2#share-needs-its-whole] A share answers "which part of the whole?": define its whole and show the count beside it
+
+*A share is a ratio*
+
+- **Count.** "How many?" The work that reaches the complaints team.
+- **Share.** "Which part of the whole?" It moves when any other part moves.
+- **Rate.** "How often per rider?" It divides by the exposure, here taps.
+
+> **What goes wrong.** A share can rise because the rest fell. In the model a share is a model metric, AGG(part) / AGG(whole), and its panel shows the count too.
+
 #### [day2#compiled-sql] One request, compiled to the SQL of Session 3
 
 *What the layer generates*
@@ -423,7 +447,7 @@ relationships:
 ```yaml
 # file: the model's extension
 nonportable_extensions:
-  - vendor_name: WADI_NOOR
+  - vendor_name: BUS_OPERATOR
     data:
       roles:
         network_analyst: {clearance: Public}
@@ -455,6 +479,17 @@ nonportable_extensions:
 - B. A SQL snippet in each dashboard that needs it
 - C. A model metric that averages a daily cancellation rate
 - D. A model metric AGG(trips.cancelled_trips) / AGG(trips.scheduled_trips)
+
+#### [day2#check-share-count] Which title can the panel carry?
+
+*Checkpoint*
+
+**Question:** A panel says "Card complaints up in June". Card complaints were 41 of 275 in May (14.9%) and 38 of 227 in June (16.7%). Which title is honest?
+
+- A. One complaint in six is now about cards: card problems are growing
+- B. Card complaints rose 12% from May to June
+- C. Card complaints fell from 41 to 38; their share rose as all complaints fell
+- D. No title is possible because the two months had different totals
 
 #### [day2#lab-2-4] Five metrics in the semantic layer
 

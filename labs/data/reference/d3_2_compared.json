@@ -2,8 +2,8 @@
  "on_time": [
   {
    "route_id": "R01",
-   "route_name_en": "Al-Nakheel to City Centre",
-   "route_name_ar": "النخيل - وسط المدينة",
+   "route_name_en": "District D-02 to City Centre",
+   "route_name_ar": "حي D-02 - وسط المدينة",
    "on_time_rate": 0.6643835616438356,
    "departed_trips": 146.0,
    "usual": 0.6960950764006791,
@@ -11,8 +11,8 @@
   },
   {
    "route_id": "R02",
-   "route_name_en": "Al-Wurud Loop",
-   "route_name_ar": "دائري الورود",
+   "route_name_en": "District D-04 Loop",
+   "route_name_ar": "دائري حي D-04",
    "on_time_rate": 0.777027027027027,
    "departed_trips": 148.0,
    "usual": 0.8519793459552496,
@@ -56,8 +56,8 @@
   },
   {
    "route_id": "R07",
-   "route_name_en": "Al-Rawdah Hospital Feeder",
-   "route_name_ar": "خط مستشفى الروضة",
+   "route_name_en": "District D-03 Hospital Feeder",
+   "route_name_ar": "خط مستشفى حي D-03",
    "on_time_rate": 0.8243243243243243,
    "departed_trips": 148.0,
    "usual": 0.8421955403087479,
@@ -92,8 +92,8 @@
   },
   {
    "route_id": "R11",
-   "route_name_en": "Al-Faisaliyah Feeder",
-   "route_name_ar": "خط الفيصلية",
+   "route_name_en": "District D-01 Feeder",
+   "route_name_ar": "خط حي D-01",
    "on_time_rate": 0.7638888888888888,
    "departed_trips": 144.0,
    "usual": 0.8546712802768166,
@@ -112,15 +112,15 @@
  "crowding": [
   {
    "route_id": "R01",
-   "route_name_en": "Al-Nakheel to City Centre",
-   "route_name_ar": "النخيل - وسط المدينة",
+   "route_name_en": "District D-02 to City Centre",
+   "route_name_ar": "حي D-02 - وسط المدينة",
    "boardings_per_departed_trip": 15.684931506849315,
    "prior": 16.61744966442953
   },
   {
    "route_id": "R02",
-   "route_name_en": "Al-Wurud Loop",
-   "route_name_ar": "دائري الورود",
+   "route_name_en": "District D-04 Loop",
+   "route_name_ar": "دائري حي D-04",
    "boardings_per_departed_trip": 8.10135135135135,
    "prior": 8.150684931506849
   },
@@ -154,8 +154,8 @@
   },
   {
    "route_id": "R07",
-   "route_name_en": "Al-Rawdah Hospital Feeder",
-   "route_name_ar": "خط مستشفى الروضة",
+   "route_name_en": "District D-03 Hospital Feeder",
+   "route_name_ar": "خط مستشفى حي D-03",
    "boardings_per_departed_trip": 11.033783783783784,
    "prior": 10.5
   },
@@ -182,8 +182,8 @@
   },
   {
    "route_id": "R11",
-   "route_name_en": "Al-Faisaliyah Feeder",
-   "route_name_ar": "خط الفيصلية",
+   "route_name_en": "District D-01 Feeder",
+   "route_name_ar": "خط حي D-01",
    "boardings_per_departed_trip": 7.75,
    "prior": 7.839160839160839
   },

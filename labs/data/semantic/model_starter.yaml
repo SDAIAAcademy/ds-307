@@ -1,8 +1,9 @@
 # The starter model of Lab 2.4: the reference model without five metrics (boardings, unique_cards, journeys,
-# on_time_rate, cancellation_rate). Written by _tools/make_reference.py from wadi_noor_transit.yaml.
+# on_time_rate, cancellation_rate). Written by _tools/make_reference.py from bus_network.yaml.
 version: 0.3.0.dev0
-name: wadi_noor_network_performance
-description: Trips, timepoints, boardings and complaints of Wadi Noor Transit, January to October 2026 (synthetic).
+name: bus_network_performance
+description: Trips, timepoints, boardings and complaints of a public city bus operator, January to October 2026
+  (synthetic).
 ai_context:
   instructions: Answer with the metrics defined here; never compute a metric from raw columns. Weeks start on Sunday.
     "Month" means the Gregorian month unless the question names a Hijri month. Refuse any request for a Restricted
@@ -155,7 +156,7 @@ datasets:
     datatype: Integer
     description: Pseudonymous card number. Personal data; never grouped, filtered or shown.
     nonportable_extensions:
-    - vendor_name: WADI_NOOR
+    - vendor_name: BUS_OPERATOR
       data:
         classification: Restricted
 - name: complaints
@@ -195,7 +196,7 @@ datasets:
     datatype: String
     description: The complainant's own words; may hold names and phone numbers.
     nonportable_extensions:
-    - vendor_name: WADI_NOOR
+    - vendor_name: BUS_OPERATOR
       data:
         classification: Restricted
   metrics:
@@ -421,7 +422,7 @@ metrics:
   description: Complaints received per 10,000 card taps. The guardrail of the network tree.
   datatype: Decimal
 nonportable_extensions:
-- vendor_name: WADI_NOOR
+- vendor_name: BUS_OPERATOR
   data:
     owner: Data platform lead, data platform
     roles:

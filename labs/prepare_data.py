@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["numpy>=2.0", "pandas>=2.2", "pyarrow>=18", "duckdb>=1.4", "hijridate>=2.5"]
 # ///
-"""Write the synthetic warehouse of Wadi Noor Transit into data/warehouse/ (fixed seed, same values every run).
+"""Write the synthetic warehouse of a public city bus operator (the case organisation) into data/warehouse/ (fixed seed, same values every run).
 
     uv run python prepare_data.py           # writes data/warehouse/*.parquet and data/warehouse/schema.md
 
@@ -23,27 +23,27 @@ SEED = 307
 LABS = Path(__file__).resolve().parent
 OUT = LABS / "data" / "warehouse"
 START, END = date(2026, 1, 1), date(2026, 10, 31)
-REROUTE = date(2026, 6, 1)            # R07 extended to Al-Rawdah Hospital: a type 2 change
+REROUTE = date(2026, 6, 1)            # R07 extended to the hospital in district D-03: a type 2 change
 EXPRESS_UP = date(2026, 9, 1)         # express frequency doubled, trunk frequency cut (driver shortage)
 OUTAGE = (date(2026, 10, 5), date(2026, 10, 8))   # East depot validators write taps without route and trip
 FARES = {"adult": 3.00, "student": 1.50, "senior": 0.00, "disability": 0.00}
 
 ROUTES = [
     # id, name_en, name_ar, depot, type, length_km, stops, minutes
-    ("R01", "Al-Nakheel to City Centre", "النخيل - وسط المدينة", "North", "trunk", 16.8, 26, 52),
-    ("R02", "Al-Wurud Loop", "دائري الورود", "North", "feeder", 9.6, 17, 34),
+    ("R01", "District D-02 to City Centre", "حي D-02 - وسط المدينة", "North", "trunk", 16.8, 26, 52),
+    ("R02", "District D-04 Loop", "دائري حي D-04", "North", "feeder", 9.6, 17, 34),
     ("R03", "University Feeder", "خط الجامعة", "North", "feeder", 8.2, 14, 30),
     ("R04", "North Express", "السريع الشمالي", "North", "express", 21.5, 8, 38),
     ("R05", "Central Trunk", "الخط الرئيس الأوسط", "Central", "trunk", 15.1, 24, 50),
     ("R06", "Old Souq Feeder", "خط السوق القديم", "Central", "feeder", 7.4, 15, 30),
-    ("R07", "Al-Rawdah Feeder", "خط الروضة", "Central", "feeder", 11.4, 18, 36),
+    ("R07", "District D-03 Feeder", "خط حي D-03", "Central", "feeder", 11.4, 18, 36),
     ("R08", "Airport Express", "سريع المطار", "Central", "express", 24.0, 6, 40),
     ("R09", "East Trunk", "الخط الرئيس الشرقي", "East", "trunk", 17.6, 27, 54),
     ("R10", "Industrial Area Feeder", "خط المنطقة الصناعية", "East", "feeder", 10.8, 16, 36),
-    ("R11", "Al-Faisaliyah Feeder", "خط الفيصلية", "East", "feeder", 9.9, 18, 36),
+    ("R11", "District D-01 Feeder", "خط حي D-01", "East", "feeder", 9.9, 18, 36),
     ("R12", "East Schools Feeder", "خط مدارس الشرق", "East", "feeder", 8.6, 15, 32),
 ]
-R07_NEW = ("R07", "Al-Rawdah Hospital Feeder", "خط مستشفى الروضة", "Central", "feeder", 15.8, 24, 46)
+R07_NEW = ("R07", "District D-03 Hospital Feeder", "خط مستشفى حي D-03", "Central", "feeder", 15.8, 24, 46)
 TYPE_TRIPS = {"trunk": 40, "feeder": 24, "express": 16}       # weekday trips, both directions
 TYPE_LOAD = {"trunk": 13.0, "feeder": 6.0, "express": 8.0}     # mean taps per operated trip
 TYPE_DELAY = {"trunk": (3.0, 2.0), "feeder": (1.3, 1.3), "express": (0.6, 0.6)}

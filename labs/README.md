@@ -1,7 +1,7 @@
 # Metrics, Semantic Models and Dashboards: labs
 
 Hands-on notebooks for the SDAIA Academy course **DS-307 Metrics, Semantic Models and Dashboards**. Every lab answers
-a question of **Wadi Noor Transit (نقل وادي نور)**, a fictional city bus operator with twelve routes from three
+a question of **a fictional public city bus operator** (the case organisation, مشغّل عام للنقل بالحافلات) with twelve routes from three
 depots. Each lab starts from a supplied reference state, so none depends on an earlier one, and each has a solution
 in `solutions/`.
 
@@ -29,7 +29,7 @@ Before Day 1, do the pre-work,
 [`00_setup_check.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/00_setup_check.ipynb)
 (packages, data, the semantic model, speed and the optional key).
 
-**Quick mode.** `WNT_QUICK=1` makes the timing lab (3.3) time one week of tiles instead of four. Every answer the
+**Quick mode.** `TRANSIT_QUICK=1` makes the timing lab (3.3) time one week of tiles instead of four. Every answer the
 labs check stays the same.
 
 ## Notebooks
@@ -63,22 +63,22 @@ Every lab writes its outputs under `artifacts/<lab>/`, so the shared data in `da
 
 ## The agent and the model key
 
-Day 4 tests **Nabih**, a conversational analytics agent (`wnt_agent.py`), in two configurations: writing SQL against
+Day 4 tests **a conversational analytics agent** (`transit_agent.py`), in two configurations: writing SQL against
 the raw warehouse, and asking the semantic layer for governed metrics.
 
 - **Live.** With `OPENROUTER_API_KEY` in `labs/.env` (copy `.env.example`), or in Colab's Secrets panel, each question
-  goes to a free hosted model (`google/gemma-4-31b-it:free` by default; set `WNT_MODEL` for another free one, such as
+  goes to a free hosted model (`google/gemma-4-31b-it:free` by default; set `TRANSIT_MODEL` for another free one, such as
   `nvidia/nemotron-3.5-lightning:free`). The query the model writes runs on your machine. Free models are
   rate-limited: allow a minute for ten questions.
 - **Stand-in.** Without a key, or when OpenRouter refuses the key, a **scripted stand-in** replays the query written
   for each certified question in `data/agent/stand_in.yaml`. Those queries were written to resemble the errors
   text-to-SQL agents make; they are not a recording of a model. They run for real, so every value is reproducible.
-  Set `WNT_STAND_IN=1` to force the stand-in when you have a key.
+  Set `TRANSIT_STAND_IN=1` to force the stand-in when you have a key.
 
 Every answer records its mode and model in the lab's log, so a result never hides how it was produced. The batch run
 of Lab 4.3 (`data/agent/batch_run.csv`) was produced with the stand-in; `rerun_live()` in that lab produces your own.
 
-## The case study: Wadi Noor Transit
+## The case study: a public city bus operator
 
 Synthetic and deterministic (`prepare_data.py`, seed 307), covering 1 January to 31 October 2026; no real operator,
 route, rider, card or phone number.
@@ -97,10 +97,10 @@ route, rider, card or phone number.
 
 | File | What it is |
 |---|---|
-| `wnt.py` | paths, `db()` (a DuckDB connection with the warehouse as views), `check`, `reference`, `lab_dir`, `timed`, `lint` |
-| `wnt_semantic.py` | the course's Ossie compiler: validates a model, compiles metric requests to SQL, refuses fan-out joins and Restricted fields |
-| `wnt_dash.py` | the brief checker, small-count suppression and the bilingual Altair panels (Day 3) |
-| `wnt_agent.py` | Nabih (live or stand-in), the scorer, the Wilson interval and the memo checklist (Day 4) |
+| `transit.py` | paths, `db()` (a DuckDB connection with the warehouse as views), `check`, `reference`, `lab_dir`, `timed`, `lint` |
+| `transit_semantic.py` | the course's Ossie compiler: validates a model, compiles metric requests to SQL, refuses fan-out joins and Restricted fields |
+| `transit_dash.py` | the brief checker, small-count suppression and the bilingual Altair panels (Day 3) |
+| `transit_agent.py` | the agent (live or stand-in), the scorer, the Wilson interval and the memo checklist (Day 4) |
 | `prepare_data.py` | regenerates the warehouse (`uv run python prepare_data.py`) |
 | `_tools/make_reference.py` | rewrites `data/reference/`, the test queries, the certified questions and the batch run (`day1` … `day4`, `capstone`) |
 

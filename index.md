@@ -1,7 +1,7 @@
 ---
 course: "Metrics, Semantic Models and Dashboards"
 code: "DS-307"
-version: "2027.1.0"
+version: "2027.2.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-307/index.html"
@@ -15,7 +15,7 @@ Data Science Track · 4 teaching days + capstone day · 26 hours · Level 300
 
 Define each number once, model it, show it to the person who decides, and test the agent that answers questions about it
 
-Participants take over performance reporting for Wadi Noor Transit, a fictional bus operator whose three reports give three different on-time figures. On a synthetic warehouse of trips, boardings and routes they write governed metric definitions, build a semantic model that defines each metric once, design a dashboard for one decision within a load-time budget, trace an anomaly to its source, and test a conversational analytics agent on certified questions with and without the semantic layer. Platform-scale semantic layer design is DS-408.
+Participants take over performance reporting for a fictional city bus operator (the case organisation) whose three reports give three different on-time figures. On a synthetic warehouse of trips, boardings and routes they write governed metric definitions, build a semantic model that defines each metric once, design a dashboard for one decision within a load-time budget, trace an anomaly to its source, and test a conversational analytics agent on certified questions with and without the semantic layer. Platform-scale semantic layer design is DS-408.
 
 **Who it is for:** Practitioners. Data scientists and analysts who have completed the level 200 set or can show equivalent work: an analysis they framed, carried out and explained to a stakeholder.
 
@@ -23,7 +23,7 @@ Participants take over performance reporting for Wadi Noor Transit, a fictional 
 
 ## The case study
 
-**Wadi Noor Transit.** A fictional city bus operator with twelve routes from three depots, whose operations, planning and board reports give three different on-time figures for the same month. A synthetic warehouse (January to October 2026, fixed seed) holds about 85,000 trips, 329,000 timepoint arrivals, 849,000 card taps, 2,400 complaints and 121,000 fare sales, with planted problems for every session.
+**A public city bus operator.** A fictional city bus operator with twelve routes from three depots, whose operations, planning and board reports give three different on-time figures for the same month. A synthetic warehouse (January to October 2026, fixed seed) holds about 85,000 trips, 329,000 timepoint arrivals, 849,000 card taps, 2,400 complaints and 121,000 fare sales, with planted problems for every session.
 
 ## The course
 
@@ -40,6 +40,7 @@ Slides: https://sdaiaacademy.github.io/ds-307/slides/day1.md
   - Write a definition with formula, grain, filters, time logic, owner and limits
   - Tell taps, cards and journeys apart
   - Reconcile a definition to the source totals
+  - Tell a gross amount from a net one by the deductions its definition names
   - [Lab 1.2: Four ridership definitions (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_2_ridership_metrics.ipynb)
 - **Session 3: Ratios, distinct counts and time logic**
   - Compute a ratio of sums and say why it differs from a mean of ratios
@@ -50,6 +51,7 @@ Slides: https://sdaiaacademy.github.io/ds-307/slides/day1.md
   - Decompose a goal metric into drivers that multiply back to it
   - Add a guardrail that a driver could harm
   - Assign an owner to each node
+  - Agree a KPI definition with the team that runs the service before it is published
   - [Lab 1.4: A network metric tree (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D1_4_metric_tree.ipynb)
 
 ### Day 2: Model once
@@ -75,6 +77,7 @@ Slides: https://sdaiaacademy.github.io/ds-307/slides/day2.md
   - Write datasets, fields, relationships and metrics in an Apache Ossie document
   - Tell a dataset-scoped from a model-scoped metric
   - Validate a model and run test queries against it
+  - Tell a share from a count and define a share with its whole
   - [Lab 2.4: Five metrics in the semantic layer (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D2_4_semantic_layer.ipynb)
 
 ### Day 3: Show and investigate
@@ -90,6 +93,7 @@ Slides: https://sdaiaacademy.github.io/ds-307/slides/day3.md
   - Show a number against a target and a prior period
   - Lay out the same panel in Arabic and English
   - Suppress small counts before publishing
+  - Show period values to judge change and cumulative values to judge progress
   - [Lab 3.2: Three bilingual panels (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_2_bilingual_panels.ipynb)
 - **Session 3: Load time is a design constraint**
   - Measure a dashboard tile by tile
@@ -100,6 +104,7 @@ Slides: https://sdaiaacademy.github.io/ds-307/slides/day3.md
   - Drill a change down a tree of segments
   - Tell a data fault from a change in demand
   - Write an anomaly note with cause, segments and correction
+  - Estimate how many alerts chance alone raises when many checks run each week
   - [Lab 3.4: The October ridership drop (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-307/blob/main/labs/D3_4_ridership_drop.ipynb)
 
 ### Day 4: Let an agent answer
@@ -148,7 +153,7 @@ Catalogue, semantic model, dashboard and agent memo for a second subject area (f
 ## Outcomes
 
 - **LO1** Explain why reports built on one warehouse disagree on the same measure, given three operator reports with different on-time figures (Awareness) Evidence: a diagnosis naming the definitional cause of each difference
-- **LO2** Draft metric definitions stating formula, grain, filters, time logic, owner and limits, given twelve business questions and the data dictionary (Applied) Evidence: a metric catalogue that passes a peer checklist and reconciles to source totals
+- **LO2** Draft metric definitions stating formula, grain, filters and deductions, time logic, owner and limits, agreed with the team that owns each measure, given twelve business questions and the data dictionary (Applied) Evidence: a metric catalogue that passes a peer checklist and reconciles to source totals
 - **LO3** Implement a star-schema semantic model with a slowly changing route dimension and each metric defined once, given the synthetic transit warehouse (Applied) Evidence: reference values returned for 25 test queries
 - **LO4** Analyse a metric anomaly by drill-down and segmentation to find its source, given a seeded drop in weekly ridership (Applied) Evidence: an anomaly note naming the cause, affected segments and correction
 - **LO5** Design a dashboard for a named audience and decision within a load-time budget, given the operations director's brief and a three-second budget (Performance) Evidence: a dashboard, a one-page rationale and recorded timings, scored on a rubric
@@ -204,4 +209,4 @@ Catalogue, semantic model, dashboard and agent memo for a second subject area (f
 
 SDAIA Academy · Data Science Track · Metrics, Semantic Models and Dashboards
 
-Course version 2027.1.0 · engine 1.0.3 · built 2026-12-14 · commit ed164f4
+Course version 2027.2.0 · engine 1.0.3 · built 2026-12-15 · commit 196dcee

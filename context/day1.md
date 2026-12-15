@@ -1,7 +1,7 @@
 ---
 course: "Metrics, Semantic Models and Dashboards"
 code: "DS-307"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -28,31 +28,31 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 *The course at a glance*
 
 - **Day 1 · Define.** Why reports disagree, definitions, ratios, metric trees.
-- **Day 2 · Model.** Star schemas, a route that changed, fan-out, and each metric defined once in an open specification.
-- **Day 3 · Show.** A dashboard for one decision under three seconds; an anomaly traced.
+- **Day 2 · Model.** Star schemas, history, fan-out, each metric defined once.
+- **Day 3 · Show.** A dashboard for one decision; an anomaly traced.
 - **Day 4 · Test.** An agent on certified questions, and a go or no-go.
 
-> **Day 5 · Capstone.** The same four pieces for a second subject area, fares and concessions, defended in a ten-minute review with a live trace of one figure.
+> **Day 5 · Capstone.** The same four pieces for fares and concessions, defended in a ten-minute review.
 
 #### [day1#how-we-work] Every number you show this week can be traced to its definition and its rows
 
 *How this course works*
 
-- **Reproduce first.** Before you argue about a number, compute it again from its written rule.
-- **Define once.** One name, one formula, one owner. A second meaning gets a second name.
-- **Test it.** Hand-computed values, source totals and reference queries, every day.
+- **Reproduce first.** Compute a number again from its written rule before you argue about it.
+- **Define once.** One name, one formula, one owner.
+- **Test it.** Hand values, source totals and reference queries.
 
-> **AI policy.** AI off for the first lab of each day and for the supervised check. A tutor in the other labs, explaining errors without writing your definitions. In the capstone an assistant may draft; every drafted definition carries a verification note. On Day 4 the agent is under test, not your helper.
+> **AI policy.** AI off in the first lab of each day and in the supervised check. Elsewhere a tutor explains errors; it does not write definitions.
 
-#### [day1#wadi-noor-transit] Wadi Noor Transit: twelve bus routes, three depots, three on-time figures
+#### [day1#bus-operator] A public city bus operator: twelve bus routes, three depots, three on-time figures
 
 *One case study all week*
 
-A fictional city bus operator (نقل وادي نور). Synthetic data from January to October 2026. You are the new performance reporting analyst.
+The case organisation (مشغّل عام للنقل بالحافلات), fictional, with synthetic data for January to October 2026. You are its new performance analyst.
 
-- **Operations director.** Decides every Sunday where the reserve buses and supervisors go.
-- **Three report owners.** The control centre manager, the network planning manager and the strategy and finance analyst (board pack).
-- **Platform and governance.** The data platform lead owns the warehouse; the data governance officer owns data classification.
+- **Operations director.** Decides each Sunday where reserve buses go.
+- **Three report owners.** Control centre, network planning, and strategy and finance (the board pack).
+- **Platform and governance.** The data platform lead and the data governance officer.
 
 #### [day1#the-warehouse] Five facts, six dimensions, one embedded analytical database
 
@@ -66,16 +66,16 @@ A fictional city bus operator (نقل وادي نور). Synthetic data from Janu
 | `fct_complaint` | 2,400 | a complaint |
 | `fct_fare_sale` | 121,133 | a pass sold (capstone) |
 
-- **DuckDB in the notebook.** `W.db()` opens the Parquet files as read-only views. PostgreSQL would serve the same queries.
-- **Dimensions.** Dates with both calendars, routes with history, vehicles, depots, fare types and products.
+- **DuckDB in the notebook.** `W.db()` opens the Parquet files as read-only views.
+- **Dimensions.** Dates in two calendars, routes with history, vehicles, depots, fares.
 
 #### [day1#setup-check] Run the setup check before the first lab
 
 *Lab environment*
 
-1. In **Google Colab**: open a lab from the course page; its first cell clones the course and installs what it needs.
-2. On a laptop: install **uv**, then the commands on the right.
-3. Run `00_setup_check.ipynb`. Every lab starts from supplied data, never from another lab of the same day.
+1. **Google Colab**: open a lab from the course page
+2. On a laptop: install **uv**, then the commands on the right
+3. Run `00_setup_check.ipynb` first
 
 ```bash
 # file: terminal (local option)
@@ -90,9 +90,9 @@ uv run jupyter lab
 *Today*
 
 - **Session 1 · Why three reports disagree**: What makes three reports on one warehouse give three numbers
-- **Session 2 · Anatomy of a metric definition**: The eight parts of a definition someone else can compute
+- **Session 2 · Anatomy of a metric definition**: The eight parts of a definition someone else can compute, and gross and net amounts as two metrics
 - **Session 3 · Ratios, distinct counts and time logic**: Ratios, distinct counts and the calendar inside a metric
-- **Session 4 · Metric trees**: From one goal metric to the drivers a team can move
+- **Session 4 · Metric trees**: From one goal metric to the drivers a team can move, with each KPI agreed with the team that runs the service
 
 ### Session 1: Why three reports disagree
 
@@ -130,12 +130,12 @@ Source: `labs/data/reports/three_reports.yaml`, the sentence under each report.
 
 *Where definitions differ*
 
-- **Grain.** What is counted: trips, timepoint arrivals, riders, cards.
-- **Rule.** Where it is measured and the tolerance: first stop or terminus, early allowed or not.
-- **Filter.** What enters the denominator: cancelled trips, partial trips, holidays.
-- **Period.** Which dates: Gregorian month, Hijri month, a Sunday week or an ISO week.
+- **Grain.** What is counted: trips, timepoint arrivals, cards.
+- **Rule.** Where it is measured, and the tolerance.
+- **Filter.** What enters: cancelled trips, partial trips, holidays.
+- **Period.** Gregorian or Hijri month, Sunday or ISO week.
 
-> **Use it as a checklist.** Two figures that disagree differ in at least one of these four. Find which before you look for a bug.
+> **A checklist.** Two figures that disagree differ in at least one of these four. Find which before you look for a bug.
 
 #### [day1#reconciliation-walk] Change one rule at a time and the gap explains itself
 
@@ -153,19 +153,10 @@ Source: `labs/data/reports/three_reports.yaml`, the sentence under each report.
 
 *The biggest step*
 
-- **Per trip, at the first stop.** "Did the bus leave when the timetable said?" The rider waiting at the start can plan on it.
+- **Per trip, at the first stop.** "Did the bus leave when the timetable said?"
 - **Per timepoint arrival.** "Was the bus on time along the way?" Delays build up, so later timepoints pull the figure down.
 
-> **Neither is wrong.** Planning's 66.0% is the honest answer to its own question. The fault is the shared name.
-
-#### [day1#cost-of-disagreement] A disputed number spends the meeting on the number, not the decision
-
-*Why it matters*
-
-- Three figures invite each team to **quote the one that suits it**
-- Every new report adds a definition nobody wrote down
-- An agent asked "what was on-time performance?" will pick one, and **not say which**
-- The fix is not a fourth report: it is one catalogue, one owner per metric
+> **Neither is wrong.** The fault is the shared name.
 
 #### [day1#diagnosis-table] The diagnosis names a definitional cause for each difference
 
@@ -176,13 +167,11 @@ Source: `labs/data/reports/three_reports.yaml`, the sentence under each report.
 | Operations 80.7% vs planning 66.0% | grain (trips vs timepoint arrivals) |
 | Operations 80.7% vs board 58.4% | point measured, tolerance, cancelled trips, period |
 
-This table, with the walk behind it, is the evidence for the first course outcome.
-
 #### [day1#checkpoint-1] Why is the planning figure lower?
 
 *Checkpoint*
 
-**Question:** Operations reports 80.7% and planning 66.0% for the same September, on the same warehouse, both with a tolerance of one minute early to five late. What explains most of the gap?
+**Question:** Operations reports 80.7% and planning 66.0% for the same September and warehouse, with the same tolerance. What explains most of the gap?
 
 - A. Planning reads a stale copy of the data
 - B. Planning counts every timepoint arrival, where delays have built up
@@ -212,6 +201,7 @@ Compute the operations, planning and board on-time figures for September from th
 - Write a definition with formula, grain, filters, time logic, owner and limits
 - Tell taps, cards and journeys apart
 - Reconcile a definition to the source totals
+- Tell a gross amount from a net one by the deductions its definition names
 
 #### [day1#ridership-four-numbers] "Ridership last week" is four different numbers
 
@@ -235,7 +225,7 @@ The week of 13 to 19 September 2026, from Lab 1.2.
 3. **Card-day** one card that travelled on a day
 4. **Card** one card seen in the period
 
-> **The trap.** Each step to the right is distinct within its period, so it is no longer additive: card-days add across days, cards do not.
+> **The trap.** Card-days add across days; cards do not.
 
 #### [day1#eight-parts] A definition someone else can compute has eight parts
 
@@ -251,7 +241,7 @@ The week of 13 to 19 September 2026, from Lab 1.2.
 7. **Owner**: a person and their role
 8. **Limits**: what it must not be used for
 
-> **The test.** Give it to a colleague: if they compute your number without asking you anything, it is a definition.
+> **The test.** A colleague computes your number without asking you anything.
 
 #### [day1#one-definition] The journeys definition, as the catalogue holds it
 
@@ -277,8 +267,8 @@ The week of 13 to 19 September 2026, from Lab 1.2.
 
 - The **owner** answers questions about the definition and approves changes
 - A change that moves the number is announced, dated and versioned
-- A second meaning is a **second metric** with its own name and owner
-- The board's measure stays, renamed `terminal_on_time_rate`, owned by the strategy and finance analyst
+- A second meaning is a **second metric** with its own name
+- The board's measure stays as `terminal_on_time_rate`
 
 #### [day1#reconcile-to-source] A definition reconciles when its formula, run as written, gives the source total
 
@@ -291,9 +281,9 @@ for d in defs:
     W.check(got == counts[d["name"]], d["name"])
 ```
 
-- Run the formula on the table the definition names, for the period
-- Compare with the count taken directly from the source
-- Add a sum test: **taps by route plus taps without a route equal all taps**
+- Run the formula as written, for the period
+- Compare with a count taken directly from the source
+- Sum test: **taps by route plus taps without a route equal all taps**
 
 #### [day1#dictionary-classification] The dictionary marks what a metric may count but never show
 
@@ -301,21 +291,52 @@ for d in defs:
 
 - `card_id` is pseudonymous personal data: **Restricted**
 - Counting distinct cards is allowed; listing them is not
-- The PDPL limits personal data to the minimum the purpose needs
-- Counts of cards are not shown below 10
+- The PDPL limits personal data to what the purpose needs
 
 - **Four levels.** The NDMO Data Classification Policy has four: Top Secret, Secret, Restricted, Public. Label every field the catalogue uses.
+
+#### [day1#fare-two-figures] September single-trip fares: SAR 181,563 gross, SAR 131,094 net
+
+*Money has the same problem*
+
+| Item | Value |
+| --- | --- |
+| Every tap at the adult fare (gross) | 181,563 |
+| After concession fares | 145,322 |
+| After free transfers (net, charged) | 131,094 |
+
+60,521 single-trip taps, 1 to 30 September 2026, in SAR. From the look-at cell of Lab 1.2.
+
+#### [day1#gross-net-deductions] Gross is before deductions, net is after: the definition lists each deduction
+
+*Gross and net*
+
+- **gross_fare_value.** Every tap at the adult fare: "what would these taps pay at full fare?"
+- **net_fare_revenue.** The fare charged: "what did riders pay?" Concessions and free transfers are taken off.
+
+> **What goes wrong.** "Revenue" that does not say gross or net is two numbers.
 
 #### [day1#checkpoint-2] Which definition can a colleague compute without asking?
 
 *Checkpoint*
 
-**Question:** Four drafts of "weekly riders". Which one could the data platform lead compute for any week and get the number you would get?
+**Question:** Four drafts of "weekly riders". Which one gives a colleague your number for any week?
 
 - A. Distinct cards in fct_boarding per week
 - B. COUNT(DISTINCT card_id)
 - C. Riders who used the network last week, owned by planning
 - D. COUNT(DISTINCT card_id) on fct_boarding, by service_date, weeks Sunday to Saturday
+
+#### [day1#check-net-gross] Why do the two fare figures differ?
+
+*Checkpoint*
+
+**Question:** October had 58,400 single-trip taps. Finance reports SAR 124,700 of fare revenue; the concessions office reports SAR 175,200 for the same taps. The adult fare is SAR 3. What explains the gap?
+
+- A. Finance left out the revenue from pass sales
+- B. The concessions office counted transfers twice
+- C. The concessions office values every tap at the adult fare: it is gross
+- D. The two offices used different months
 
 #### [day1#lab-1-2] Four ridership definitions
 
@@ -354,7 +375,7 @@ Count four ridership numbers for one week, write each as a governed definition, 
 
 **71.7%** mean of the three route rates
 
-- **Not the network.** The mean gives route B's ten trips the weight of route A's hundred.
+- **Not the network.** It gives route B's 10 trips the weight of route A's 100.
 
 #### [day1#when-mean-of-ratios] A mean of ratios answers "how does a typical route do?"
 
@@ -362,8 +383,8 @@ Count four ridership numbers for one week, write each as a governed definition, 
 
 - Network performance: **ratio of sums**, each trip counted once
 - The typical route: **mean of route ratios**, each route counted once
-- Both are legitimate; they are **two metrics** with two names
-- A dashboard that averages a column of percentages has chosen the second without saying so
+- Both are legitimate: **two metrics**, two names
+- Averaging a column of percentages chooses the second without saying so
 
 #### [day1#distinct-not-additive] Weekly distinct cards do not add up to a month
 
@@ -384,15 +405,15 @@ Count four ridership numbers for one week, write each as a governed definition, 
 *Flows and snapshots*
 
 - **Flow.** Taps, trips, complaints: events in a period. A month is the sum of its days.
-- **Snapshot.** Active passes, buses in service, open complaints: a state on a date. A month is a chosen day, or an average of days, never a sum.
+- **Snapshot.** Active passes, open complaints: a state on a date. A month is a chosen day or a mean of days, never a sum.
 
-> **State the rule.** A snapshot metric's time logic names the day it is taken: the last day of the period, or the mean of daily values.
+> **State the rule.** The time logic of a snapshot names the day it is taken.
 
 #### [day1#time-logic] Which date, which week, which calendar
 
 *Time logic*
 
-| Choice | At Wadi Noor | What goes wrong otherwise |
+| Choice | At the bus operator | What goes wrong otherwise |
 | --- | --- | --- |
 | The date that places a row | the service date of the trip | a trip after midnight lands on the next day |
 | The week | Sunday to Saturday | ISO weeks start on Monday and split the working week |
@@ -403,18 +424,18 @@ Count four ridership numbers for one week, write each as a governed definition, 
 
 *Testing a metric*
 
-1. **1 · By hand** a toy of three routes, with fractions on paper
-2. **2 · Same rows** the toy as a table the function can read
-3. **3 · Equal** the function returns the hand value exactly
-4. **4 · Network** the function on September, against a reference
+1. **1 · By hand** a toy of three routes, on paper
+2. **2 · Same rows** the toy as a table
+3. **3 · Equal** the function returns the hand value
+4. **4 · Network** September, against a reference
 
-> **Also test what it must not equal.** The toy's ratio of sums must differ from its mean of ratios: a test that would pass with the wrong formula proves nothing.
+> **Also test what it must not equal.** A test that would pass with the wrong formula proves nothing.
 
 #### [day1#checkpoint-3] How many cards travelled in September?
 
 *Checkpoint*
 
-**Question:** A dashboard shows distinct cards per week. A manager wants the September total for a funding bid. What do you give?
+**Question:** A dashboard shows distinct cards per week. A manager wants the September total. What do you give?
 
 - A. A new distinct count over all of September's service dates
 - B. The sum of the weekly figures
@@ -444,6 +465,7 @@ Implement the on-time rate and the cancellation rate as functions and test them 
 - Decompose a goal metric into drivers that multiply back to it
 - Add a guardrail that a driver could harm
 - Assign an owner to each node
+- Agree a KPI definition with the team that runs the service before it is published
 
 #### [day1#tree-shape] A metric tree links one goal to the drivers that teams can move
 
@@ -454,16 +476,16 @@ Implement the on-time rate and the cancellation rate as functions and test them 
 3. **Delivery** 1 − cancellation rate
 4. **Demand** taps per departed trip
 
-> **Guardrail.** Complaints per 10,000 taps: it watches for harm a driver could do, such as crowding more riders onto each bus.
+> **Guardrail.** Complaints per 10,000 taps watch for harm, such as crowding.
 
 #### [day1#tree-kinds] Multiply for rates and volumes, add for segments
 
 *Two kinds of tree*
 
-- **Multiplicative.** Taps = trips × (1 − cancelled) × taps per trip. Changes combine as products; log changes add.
-- **Additive.** Taps = North + Central + East. Each segment's change adds to the total; Day 3 drills down this way.
+- **Multiplicative.** Taps = trips × (1 − cancelled) × taps per trip. Log changes add.
+- **Additive.** Taps = North + Central + East. Day 3 drills down this way.
 
-> **Use both.** Multiply to find which driver moved; add to find where it moved.
+> **Use both.** Multiply to find which driver moved; add to find where.
 
 #### [day1#tree-two-weeks] Taps fell 8.5%: the timetable explains almost all of it
 
@@ -492,30 +514,52 @@ Implement the on-time rate and the cancellation rate as functions and test them 
 *What goes wrong*
 
 - Two drivers that count the same thing double its effect
-- A driver measured at another grain or period breaks the product
+- A driver at another grain or period breaks the product
 - A driver nobody owns is a number nobody acts on
-- A tree with no guardrail rewards crowding, skipping stops or cutting short trips
+- Without a guardrail, a tree rewards crowding or cut-short trips
+
+#### [day1#agree-with-domain] A KPI is agreed with the team that runs the service, then published
+
+*Agreeing a KPI*
+
+1. **1 · Draft** the analyst writes the eight parts
+2. **2 · Domain review** the control centre tests the rule against how buses run
+3. **3 · Agree** the owner signs; a disagreement becomes two metrics
+4. **4 · Register** who agreed, when, next review
+
+> **What goes wrong.** A KPI the analyst publishes alone becomes a fourth on-time figure.
 
 #### [day1#nbia-kpis] The NDMO standards ask for analytics KPIs, measured and registered
 
 *The national standard*
 
 - The Business Intelligence and Analytics domain has **5 controls** and **10 specifications**
-- It asks for a plan, prioritised use cases, validation of their outcomes, KPIs and a register
-- A governed catalogue is the register of what each number means
+- It asks for prioritised use cases, validated outcomes, KPIs and a register
+- The governed catalogue is that register
 
-- **For this course.** Each dashboard is a use case: validate it, and record the metrics it shows with their owners.
+- **For this course.** Each dashboard is a use case: validate it and record its metrics with their owners.
 
 #### [day1#checkpoint-4] Which driver belongs in the tree?
 
 *Checkpoint*
 
-**Question:** The tree is taps = scheduled trips × (1 − cancellation rate) × taps per departed trip. A colleague proposes adding "on-time rate" as a fourth driver. What do you say?
+**Question:** Taps = scheduled trips × (1 − cancellation rate) × taps per departed trip. A colleague proposes "on-time rate" as a fourth driver. What do you say?
 
 - A. Add it: punctuality drives demand
 - B. Replace the cancellation rate with it
 - C. Keep it beside the tree, as a guardrail or its own goal
 - D. Leave it out of the review
+
+#### [day1#check-kpi-agreed] The control centre objects to your draft. What now?
+
+*Checkpoint*
+
+**Question:** Your draft KPI: on time is 1 minute early to 5 late. The control centre says buses on two routes (18% of trips) wait for the train by plan. The dashboard goes live on Sunday. What do you do?
+
+- A. Publish the draft and revise it after complaints
+- B. Agree the rule with the owner, record it, then publish
+- C. Drop the two routes quietly and publish
+- D. Publish both rules under one name
 
 #### [day1#lab-1-4] A network metric tree
 
@@ -535,12 +579,12 @@ Build a tree from weekly boardings to three drivers and a guardrail, reconcile i
 
 *Day 1 · wrap-up*
 
-- **Diagnose before you debug.** Two figures differ in grain, rule, filter or period before they differ by a bug.
-- **One name, one meaning.** Eight parts and an owner; a second meaning gets a second name.
-- **Ratios and distinct counts.** Ratio of sums for a network; distinct counts are computed again, never summed.
+- **Diagnose before you debug.** Grain, rule, filter or period, before a bug.
+- **One name, one meaning.** Eight parts, agreed with the owner; gross and net are two metrics.
+- **Ratios and distinct counts.** Ratio of sums; distinct counts are never summed.
 
 #### [day1#next] Day 2: Model once
 
 *Next*
 
-Tomorrow the catalogue becomes a star schema and a semantic model in which each metric is defined once. Finish today's labs if you can; Day 2 starts from the supplied catalogue either way.
+Tomorrow the catalogue becomes a star schema and a semantic model. Day 2 starts from the supplied catalogue.

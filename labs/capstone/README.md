@@ -1,8 +1,8 @@
 # Capstone · Fares and concessions
 
-The capstone is individual. You do for **Wadi Noor Transit's fares and concessions** what the course did for network
+The capstone is individual. You do for **the fares and concessions of the bus operator** (the case organisation) what the course did for network
 performance: a metric catalogue, an Apache Ossie semantic model with test queries, a dashboard for one decision, and
-an evaluation of Nabih on certified questions. You publish it in a **public GitHub repository** whose README reports
+an evaluation of the agent on certified questions. You publish it in a **public GitHub repository** whose README reports
 the measured query accuracy and load times and says how to rerun them. Then you defend it in a **ten-minute review**:
 six minutes of walk-through, then four minutes in which the assessor picks a figure on your dashboard and you trace it
 to source rows, live.
@@ -26,14 +26,14 @@ generate yourself; no personal data and no internal data of your entity.
 ## Minimum requirements
 
 1. **Catalogue.** At least eight governed metrics for the area, each with name, question, formula, table, grain,
-   filters, time logic, unit, owner and limits; each passes `wnt.lint()` and reconciles to a source total.
+   filters, time logic, unit, owner and limits; each passes `transit.lint()` and reconciles to a source total.
 2. **Semantic model.** An Apache Ossie document that validates (`starter.py validate`), with the relationships your
    metrics need, at least two model-scoped metrics written with `AGG()`, the access rules of the Restricted fields,
    and **at least 15 test queries** whose expected rows come from independent SQL; all pass (`starter.py test`).
 3. **Dashboard.** A wireframe that passes the brief checker of Lab 3.1 against your own brief for the strategy and finance analyst's decision,
    at most six panels, built from the model in Arabic and English, with small counts suppressed; a **one-page
    rationale**; the load time measured from a clean process (`starter.py time`) under three seconds.
-4. **Agent evaluation.** **At least 20 certified questions** across at least four types, refusals included; Nabih
+4. **Agent evaluation.** **At least 20 certified questions** across at least four types, refusals included; the agent
    scored on them in the semantic configuration (`starter.py score`), live with a free model if you have a key or with
    your own stand-in file otherwise, stating which; a go or no-go memo per question type that passes the checklist of
    Lab 4.4.
@@ -70,7 +70,7 @@ uv run python capstone/starter.py score        # 3 example certified questions (
 - `test_queries.example.yaml`, `certified.example.yaml`, `stand_in.example.yaml`: the formats, with three entries each.
 - `TEMPLATE_README.md`: the README your repository starts from.
 
-Copy the folder into your own repository with `wnt.py`, `wnt_semantic.py`, `wnt_dash.py`, `wnt_agent.py`,
+Copy the folder into your own repository with `transit.py`, `transit_semantic.py`, `transit_dash.py`, `transit_agent.py`,
 `pyproject.toml` and the warehouse, or point the commands at a clone of this course.
 
 ## The labs closest to each part

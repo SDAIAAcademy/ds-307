@@ -1,4 +1,4 @@
-# The governed metric catalogue of Wadi Noor Transit: the reference state of Day 2 onwards.
+# The governed metric catalogue of a public city bus operator (the case organisation): the reference state of Day 2 onwards.
 # One entry per business question (business_questions.md). Every entry passes W.lint().
 # `table` and `formula` let the labs compute an entry on one table; a ratio names its two parts.
 metrics:
