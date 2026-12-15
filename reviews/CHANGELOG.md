@@ -15,3 +15,4 @@
 - Capstone: the next Academy course is DS-308 Data Storytelling and Decision Briefings. Notes that pointed to a course outside the track now say the topic is beyond this course.
 - Review fixes: in 35 practice items the right answer was the longest option (44 of 62 single-answer items before, 9 after); the key was shortened or a wrong option was given more detail. Every key is unchanged.
 - Review fixes: lab 4.4 had no heading for its step 2, so the notebook showed 17 of the 25 minutes; the step "Decide for each type (8')" now has its heading, as in the manifest.
+- Review fixes: the notes of `n-plus-one` say that the tile-by-tile time depends on the machine (24.6 s on the author's laptop, over three minutes on a slower Windows laptop in the review's full-mode run).

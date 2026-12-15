@@ -286,7 +286,7 @@ model.query(["on_time_rate", "trips.departed_trips"],
       <li>The pattern has a name: <b>N+1 queries</b></li>
     </ul>
   </div>
-  <aside class="notes"><p>Measured on a laptop CPU in Lab 3.3: 24.6 seconds for 336 tiles, two queries each. Quick mode uses one week and still takes about six seconds. Ask what would happen with 30 routes. The cost grows with tiles, not with data.</p></aside>
+  <aside class="notes"><p>Measured on a laptop CPU in Lab 3.3: 24.6 seconds for 336 tiles, two queries each. Machines differ a lot: on a slower Windows laptop the first version took over three minutes, while the table still answered in 0.03 s. Either way the budget is missed by far. Quick mode uses one week and still takes about six seconds. Ask what would happen with 30 routes. The cost grows with tiles, not with data.</p></aside>
 </section>
 
 <section class="slide" id="pre-aggregate" data-lo="LO5">
