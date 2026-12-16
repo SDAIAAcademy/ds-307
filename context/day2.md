@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Prove a key by counting
 - Draw the star of a subject area
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#why-a-model] A definition says what a number means; a model computes it the same way everywhere
 
 *From catalogue to model*
@@ -149,6 +151,8 @@ Name the grain of each warehouse table, prove it with key tests, draw the star a
 - Join a fact to the dimension version valid on its date
 - Compare a route before and after a change
 - Report by Hijri month and in Ramadan from one date table
+
+Course map: Day 2 of 4, session 2 of 4
 
 #### [day2#dimensions-change] When a route changes, decide whether history changes with it
 
@@ -249,6 +253,8 @@ Query the re-routed R07 through the type 2 route dimension and report ridership 
 - Recognise a join that repeats rows
 - Write a reconciliation test against a source total
 - Aggregate each fact before joining
+
+Course map: Day 2 of 4, session 3 of 4
 
 #### [day2#report-four-times] The finance team's route report counts 334,786 taps in a month of 84,063
 
@@ -361,6 +367,8 @@ Find the join that inflates boardings in a route report, write a reconciliation 
 - Tell a dataset-scoped from a model-scoped metric
 - Validate a model and run test queries against it
 - Tell a share from a count and define a share with its whole
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#define-once] Write each metric once; every tool asks for it by name
 

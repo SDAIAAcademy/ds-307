@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.1.1",
   "build": {
     "at": "2026-12-15T11:40:45Z",
     "version": "2027.2.1",
@@ -78,7 +78,7 @@
       "n": 8,
       "session": 1,
       "title": "Why three reports disagree",
-      "text": "Session 1 Why three reports disagree Name the four places two definitions of one measure can differ Reproduce a published figure from its written rule Explain a gap between two figures one rule at a time 01",
+      "text": "Session 1 Why three reports disagree Name the four places two definitions of one measure can differ Reproduce a published figure from its written rule Explain a gap between two figures one rule at a time 01 Day 1 Define the numbers You are here Day 2 Model once Day 3 Show and investigate Day 4 Let an agent answer Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
@@ -159,7 +159,7 @@
       "n": 17,
       "session": 2,
       "title": "Anatomy of a metric definition",
-      "text": "Session 2 Anatomy of a metric definition Write a definition with formula, grain, filters, time logic, owner and limits Tell taps, cards and journeys apart Reconcile a definition to the source totals Tell a gross amount from a net one by the deductions its definition names 02",
+      "text": "Session 2 Anatomy of a metric definition Write a definition with formula, grain, filters, time logic, owner and limits Tell taps, cards and journeys apart Reconcile a definition to the source totals Tell a gross amount from a net one by the deductions its definition names 02 Day 1 Define the numbers You are here Day 2 Model once Day 3 Show and investigate Day 4 Let an agent answer Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
@@ -276,7 +276,7 @@
       "n": 30,
       "session": 3,
       "title": "Ratios, distinct counts and time logic",
-      "text": "Session 3 Ratios, distinct counts and time logic Compute a ratio of sums and say why it differs from a mean of ratios Explain why distinct counts do not add across periods Test a metric against hand-computed values 03",
+      "text": "Session 3 Ratios, distinct counts and time logic Compute a ratio of sums and say why it differs from a mean of ratios Explain why distinct counts do not add across periods Test a metric against hand-computed values 03 Day 1 Define the numbers You are here Day 2 Model once Day 3 Show and investigate Day 4 Let an agent answer Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
@@ -357,7 +357,7 @@
       "n": 39,
       "session": 4,
       "title": "Metric trees",
-      "text": "Session 4 Metric trees Decompose a goal metric into drivers that multiply back to it Add a guardrail that a driver could harm Assign an owner to each node Agree a KPI definition with the team that runs the service before it is published 04",
+      "text": "Session 4 Metric trees Decompose a goal metric into drivers that multiply back to it Add a guardrail that a driver could harm Assign an owner to each node Agree a KPI definition with the team that runs the service before it is published 04 Day 1 Define the numbers You are here Day 2 Model once Day 3 Show and investigate Day 4 Let an agent answer Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
@@ -501,7 +501,7 @@
       "n": 4,
       "session": 1,
       "title": "Star schemas for analysis",
-      "text": "Session 1 Star schemas for analysis State the grain of each fact table Prove a key by counting Draw the star of a subject area 01",
+      "text": "Session 1 Star schemas for analysis State the grain of each fact table Prove a key by counting Draw the star of a subject area 01 Day 1 Define the numbers Day 2 Model once You are here Day 3 Show and investigate Day 4 Let an agent answer Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -582,7 +582,7 @@
       "n": 13,
       "session": 2,
       "title": "Changing dimensions and calendars",
-      "text": "Session 2 Changing dimensions and calendars Join a fact to the dimension version valid on its date Compare a route before and after a change Report by Hijri month and in Ramadan from one date table 02",
+      "text": "Session 2 Changing dimensions and calendars Join a fact to the dimension version valid on its date Compare a route before and after a change Report by Hijri month and in Ramadan from one date table 02 Day 1 Define the numbers Day 2 Model once You are here Day 3 Show and investigate Day 4 Let an agent answer Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -654,7 +654,7 @@
       "n": 21,
       "session": 3,
       "title": "Fan-out and join paths",
-      "text": "Session 3 Fan-out and join paths Recognise a join that repeats rows Write a reconciliation test against a source total Aggregate each fact before joining 03",
+      "text": "Session 3 Fan-out and join paths Recognise a join that repeats rows Write a reconciliation test against a source total Aggregate each fact before joining 03 Day 1 Define the numbers Day 2 Model once You are here Day 3 Show and investigate Day 4 Let an agent answer Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -735,7 +735,7 @@
       "n": 30,
       "session": 4,
       "title": "Metrics in an open specification",
-      "text": "Session 4 Metrics in an open specification Write datasets, fields, relationships and metrics in an Apache Ossie document Tell a dataset-scoped from a model-scoped metric Validate a model and run test queries against it Tell a share from a count and define a share with its whole 04",
+      "text": "Session 4 Metrics in an open specification Write datasets, fields, relationships and metrics in an Apache Ossie document Tell a dataset-scoped from a model-scoped metric Validate a model and run test queries against it Tell a share from a count and define a share with its whole 04 Day 1 Define the numbers Day 2 Model once You are here Day 3 Show and investigate Day 4 Let an agent answer Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
@@ -897,7 +897,7 @@
       "n": 4,
       "session": 1,
       "title": "Dashboards start from a decision",
-      "text": "Session 1 Dashboards start from a decision Turn a brief into a decision, an audience and a cadence Give every panel a comparison Cut a dashboard to the panels the decision needs 01",
+      "text": "Session 1 Dashboards start from a decision Turn a brief into a decision, an audience and a cadence Give every panel a comparison Cut a dashboard to the panels the decision needs 01 Day 1 Define the numbers Day 2 Model once Day 3 Show and investigate You are here Day 4 Let an agent answer Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -978,7 +978,7 @@
       "n": 13,
       "session": 2,
       "title": "Comparisons and bilingual layout",
-      "text": "Session 2 Comparisons and bilingual layout Show a number against a target and a prior period Lay out the same panel in Arabic and English Suppress small counts before publishing Show period values to judge change and cumulative values to judge progress 02",
+      "text": "Session 2 Comparisons and bilingual layout Show a number against a target and a prior period Lay out the same panel in Arabic and English Suppress small counts before publishing Show period values to judge change and cumulative values to judge progress 02 Day 1 Define the numbers Day 2 Model once Day 3 Show and investigate You are here Day 4 Let an agent answer Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -1077,7 +1077,7 @@
       "n": 24,
       "session": 3,
       "title": "Load time is a design constraint",
-      "text": "Session 3 Load time is a design constraint Measure a dashboard tile by tile Replace per-tile queries with one grouped query Pre-aggregate to the grain the panels need, keeping the parts of each ratio 03",
+      "text": "Session 3 Load time is a design constraint Measure a dashboard tile by tile Replace per-tile queries with one grouped query Pre-aggregate to the grain the panels need, keeping the parts of each ratio 03 Day 1 Define the numbers Day 2 Model once Day 3 Show and investigate You are here Day 4 Let an agent answer Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -1149,7 +1149,7 @@
       "n": 32,
       "session": 4,
       "title": "Investigating an anomaly",
-      "text": "Session 4 Investigating an anomaly Drill a change down a tree of segments Tell a data fault from a change in demand Write an anomaly note with cause, segments and correction Estimate how many alerts chance alone raises when many checks run each week 04",
+      "text": "Session 4 Investigating an anomaly Drill a change down a tree of segments Tell a data fault from a change in demand Write an anomaly note with cause, segments and correction Estimate how many alerts chance alone raises when many checks run each week 04 Day 1 Define the numbers Day 2 Model once Day 3 Show and investigate You are here Day 4 Let an agent answer Capstone",
       "href": "../slides/day3.html#s4"
     },
     {
@@ -1311,7 +1311,7 @@
       "n": 4,
       "session": 1,
       "title": "From question to query",
-      "text": "Session 1 From question to query Describe the steps from a question to a query Log every query an agent runs Judge an answer against a governed figure 01",
+      "text": "Session 1 From question to query Describe the steps from a question to a query Log every query an agent runs Judge an answer against a governed figure 01 Day 1 Define the numbers Day 2 Model once Day 3 Show and investigate Day 4 Let an agent answer You are here Capstone",
       "href": "../slides/day4.html#s1"
     },
     {
@@ -1383,7 +1383,7 @@
       "n": 12,
       "session": 2,
       "title": "Certified questions",
-      "text": "Session 2 Certified questions Write a certified answer with value, query and tolerance Write a refusal with its reason Mark the fields an agent may never read 02",
+      "text": "Session 2 Certified questions Write a certified answer with value, query and tolerance Write a refusal with its reason Mark the fields an agent may never read 02 Day 1 Define the numbers Day 2 Model once Day 3 Show and investigate Day 4 Let an agent answer You are here Capstone",
       "href": "../slides/day4.html#s2"
     },
     {
@@ -1446,7 +1446,7 @@
       "n": 19,
       "session": 3,
       "title": "With and without the semantic layer",
-      "text": "Session 3 With and without the semantic layer Score agent answers against certified ones Classify wrong answers by error type Compare accuracy by question type and configuration 03",
+      "text": "Session 3 With and without the semantic layer Score agent answers against certified ones Classify wrong answers by error type Compare accuracy by question type and configuration 03 Day 1 Define the numbers Day 2 Model once Day 3 Show and investigate Day 4 Let an agent answer You are here Capstone",
       "href": "../slides/day4.html#s3"
     },
     {
@@ -1509,7 +1509,7 @@
       "n": 26,
       "session": 4,
       "title": "What the agent may answer",
-      "text": "Session 4 What the agent may answer Set a tolerance for wrong figures Decide per question type: answer, review or refuse Write the decision with its evidence 04",
+      "text": "Session 4 What the agent may answer Set a tolerance for wrong figures Decide per question type: answer, review or refuse Write the decision with its evidence 04 Day 1 Define the numbers Day 2 Model once Day 3 Show and investigate Day 4 Let an agent answer You are here Capstone",
       "href": "../slides/day4.html#s4"
     },
     {

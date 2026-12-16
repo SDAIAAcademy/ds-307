@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Log every query an agent runs
 - Judge an answer against a governed figure
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#meet-the-agent] The agent turns a question into a query, runs it, and answers
 
 *The agent*
@@ -163,6 +165,8 @@ Run the agent on ten questions against the raw warehouse schema, log the SQL it 
 - Write a refusal with its reason
 - Mark the fields an agent may never read
 
+Course map: Day 4 of 4, session 2 of 4
+
 #### [day4#certified-answer] A certified answer is a value someone signs, with the query that produced it
 
 *What is certified*
@@ -253,6 +257,8 @@ Write certified answers for ten questions: eight with value, query, time logic a
 - Classify wrong answers by error type
 - Compare accuracy by question type and configuration
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#layer-as-tool] The agent asks for governed metrics; the layer writes the SQL
 
 *The semantic configuration*
@@ -340,6 +346,8 @@ Score a batch run of 40 certified questions in both configurations, classify eve
 - Set a tolerance for wrong figures
 - Decide per question type: answer, review or refuse
 - Write the decision with its evidence
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#tolerance] State the tolerance for wrong figures first
 

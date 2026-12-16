@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Give every panel a comparison
 - Cut a dashboard to the panels the decision needs
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#dashboard-is-for] A dashboard serves one audience making one decision on a cadence
 
 *What a dashboard is for*
@@ -159,6 +161,8 @@ Turn the operations director's brief into a wireframe specification of at most s
 - Lay out the same panel in Arabic and English
 - Suppress small counts before publishing
 - Show period values to judge change and cumulative values to judge progress
+
+Course map: Day 3 of 4, session 2 of 4
 
 #### [day3#three-panels] Every panel asks the semantic layer, never the raw tables
 
@@ -287,6 +291,8 @@ Build three panels from the semantic layer with targets and prior periods, rende
 - Replace per-tile queries with one grouped query
 - Pre-aggregate to the grain the panels need, keeping the parts of each ratio
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#budget] Three seconds is part of the brief, like the decision
 
 *The budget*
@@ -376,6 +382,8 @@ Time a slow dashboard panel by panel, find where the time goes, pre-aggregate a 
 - Tell a data fault from a change in demand
 - Write an anomaly note with cause, segments and correction
 - Estimate how many alerts chance alone raises when many checks run each week
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#the-alarm] "Route ridership down 17% in the week of 4 October"
 

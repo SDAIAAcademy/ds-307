@@ -120,6 +120,8 @@ uv run jupyter lab
 - Reproduce a published figure from its written rule
 - Explain a gap between two figures one rule at a time
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#three-figures] One warehouse, one month, three on-time figures
 
 *The problem you inherit*
@@ -218,6 +220,8 @@ Compute the operations, planning and board on-time figures for September from th
 - Tell taps, cards and journeys apart
 - Reconcile a definition to the source totals
 - Tell a gross amount from a net one by the deductions its definition names
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#ridership-four-numbers] "Ridership last week" is four different numbers
 
@@ -378,6 +382,8 @@ Count four ridership numbers for one week, write each as a governed definition, 
 - Explain why distinct counts do not add across periods
 - Test a metric against hand-computed values
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#ratio-of-sums] A network rate is a ratio of sums, not a mean of route rates
 
 *Ratios*
@@ -482,6 +488,8 @@ Implement the on-time rate and the cancellation rate as functions and test them 
 - Add a guardrail that a driver could harm
 - Assign an owner to each node
 - Agree a KPI definition with the team that runs the service before it is published
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#tree-shape] A metric tree links one goal to the drivers that teams can move
 
@@ -647,6 +655,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Prove a key by counting
 - Draw the star of a subject area
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#why-a-model] A definition says what a number means; a model computes it the same way everywhere
 
 *From catalogue to model*
@@ -743,6 +753,8 @@ Name the grain of each warehouse table, prove it with key tests, draw the star a
 - Join a fact to the dimension version valid on its date
 - Compare a route before and after a change
 - Report by Hijri month and in Ramadan from one date table
+
+Course map: Day 2 of 4, session 2 of 4
 
 #### [day2#dimensions-change] When a route changes, decide whether history changes with it
 
@@ -843,6 +855,8 @@ Query the re-routed R07 through the type 2 route dimension and report ridership 
 - Recognise a join that repeats rows
 - Write a reconciliation test against a source total
 - Aggregate each fact before joining
+
+Course map: Day 2 of 4, session 3 of 4
 
 #### [day2#report-four-times] The finance team's route report counts 334,786 taps in a month of 84,063
 
@@ -955,6 +969,8 @@ Find the join that inflates boardings in a route report, write a reconciliation 
 - Tell a dataset-scoped from a model-scoped metric
 - Validate a model and run test queries against it
 - Tell a share from a count and define a share with its whole
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#define-once] Write each metric once; every tool asks for it by name
 
@@ -1155,6 +1171,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Give every panel a comparison
 - Cut a dashboard to the panels the decision needs
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#dashboard-is-for] A dashboard serves one audience making one decision on a cadence
 
 *What a dashboard is for*
@@ -1261,6 +1279,8 @@ Turn the operations director's brief into a wireframe specification of at most s
 - Lay out the same panel in Arabic and English
 - Suppress small counts before publishing
 - Show period values to judge change and cumulative values to judge progress
+
+Course map: Day 3 of 4, session 2 of 4
 
 #### [day3#three-panels] Every panel asks the semantic layer, never the raw tables
 
@@ -1389,6 +1409,8 @@ Build three panels from the semantic layer with targets and prior periods, rende
 - Replace per-tile queries with one grouped query
 - Pre-aggregate to the grain the panels need, keeping the parts of each ratio
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#budget] Three seconds is part of the brief, like the decision
 
 *The budget*
@@ -1478,6 +1500,8 @@ Time a slow dashboard panel by panel, find where the time goes, pre-aggregate a 
 - Tell a data fault from a change in demand
 - Write an anomaly note with cause, segments and correction
 - Estimate how many alerts chance alone raises when many checks run each week
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#the-alarm] "Route ridership down 17% in the week of 4 October"
 
@@ -1665,6 +1689,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Log every query an agent runs
 - Judge an answer against a governed figure
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#meet-the-agent] The agent turns a question into a query, runs it, and answers
 
 *The agent*
@@ -1775,6 +1801,8 @@ Run the agent on ten questions against the raw warehouse schema, log the SQL it 
 - Write a refusal with its reason
 - Mark the fields an agent may never read
 
+Course map: Day 4 of 4, session 2 of 4
+
 #### [day4#certified-answer] A certified answer is a value someone signs, with the query that produced it
 
 *What is certified*
@@ -1865,6 +1893,8 @@ Write certified answers for ten questions: eight with value, query, time logic a
 - Classify wrong answers by error type
 - Compare accuracy by question type and configuration
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#layer-as-tool] The agent asks for governed metrics; the layer writes the SQL
 
 *The semantic configuration*
@@ -1952,6 +1982,8 @@ Score a batch run of 40 certified questions in both configurations, classify eve
 - Set a tolerance for wrong figures
 - Decide per question type: answer, review or refuse
 - Write the decision with its evidence
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#tolerance] State the tolerance for wrong figures first
 

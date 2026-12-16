@@ -104,6 +104,8 @@ uv run jupyter lab
 - Reproduce a published figure from its written rule
 - Explain a gap between two figures one rule at a time
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#three-figures] One warehouse, one month, three on-time figures
 
 *The problem you inherit*
@@ -202,6 +204,8 @@ Compute the operations, planning and board on-time figures for September from th
 - Tell taps, cards and journeys apart
 - Reconcile a definition to the source totals
 - Tell a gross amount from a net one by the deductions its definition names
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#ridership-four-numbers] "Ridership last week" is four different numbers
 
@@ -362,6 +366,8 @@ Count four ridership numbers for one week, write each as a governed definition, 
 - Explain why distinct counts do not add across periods
 - Test a metric against hand-computed values
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#ratio-of-sums] A network rate is a ratio of sums, not a mean of route rates
 
 *Ratios*
@@ -466,6 +472,8 @@ Implement the on-time rate and the cancellation rate as functions and test them 
 - Add a guardrail that a driver could harm
 - Assign an owner to each node
 - Agree a KPI definition with the team that runs the service before it is published
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#tree-shape] A metric tree links one goal to the drivers that teams can move
 
