@@ -1,58 +1,58 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Welcome back. Yesterday the numbers got definitions; today they get a model, so that each one is computed in one place. Ask: who has seen the same metric computed in two dashboards with two different SQL queries? That is the problem a semantic model removes.</p></aside>
+  <aside class="notes"><p>Welcome back. Yesterday the numbers got definitions; today they get a model, so that each one is computed in one place. Ask: who has seen the same metric computed in two dashboards with two different SQL queries? That is the problem a model removes.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
 
-<section class="slide" id="review-day1" data-lo="LO2">
+<section class="slide" data-label="Review" id="review-day1" data-lo="LO2">
   <div class="kicker">Review of Day 1</div>
   <h2>Which part of the definition is missing?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
     <p class="lead">"journeys: SUM(journey_start) on boarding_linked; one card tap; filters none; unit journeys; owner network planning manager, network planning; limits: a quick return counts as a transfer." Which of the eight parts is missing?</p>
     <div class="opts">
       <div class="opt" data-why="The grain is there: one card tap">The grain</div>
-      <div class="opt" data-why="The owner is a named person with a role">The owner</div>
+      <div class="opt" data-why="The owner is there: a role in a named team">The owner</div>
       <div class="opt" data-ok>The time logic</div>
       <div class="opt" data-why="The limits line names a known undercount">The limits</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Nothing says which date places a tap in a period, or which week and calendar apply, so two analysts could still report two numbers for "last week".</div>
   </div>
-  <aside class="notes"><p>Answer: C. The catalogue entry says "service_date of the tap; the 60-minute look-back crosses midnight". If the room hesitates between options, read the eight parts aloud from yesterday's slide.</p></aside>
+  <aside class="notes"><p>Answer: C. The full definition says "service_date of the tap; the 60-minute look-back crosses midnight". If the room hesitates between options, read the eight parts aloud from yesterday's slide.</p></aside>
 </section>
 
 <!-- ======================= SESSION 1 ======================= -->
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
-<section class="slide" id="why-a-model" data-lo="LO3">
+<section class="slide" id="why-a-model" data-label="The day's order" data-lo="LO3">
   <div class="kicker">From catalogue to model</div>
   <h2>A definition says what a number means; a model computes it the same way everywhere</h2>
   <div class="flow">
-    <div class="step c-teal"><b>Catalogue</b>meaning, owner, limits (Day 1)</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Star schema</b>facts at a grain, dimensions to slice by</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Semantic model</b>each metric written once, joins decided once</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Every consumer</b>dashboard, notebook, agent</div>
+    <div class="step c-teal frag" data-frag="a"><b>Catalogue</b>meaning, owner, limits (Day 1)</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-cyan frag" data-frag="b"><b><dfn>Star schema</dfn></b>tables of events, joined to tables that describe them</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-coral frag" data-frag="c"><b><dfn>Semantic model</dfn></b>a file where each metric and each join is written once</div>
+    <div class="arrow frag" data-frag="d">→</div>
+    <div class="step c-purple frag" data-frag="d"><b>Every consumer</b>dashboard, notebook, agent</div>
   </div>
-  <aside class="notes"><p>The order of the day: Session 1 the star, Session 2 the history and the calendars, Session 3 the joins that go wrong, Session 4 the model written as an open document. Platform-scale semantic layers across many business areas are beyond this course; here it is one area, network performance.</p></aside>
+  <aside class="notes"><p>Press 1: what Day 1 left us. Press 2: the star schema, this morning's subject. Press 3: the semantic model, the last session of the day. Press 4: who uses it; the dashboard is Day 3, the agent Day 4.</p><p>Between the star and the model come two things that go wrong: tables that change over time, and joins that repeat rows. Semantic layers across many business areas are beyond this course; here it is one area, network performance.</p></aside>
 </section>
 
-<section class="slide" id="facts-and-dimensions" data-lo="LO3">
+<section class="slide" id="facts-and-dimensions" data-label="Two kinds" data-lo="LO3">
   <div class="kicker">Two kinds of table</div>
-  <h2>Facts record events at a grain; dimensions describe them</h2>
+  <h2><dfn data-term="fact|fact table">Facts</dfn> record events at a grain; <dfn data-term="dimension|dimension table">dimensions</dfn> describe them</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Facts</h4><p class="small mb0">Trips, timepoint arrivals, taps, complaints. Many rows, numeric columns to aggregate, foreign keys to dimensions.</p></div>
-    <div class="card c-cyan"><h4>Dimensions</h4><p class="small mb0">Routes, dates, vehicles, depots. Few rows, descriptive columns to group and filter by, one key each.</p></div>
+    <div class="card c-teal frag"><h4>Facts</h4><p class="small mb0">Trips, timepoint arrivals, taps, complaints. Many rows, numbers to aggregate, and the key of each dimension.</p></div>
+    <div class="card c-cyan frag"><h4>Dimensions</h4><p class="small mb0">Routes, dates, vehicles, depots. Few rows, descriptive columns to group and filter by, one key each.</p></div>
   </div>
-  <div class="callout tip mt"><b>Ask of every column:</b> do I add it up, or do I slice by it? The answer places it in a fact or in a dimension.</div>
-  <aside class="notes"><p>A quick exercise: call out columns and ask the room to say "fact" or "dimension": arr_delay_min (fact measure), depot (dimension), fare_type (an attribute of the tap kept on the fact, a degenerate dimension), route_name_ar (dimension).</p></aside>
+  <div class="callout tip mt frag"><b>Ask of every column:</b> do I add it up, or do I slice by it? The answer places it in a fact or in a dimension.</div>
+  <aside class="notes"><p>Press 1: facts. Press 2: dimensions. Press 3: the question to ask of every column. Then a quick exercise: call out columns, and the room says "fact" or "dimension". Minutes of delay on arrival (fact). The length of a route in kilometres (dimension: it describes the route). The Arabic name of a depot (dimension). The fare type of a tap (it is sliced by, yet it stays on the fact, because it belongs to the single tap).</p></aside>
 </section>
 
-<section class="slide" id="star-of-the-network" data-lo="LO3" data-read="scaled">
+<section class="slide" id="star-of-the-network" data-label="The star" data-lo="LO3" data-read="scaled">
   <div class="kicker">The star</div>
-  <h2>Four facts share dates, routes and vehicles</h2>
+  <h2>Four facts use the same dates, routes and vehicles</h2>
   <div class="figure">
     <svg viewBox="0 0 900 360" role="img" aria-label="Star schema: fct_trip, fct_boarding, fct_timepoint and fct_complaint around dim_date, dim_route and dim_vehicle; taps and timepoints also point to trips">
       <g font-family="IBM Plex Sans, sans-serif" font-size="17" text-anchor="middle">
@@ -70,13 +70,14 @@
         </g>
       </g>
     </svg>
-    <div class="caption">Facts are rectangles, dimensions rounded. Every line is many-to-one, from the fact to what it points at.</div>
+    <div class="caption">Facts are rectangles, dimensions rounded. Every line is many-to-one: many trips, one route.</div>
   </div>
-  <aside class="notes"><p>This is the star participants draw in Lab 2.1, task 3. Point out the two lines that go from a fact to another fact: taps and timepoints both point to trips. That makes trips a dimension of taps (one trip, many taps), which is how the semantic model treats it, and it is why the fan-out of Session 3 is possible.</p></aside>
+  <p class="small mt-s frag">Taps and timepoints also point to trips: one trip, many taps.</p>
+  <aside class="notes"><p>Read one line aloud with the room: many trips belong to one route, one route has many trips. Give them half a minute to read a second line the same way. Press 1: the two lines that go from a fact to another fact.</p><p>This is the star participants draw in Lab 2.1, task 3. Because taps and timepoints both point to trips, trips act as a dimension of taps, which is how the semantic model treats them.</p></aside>
 </section>
 
-<section class="slide" id="grain-recap" data-lo="LO3">
-  <div class="kicker">Recap from FN-104</div>
+<section class="slide" id="grain-recap" data-label="Keys" data-lo="LO3">
+  <div class="kicker">Proving a grain</div>
   <h2>A grain is a sentence; a key test proves it</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="Lab 2.1 · key_test"><code class="language-sql">SELECT count(*)                         AS rows,
@@ -85,42 +86,41 @@
                          OR tp_seq IS NULL) AS empty
 FROM fct_timepoint;</code></pre>
     <ul class="bullets small">
-      <li><code>fct_timepoint</code>: one departed trip at one timepoint</li>
-      <li>329,188 rows, 329,188 keys, none empty: the grain holds</li>
-      <li>Grain, keys and orphans were taught in FN-104, Day 1; today they are the input of a model</li>
+      <li class="frag">The sentence: one departed trip at one timepoint</li>
+      <li class="frag">The proof: 329,188 rows, 329,188 keys, none empty</li>
     </ul>
   </div>
-  <aside class="notes"><p>One slide only: FN-104 is the prerequisite and taught key tests and anti joins in full. If several participants struggle with the counting, pair them with someone who passed FN-104 recently. Numbers from Lab 2.1.</p></aside>
+  <div class="callout recap mt frag"><b>Recap.</b> A join repeats a row once for every row it matches on the other side. One match keeps the count; several matches multiply it.</div>
+  <aside class="notes"><p>Press 1: the grain as a sentence. Press 2: the proof; rows equal distinct keys, and no key is empty. Press 3: what a join does to rows. The recap line is all the room needs today; depth is in FN-104.</p><p>Numbers from Lab 2.1. If several participants struggle with the counting, pair them with someone who is comfortable with SQL.</p></aside>
 </section>
 
-<section class="slide" id="natural-key-fails" data-lo="LO3">
-  <div class="kicker">The planted surprise</div>
+<section class="slide" id="natural-key-fails" data-label="Routes" data-lo="LO3">
+  <div class="kicker">A surprise in the route table</div>
   <h2>dim_route has 13 rows for 12 routes</h2>
-  <table class="t small">
+  <table class="t small frag">
     <tr><th>route_key</th><th>route_id</th><th>route_name_en</th><th class="num">length_km</th><th>valid_from</th><th>valid_to</th></tr>
     <tr><td>7</td><td>R07</td><td>District D-03 Feeder</td><td class="num">11.4</td><td><time>2026-01-01</time></td><td><time>2026-05-31</time></td></tr>
-    <tr class="hl"><td>8</td><td>R07</td><td>District D-03 Hospital Feeder</td><td class="num">15.8</td><td><time>2026-06-01</time></td><td>(open)</td></tr>
+    <tr><td>8</td><td>R07</td><td>District D-03 Hospital Feeder</td><td class="num">15.8</td><td><time>2026-06-01</time></td><td>(open)</td></tr>
   </table>
   <ul class="bullets small mt-s">
-    <li><code>route_id</code> is the natural key riders use; <code>route_key</code> identifies one version</li>
-    <li>A join on <code>route_id</code> returns <b>91,418 rows for 85,010 trips</b>: every R07 trip twice</li>
+    <li class="frag"><code>route_id</code> is the <dfn>natural key</dfn>, the name riders use; <code>route_key</code>, a surrogate key, identifies one version</li>
+    <li class="frag">A join on <code>route_id</code> returns <b>91,418 rows for 85,010 trips</b>: every R07 trip twice</li>
   </ul>
-  <aside class="notes"><p>From Lab 2.1, task 4. R07 was extended to the hospital in district D-03 on 1 June 2026. Ask: which version should a January trip join? Session 2 answers with the as-of join.</p></aside>
+  <aside class="notes"><p>Ask: "Is the extra row a mistake? What else could it be?" Press 1: route R07 was extended to the hospital in district D-03 on 1 June 2026, and the table keeps both versions. Press 2: two kinds of key. Press 3: what a join on the natural key does, by the recap line of the slide before.</p><p>From Lab 2.1, task 4. Leave one question open: which version should a January trip join? Session 2 answers it.</p></aside>
 </section>
 
-<section class="slide" id="conformed-dimensions" data-lo="LO3">
-  <div class="kicker">Conformed dimensions</div>
+<section class="slide" id="conformed-dimensions" data-label="Shared tables" data-lo="LO3">
+  <div class="kicker">Shared tables</div>
   <h2>One date table and one route table serve every fact</h2>
   <ul class="bullets">
-    <li>Trips and taps grouped by the same <code>dim_date.week_start</code> mean the same week</li>
-    <li>A second date table with Monday weeks would bring back yesterday's disagreement</li>
-    <li>Conformed means: <b>same keys, same attributes, same meaning</b> for every fact</li>
-    <li>Lab 2.1's stretch checks that every service date of every fact is a row of <code>dim_date</code></li>
+    <li class="frag">Trips and taps grouped by the same <code>dim_date.week_start</code> mean the same week</li>
+    <li class="frag">A second date table with Monday weeks would bring back yesterday's disagreement</li>
+    <li class="frag">A <dfn data-term="conformed dimension|conformed">conformed dimension</dfn> has the <b>same keys, attributes and meaning</b> for every fact</li>
   </ul>
-  <aside class="notes"><p>Conformed dimensions are what lets the dashboard on Day 3 put trips and taps on one chart by week without a second argument. In a platform with many subject areas this becomes a design discipline of its own (DS-408).</p></aside>
+  <aside class="notes"><p>Press 1: the benefit. Press 2: what a second copy would do. Press 3: the name. Then ask which shared table exists in two copies where the participants work: departments, branches and calendars are the usual answers.</p><p>Conformed dimensions are what lets the dashboard on Day 3 put trips and taps on one chart by week without a second argument. The stretch of Lab 2.1 checks that every service date of every fact is a row of dim_date.</p></aside>
 </section>
 
-<section class="slide" id="checkpoint-1" data-lo="LO3">
+<section class="slide" data-label="Checkpoint" id="checkpoint-1" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
   <h2>What is the grain of the timepoint table?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
@@ -133,7 +133,7 @@ FROM fct_timepoint;</code></pre>
     </div>
     <div class="callout tip why"><b>Why.</b> The key is (trip_id, tp_seq): rows equal distinct pairs, so one row is a trip's arrival at one of its four timepoints.</div>
   </div>
-  <aside class="notes"><p>Answer: D. The figure of 82,000 trips is rounded on purpose; the exact count of departed trips is in the lab. If many pick A, return to the key-test slide.</p></aside>
+  <aside class="notes"><p>Answer: D. The figure of 82,000 trips is rounded on purpose; the exact count of departed trips is in the lab. If many pick A, go back to the slide "A grain is a sentence".</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-1" data-auto="lab" data-lab="2.1">
@@ -143,43 +143,45 @@ FROM fct_timepoint;</code></pre>
 <!-- ======================= SESSION 2 ======================= -->
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
-<section class="slide" id="dimensions-change" data-lo="LO3">
-  <div class="kicker">Slowly changing dimensions</div>
+<section class="slide" id="dimensions-change" data-label="When a route changes" data-lo="LO3">
+  <div class="kicker">When a route changes</div>
   <h2>When a route changes, decide whether history changes with it</h2>
+  <p class="lead">In a <dfn>slowly changing dimension</dfn>, a row changes now and then: a name is corrected, a route gets longer.</p>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Type 1: overwrite</h4><p class="small mb0">The new value replaces the old everywhere, past included. Right for corrections: a misspelt name.</p></div>
-    <div class="card c-coral"><h4>Type 2: add a version</h4><p class="small mb0">A new row with its own key and validity dates. Right for real changes: a longer route, a new depot.</p></div>
+    <div class="card c-teal frag"><h4><dfn>Type 1</dfn>: overwrite</h4><p class="small mb0">The new value replaces the old everywhere, past included. Right for corrections: a misspelt name.</p></div>
+    <div class="card c-coral frag"><h4><dfn>Type 2</dfn>: add a version</h4><p class="small mb0">A new row with its own key and validity dates. Right for real changes: a longer route, a new depot.</p></div>
   </div>
-  <div class="callout warn mt"><b>The test.</b> Would a January figure be wrong if it used the June value? Then it is type 2.</div>
-  <aside class="notes"><p>Other types exist (keeping a previous value in a column, separate history tables). Type 1 and type 2 cover most needs and are the two this course uses. FN-104 met the same idea as courier stints.</p></aside>
+  <div class="callout warn mt frag"><b>The test.</b> Would a January figure be wrong if it used the June value? Then it is type 2.</div>
+  <aside class="notes"><p>Ask: "A name is corrected in June, and a route gets longer in June. You print January's report again in July. What should it show for each?" Press 1: type 1, the corrected name everywhere. Press 2: type 2, the old length for January. Press 3: the test that tells them apart.</p><p>Other types exist (keeping a previous value in a column, separate history tables). Type 1 and type 2 cover most needs and are the two this course uses.</p></aside>
 </section>
 
-<section class="slide" id="as-of-join" data-lo="LO3">
-  <div class="kicker">The as-of join</div>
-  <h2>Join each fact row to the version valid on its date</h2>
+<section class="slide" id="as-of-join" data-label="The version" data-lo="LO3">
+  <div class="kicker">Picking the version</div>
+  <h2>An <dfn>as-of join</dfn> matches each fact row to the version valid on its date</h2>
   <pre class="code" data-file="Lab 2.2 · trips_with_version"><code class="language-sql">SELECT t.*, r.route_key, r.route_name_en, r.length_km
 FROM fct_trip t
 JOIN dim_route r
   ON r.route_id = t.route_id
  AND t.service_date &gt;= r.valid_from
  AND (r.valid_to IS NULL OR t.service_date &lt;= r.valid_to)</code></pre>
-  <p class="small mt-s">85,010 trips in, 85,010 rows out. The open <code>valid_to</code> means "still valid".</p>
-  <aside class="notes"><p>Walk through the three conditions. Common errors: forgetting the IS NULL branch, which drops every trip of the current version; using BETWEEN with a NULL end. A warehouse often stores the surrogate key on the fact at load time instead; here the semantic model's dataset source does the as-of join, so the rule lives in one place.</p></aside>
+  <p class="small mt-s frag">An empty <code>valid_to</code> means "still valid". Without that condition, every trip of a current version is lost.</p>
+  <p class="small mt-s frag">85,010 trips in, 85,010 rows out.</p>
+  <aside class="notes"><p>Walk through the three conditions. Ask: "Delete the words r.valid_to IS NULL OR. Which trips disappear?" Press 1: the answer. Press 2: the proof that no trip was lost or repeated.</p><p>Another common error is BETWEEN with an empty end date, which loses the same trips. A warehouse often stores the surrogate key on the fact at load time instead; here the semantic model's dataset source does the as-of join, so the rule lives in one place.</p></aside>
 </section>
 
-<section class="slide" id="r07-before-after" data-lo="LO3">
+<section class="slide" id="r07-before-after" data-label="Route R07" data-lo="LO3">
   <div class="kicker">Why the version matters</div>
-  <h2>Per kilometre, R07 barely changed; per trip, it jumped</h2>
+  <h2>R07 got longer in June. Did riders use it more?</h2>
   <table class="t">
-    <tr><th>Version</th><th class="num">Length</th><th class="num">Departed trips</th><th class="num">Taps</th><th class="num">Taps per trip-km</th></tr>
-    <tr><td>District D-03 Feeder (Jan to May)</td><td class="num">11.4</td><td class="num">3,068</td><td class="num">22,716</td><td class="num">0.649</td></tr>
-    <tr><td>District D-03 Hospital Feeder (Jun to Oct)</td><td class="num">15.8</td><td class="num">3,187</td><td class="num">33,513</td><td class="num">0.666</td></tr>
+    <tr><th>Version</th><th class="num">Length (km)</th><th class="num">Departed trips</th><th class="num">Taps</th><th class="num frag" data-frag="t">Taps per trip</th><th class="num frag" data-frag="k">Taps per trip-km</th></tr>
+    <tr><td>District D-03 Feeder (Jan to May)</td><td class="num">11.4</td><td class="num">3,068</td><td class="num">22,716</td><td class="num frag" data-frag="t">7.4</td><td class="num frag" data-frag="k">0.649</td></tr>
+    <tr><td>District D-03 Hospital Feeder (Jun to Oct)</td><td class="num">15.8</td><td class="num">3,187</td><td class="num">33,513</td><td class="num frag" data-frag="t">10.5</td><td class="num frag" data-frag="k">0.666</td></tr>
   </table>
-  <div class="callout warn mt"><b>With the current row for every date</b> the first five months show 0.469 taps per km: a fall that never happened.</div>
-  <aside class="notes"><p>From Lab 2.2. Taps per trip went from 7.4 to 10.5 because the route got longer and reaches a hospital. Per kilometre, demand density is almost unchanged. Which number goes to planning depends on the question; either way it must use the right version.</p></aside>
+  <div class="callout warn mt frag" data-frag="w"><b>With the current 15.8 km for every date</b>, January to May shows 0.469 taps per km: a jump in June that never happened.</div>
+  <aside class="notes"><p>Ask the heading, and let the room divide. Press 1: per trip, use rose from 7.4 to 10.5, because the route got longer and reaches a hospital. Press 2: per kilometre driven, it barely changed. Press 3: what the wrong version does to the second comparison.</p><p>From Lab 2.2. Which number goes to planning depends on the question; either way it must use the right version. A trip-km is one departed trip over one kilometre of its route.</p></aside>
 </section>
 
-<section class="slide" id="dual-calendar" data-lo="LO3">
+<section class="slide" id="dual-calendar" data-label="Two calendars" data-lo="LO3">
   <div class="kicker">Two calendars, one table</div>
   <h2>The date dimension carries the Gregorian and the Hijri calendar</h2>
   <div class="cols cols-2">
@@ -192,28 +194,29 @@ JOIN dim_route r
       <tr><td><code>holiday_en</code></td><td>National Day</td></tr>
     </table>
     <ul class="bullets small">
-      <li>Built once with the Umm al-Qura calendar (<code>hijridate</code>)</li>
-      <li>Every report picks a column, never a conversion of its own</li>
-      <li>Ramadan, the Eids and school terms are flags, not guesses</li>
+      <li class="frag">Built once with the Umm al-Qura calendar (<code>hijridate</code>)</li>
+      <li class="frag">Every report picks a column, never a conversion of its own</li>
+      <li class="frag">Ramadan, the Eids and school terms are flags, not guesses</li>
     </ul>
   </div>
-  <aside class="notes"><p>FN-104 taught the conversion itself; here the point is that it is done once, in the dimension. The Hijri date of 23 September 2026 in the generated table is 1448-04-12; check it live in Lab 2.2 if someone asks. Ramadan 1447 ran from 18 February to 19 March 2026 in this table.</p></aside>
+  <aside class="notes"><p>Read the table as one row of dim_date, shown column by column. Press 1: how it was built. Press 2: how reports use it. Press 3: the flags.</p><p>The point is that the conversion is done once, in the dimension. The Hijri date of 23 September 2026 in the generated table is 1448-04-12; check it live in Lab 2.2 if someone asks. Ramadan 1447 ran from 18 February to 19 March 2026 in this table.</p></aside>
 </section>
 
-<section class="slide" id="ramadan-per-day" data-lo="LO3">
+<section class="slide" id="ramadan-per-day" data-label="Four months" data-lo="LO3">
   <div class="kicker">Like with like</div>
-  <h2>Compare months per service day: Ramadan ran at 2,186 taps a day</h2>
+  <h2>How busy was Ramadan against the months around it?</h2>
+  <p class="small">Card taps per service day, by Hijri month.</p>
   <div class="bars">
-    <div class="row"><span>Shaban 1447</span><div class="bar c-teal" style="--w:94%"></div><span class="val">2,855</span></div>
-    <div class="row"><span>Ramadan 1447</span><div class="bar c-coral" style="--w:72%"></div><span class="val">2,186</span></div>
-    <div class="row"><span>Shawwal 1447</span><div class="bar c-cyan" style="--w:87%"></div><span class="val">2,642</span></div>
-    <div class="row"><span>Muharram 1448</span><div class="bar c-purple" style="--w:100%"></div><span class="val">3,029</span></div>
+    <div class="row"><span>Shaban 1447</span><div class="bar c-teal frag" data-frag="s" style="--w:94%"></div><span class="val frag" data-frag="s">2,855</span></div>
+    <div class="row"><span>Ramadan 1447</span><div class="bar c-teal frag" data-frag="r" style="--w:72%"></div><span class="val frag" data-frag="r">2,186</span></div>
+    <div class="row"><span>Shawwal 1447 (Eid al-Fitr)</span><div class="bar c-teal frag" data-frag="o" style="--w:87%"></div><span class="val frag" data-frag="o">2,642</span></div>
+    <div class="row"><span>Muharram 1448</span><div class="bar c-teal frag" data-frag="o" style="--w:100%"></div><span class="val frag" data-frag="o">3,029</span></div>
   </div>
-  <p class="small mt-s">Taps per service day by Hijri month, Lab 2.2. Shawwal includes Eid al-Fitr.</p>
-  <aside class="notes"><p>Months differ in length (29 or 30 days in the Hijri calendar, 28 to 31 in the Gregorian), so totals mislead. Ramadan's service runs later in the day in this case; demand per day was lower. Next year Ramadan starts about eleven days earlier in the Gregorian calendar: a year-on-year comparison by Gregorian month would compare Ramadan with ordinary weeks.</p></aside>
+  <p class="small mt-s frag">Per day, because months have 28 to 31 days: a total would compare their lengths too.</p>
+  <aside class="notes"><p>Press 1: Shaban, the month before. Ask the room to guess Ramadan from it: more taps a day, the same, or fewer? Press 2: Ramadan. Press 3: the two later months. Press 4: why per day and not per month.</p><p>From Lab 2.2. Ramadan's service runs later in the day in this case, and demand per day was lower. Next year Ramadan starts about eleven days earlier in the Gregorian calendar: a year-on-year comparison by Gregorian month would compare Ramadan with ordinary weeks.</p></aside>
 </section>
 
-<section class="slide" id="checkpoint-2" data-lo="LO3">
+<section class="slide" data-label="Checkpoint" id="checkpoint-2" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
   <h2>Which change is type 2?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
@@ -236,7 +239,7 @@ JOIN dim_route r
 <!-- ======================= SESSION 3 ======================= -->
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
-<section class="slide" id="report-four-times" data-lo="LO3">
+<section class="slide" id="report-four-times" data-label="Finance's report" data-lo="LO3">
   <div class="kicker">A report that adds up wrong</div>
   <h2>The finance team's route report counts 334,786 taps in a month of 84,063</h2>
   <pre class="code s" data-file="the route report, as written"><code class="language-sql">SELECT t.route_id, count(b.tap_id) AS taps,
@@ -245,50 +248,52 @@ FROM fct_trip t
 JOIN fct_boarding  b ON b.trip_id = t.trip_id
 JOIN fct_timepoint p ON p.trip_id = t.trip_id
 WHERE t.service_date BETWEEN ... GROUP BY t.route_id</code></pre>
-  <aside class="notes"><p>From Lab 2.3. Ask the room to find the fault before the next slide. Nothing in the SQL is invalid; every join condition is right. The fault is that two "many" sides meet at one trip.</p></aside>
+  <aside class="notes"><p>Nothing to press. Say that every join condition is right and the SQL runs. Ask: "Which single line makes the tap count wrong?" Collect answers and do not confirm one; the next slide counts the rows line by line.</p><p>From Lab 2.3. The line is the join to timepoints: two "many" sides meet at one trip.</p></aside>
 </section>
 
-<section class="slide" id="fan-trap" data-lo="LO3">
-  <div class="kicker">The fan trap</div>
-  <h2>Joining two "many" sides through one row multiplies both</h2>
+<section class="slide" id="fan-trap" data-label="Row counts" data-lo="LO3">
+  <div class="kicker">Count the rows after each join</div>
+  <h2>Two "many" sides that meet at one row multiply each other</h2>
   <div class="flow">
-    <div class="step c-teal"><b>8,268 trips</b>September</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>84,063 rows</b>each trip once per tap</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>334,786 rows</b>each tap once per timepoint</div>
+    <div class="step c-teal frag" data-frag="a"><b>8,268 trips</b>September</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-cyan frag" data-frag="b"><b>84,063 rows</b>taps joined: each trip once per tap</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-coral frag" data-frag="c"><b>334,786 rows</b>timepoints joined: each tap once per timepoint</div>
   </div>
-  <div class="callout warn mt"><b>3.98 times.</b> Every tap is repeated by the number of timepoints its trip reached: four, or two for a partial trip.</div>
-  <aside class="notes"><p>Row counts from Lab 2.3, task 2. Counting rows after each join is the fastest diagnosis there is. The general rule: a join is safe for a measure when it goes to the "one" side of that measure's fact.</p></aside>
+  <p class="small mt-s frag">3.98 times, not 4: a partial trip reached only two timepoints.</p>
+  <div class="callout warn mt frag">A <dfn data-term="fan-out|fan trap">fan-out</dfn> is a join that repeats the rows you are counting.</div>
+  <aside class="notes"><p>Press 1: the trips of September. Press 2: after the join to taps; still right for counting taps. Press 3: after the join to timepoints. Then say that 334,786 is 3.98 times 84,063, and ask: "A trip has four timepoints. Why 3.98 and not 4?" Press 4: the answer. Press 5: the name.</p><p>Row counts from Lab 2.3, task 2. Counting rows after each join is the fastest diagnosis there is. The general rule: a join is safe for a measure when it goes to the "one" side of that measure's fact. This pattern is also called the fan trap.</p></aside>
 </section>
 
-<section class="slide" id="chasm-weighting" data-lo="LO3">
+<section class="slide" id="chasm-weighting" data-label="Route R01" data-lo="LO3">
   <div class="kicker">The quieter error</div>
   <h2>The punctuality column is wrong too, and nothing looks odd</h2>
   <div class="cols cols-2">
     <div class="stat center"><div class="big">49.0%</div><div class="lbl">R01 timepoint punctuality in the report</div></div>
     <div class="stat center"><div class="big">51.1%</div><div class="lbl">R01 timepoint punctuality, computed alone</div></div>
   </div>
-  <p class="lead mt">After the join each arrival is weighted by the taps of its trip: busy, late trips count more.</p>
-  <aside class="notes"><p>This is the chasm trap: two facts (taps, timepoints) related only through a shared dimension (trips). The tap total is obviously wrong; the punctuality is only slightly wrong, so nobody notices it. That is why reconciliation tests check totals, and why the model aggregates each fact separately.</p></aside>
+  <p class="lead mt frag">Each arrival now counts once per tap of its trip, so busy, late trips weigh more.</p>
+  <p class="small mt-s frag">A <dfn>chasm trap</dfn>: two facts, here taps and timepoints, meet only through a shared dimension, here trips.</p>
+  <aside class="notes"><p>Ask: "An average does not grow when rows repeat. So why is it lower in the report?" Give the pairs a minute. Press 1: the repeats are not even. Press 2: the name.</p><p>The tap total is obviously wrong; the punctuality is only slightly wrong, so nobody notices it. That is why reconciliation tests check totals, and why the model aggregates each fact separately.</p></aside>
 </section>
 
-<section class="slide" id="reconciliation-test" data-lo="LO3">
-  <div class="kicker">The test that catches it</div>
+<section class="slide" id="reconciliation-test" data-label="A test" data-lo="LO3">
+  <div class="kicker">A test for the report</div>
   <h2>A reconciliation test compares the report with the source counted another way</h2>
   <pre class="code s" data-file="Lab 2.3 · reconciles"><code class="language-python">def reconciles(df) -&gt; bool:
     source = W.scalar(con, """SELECT count(*) FROM fct_boarding
                               WHERE service_date BETWEEN ... AND trip_id IS NOT NULL""")
     return int(df.taps.sum()) == int(source)</code></pre>
   <ul class="bullets small mt-s">
-    <li>Write it first and watch it <b>fail on the faulty report</b></li>
-    <li>Then fix the query, and watch it pass</li>
+    <li class="frag">Write it first and watch it <b>fail on the faulty report</b></li>
+    <li class="frag">Then fix the query, and watch it pass</li>
   </ul>
-  <aside class="notes"><p>A test that has never failed has not shown it can catch anything. This is the same habit as the toy test of Lab 1.3. In a pipeline these tests run on every load; dbt and similar tools call them data tests.</p></aside>
+  <aside class="notes"><p>Read the function aloud: the report's taps on one side, a direct count on the other. Ask: "Do you write this before or after you fix the query, and why?" Press 1: before; a test that has never failed has not shown that it can catch anything. Press 2: then the fix.</p><p>This is the same habit as the hand-computed test of Lab 1.3. In a pipeline such tests run on every load; dbt and similar tools call them data tests.</p></aside>
 </section>
 
-<section class="slide" id="aggregate-then-join" data-lo="LO3">
-  <div class="kicker">The fix</div>
+<section class="slide" id="aggregate-then-join" data-label="The repair" data-lo="LO3">
+  <div class="kicker">The repair</div>
   <h2>Aggregate each fact to the shared grain, then join</h2>
   <pre class="code s" data-file="Lab 2.3 · fixed_report"><code class="language-sql">WITH taps  AS (SELECT t.route_id, count(*) AS taps
                FROM fct_boarding b JOIN fct_trip t USING (trip_id) ... GROUP BY 1),
@@ -296,27 +301,27 @@ WHERE t.service_date BETWEEN ... GROUP BY t.route_id</code></pre>
                FROM fct_timepoint p JOIN fct_trip t USING (trip_id) ... GROUP BY 1)
 SELECT route_id, taps, timepoint_on_time
 FROM taps JOIN punct USING (route_id)</code></pre>
-  <p class="small mt-s">Each fact joins only "up" to trips, which is many-to-one; the two results meet at one row per route.</p>
-  <aside class="notes"><p>Point at the direction of each join: taps to trips, timepoints to trips, both many-to-one. The final join is one-to-one on route_id. This is exactly the shape of the SQL the semantic layer generates in Session 4.</p></aside>
+  <p class="small mt-s frag">Each fact joins only "up" to trips, which is many-to-one; the two results meet at one row per route.</p>
+  <aside class="notes"><p>Point at the direction of each join: taps to trips, timepoints to trips. Press 1: why no row repeats. The final join is one-to-one on route_id.</p><p>This is the shape of the SQL that the model generates in Session 4.</p></aside>
 </section>
 
-<section class="slide" id="join-paths-rule" data-lo="LO3">
+<section class="slide" id="join-paths-rule" data-label="Join paths" data-lo="LO3">
   <div class="kicker">The rule a model enforces</div>
   <h2>A semantic model joins only towards the "one" side</h2>
   <ul class="bullets">
-    <li>Every relationship is declared <b>from</b> the many side <b>to</b> the one side</li>
-    <li>A metric is aggregated in its own dataset, joining only along those arrows</li>
-    <li>A grouping that needs a "many" side is <b>refused</b>, not computed</li>
-    <li>Two metrics of two facts are aggregated apart, then joined on the dimensions asked for</li>
+    <li class="frag">Every relationship is declared <b>from</b> the many side <b>to</b> the one side</li>
+    <li class="frag">A metric is aggregated in its own dataset, joining only along those arrows</li>
+    <li class="frag">Two metrics of two facts are aggregated apart, then joined on the dimensions asked for</li>
+    <li class="frag" data-frag="r">A grouping that needs a "many" side is <b>refused</b>, not computed</li>
   </ul>
-  <div class="trace s mt-s">
+  <div class="trace s mt-s frag" data-frag="r">
     <div class="ev user"><b>request</b>boardings by timepoints.tp_seq</div>
     <div class="ev error"><b>refused</b>no many-to-one path from boardings to timepoints: grouping would repeat rows</div>
   </div>
-  <aside class="notes"><p>The refusal text is the real message of the course compiler, from the stretch of Lab 2.3. MetricFlow and Cube enforce the same idea with entities and join types. A refusal is a feature: it is the model saying "this question has no single answer at this grain".</p></aside>
+  <aside class="notes"><p>Press 1: the declaration. Press 2: one metric. Press 3: two metrics, the repair of the last slide done by the model. Press 4: what it will not do, with a real refusal.</p><p>The refusal text is the message of the course compiler, from the stretch of Lab 2.3. MetricFlow and Cube enforce the same idea with entities and join types. The refusal says "this question has no single answer at this grain".</p></aside>
 </section>
 
-<section class="slide" id="checkpoint-3" data-lo="LO3">
+<section class="slide" data-label="Checkpoint" id="checkpoint-3" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
   <h2>Where does the report go wrong?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
@@ -339,30 +344,30 @@ FROM taps JOIN punct USING (route_id)</code></pre>
 <!-- ======================= SESSION 4 ======================= -->
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" id="define-once" data-lo="LO3">
-  <div class="kicker">The point of a semantic layer</div>
+<section class="slide" id="define-once" data-label="Who writes the SQL" data-lo="LO3">
+  <div class="kicker">Who writes the SQL</div>
   <h2>Write each metric once; every tool asks for it by name</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Without it</h4><p class="small mb0">Each dashboard, notebook and agent writes its own SQL for "on-time rate". Three teams, three queries, three numbers.</p></div>
-    <div class="card c-teal"><h4>With it</h4><p class="small mb0">The model holds datasets, joins and metrics. A tool asks for <code>on_time_rate</code> by route type; the layer writes the SQL.</p></div>
+    <div class="card c-coral frag"><h4>Each tool for itself</h4><p class="small mb0">Each dashboard, notebook and agent writes its own SQL for "on-time rate". Three teams, three queries, three numbers.</p></div>
+    <div class="card c-teal frag"><h4>One layer for all</h4><p class="small mb0">A <dfn>semantic layer</dfn> is the software that reads the model and writes the SQL. A tool asks it for <code>on_time_rate</code> by route type.</p></div>
   </div>
-  <div class="tools mt"><span>MetricFlow</span><span>Cube Core</span><span>Apache Ossie files</span></div>
-  <aside class="notes"><p>Tool names are examples, not endorsements: MetricFlow (dbt Labs, Apache-2.0), Cube Core (Cube's open semantic layer), and Apache Ossie as the interchange format. This course writes the model as an Ossie document and compiles it with a small course module, so that it runs anywhere in a few seconds; the converters project translates Ossie to dbt MetricFlow, Cube and others. Sources: github.com/dbt-labs/metricflow, github.com/cube-js/cube, github.com/apache/ossie-converters.</p></aside>
+  <div class="tools mt frag"><span>MetricFlow</span><span>Cube Core</span><span>Apache Ossie files</span></div>
+  <aside class="notes"><p>Press 1: the situation of Day 1. Press 2: the layer between the tools and the warehouse. Press 3: three examples.</p><p>Tool names are examples, not endorsements: MetricFlow (dbt Labs, Apache-2.0), Cube Core (Cube's open semantic layer), and Apache Ossie as the interchange format. This course writes the model as an Ossie document and compiles it with a small course module, so that it runs anywhere in a few seconds; the converters project translates Ossie to dbt MetricFlow, Cube and others. Sources: github.com/dbt-labs/metricflow, github.com/cube-js/cube, github.com/apache/ossie-converters.</p></aside>
 </section>
 
-<section class="slide" id="ossie-is" data-lo="LO3">
+<section class="slide" id="ossie-is" data-label="Apache Ossie" data-lo="LO3">
   <div class="kicker">An open specification</div>
   <h2>Apache Ossie is a vendor-neutral file format for semantic models</h2>
   <ul class="bullets">
-    <li>Formerly <b>Open Semantic Interchange</b> (OSI); renamed on entering the Apache Incubator in 2026</li>
-    <li>One YAML or JSON document per model: datasets, fields, relationships, metrics</li>
-    <li>A JSON Schema checks the document; converters move it between tools</li>
-    <li>The version in this course, <b>0.3.0.dev0</b>, is still in development: re-check before each cohort</li>
+    <li class="frag">Formerly <b>Open Semantic Interchange</b> (OSI); renamed on entering the Apache Incubator in 2026</li>
+    <li class="frag">One YAML or JSON document per model: datasets, fields, relationships, metrics</li>
+    <li class="frag">A JSON Schema, a file that states the allowed structure, checks the document; converters move it between tools</li>
+    <li class="frag">This course uses version <b>0.3.0.dev0</b>, still in development</li>
   </ul>
-  <aside class="notes"><p>The project's announcement says the name changed and the specification did not. Its README lists converters for dbt, Cube, Snowflake, Polaris and others. Status is perishable: check the project's current status before each run. Sources: ossie.apache.org/updates/ossie-enters-apache-incubator/ and github.com/apache/ossie, core-spec/spec.md (version history).</p></aside>
+  <aside class="notes"><p>Press 1: the name; participants may meet the old one. Press 2: what one file holds. Press 3: how it is checked and moved. Press 4: the version.</p><p>Re-check the version before each cohort: the status is perishable. The project's announcement says the name changed and the specification did not. Its README lists converters for dbt, Cube, Snowflake, Polaris and others. Sources: ossie.apache.org/updates/ossie-enters-apache-incubator/ and github.com/apache/ossie, core-spec/spec.md (version history).</p></aside>
 </section>
 
-<section class="slide" id="ossie-document" data-lo="LO3">
+<section class="slide" id="ossie-document" data-label="The file" data-lo="LO3">
   <div class="kicker">What the file holds</div>
   <h2>Datasets with fields, relationships from many to one, metrics</h2>
   <pre class="code s" data-file="labs/data/semantic/bus_network.yaml (excerpt)"><code class="language-yaml">datasets:
@@ -376,60 +381,61 @@ FROM taps JOIN punct USING (route_id)</code></pre>
         expression: {sql: "SUM(CASE WHEN status &lt;&gt; 'cancelled' THEN 1 ELSE 0 END)"}
 relationships:
   - {name: trips_to_routes, from: trips, to: routes, from_columns: [route_key], to_columns: [route_key]}</code></pre>
-  <aside class="notes"><p>Point at three things: the dataset's source is the as-of join of Session 2, so the version rule lives once; a field is an expression over the source; a relationship goes from the many side to the one side. The full file has seven datasets and ten relationships.</p></aside>
+  <aside class="notes"><p>Nothing to press. Give the room a minute to read, then have them find three things: the as-of join of Session 2 (the dataset's source, so the version rule lives once); a field, which is an expression over the source; a relationship, which goes from the many side to the one side.</p><p>The full file has seven datasets and ten relationships.</p></aside>
 </section>
 
-<section class="slide" id="two-scopes" data-lo="LO3">
+<section class="slide" id="two-scopes" data-label="Two places" data-lo="LO3">
   <div class="kicker">Two places for a metric</div>
-  <h2>Dataset metrics aggregate one dataset; model metrics combine them</h2>
+  <h2><dfn data-term="dataset metric|dataset-scoped">Dataset metrics</dfn> aggregate one dataset; <dfn data-term="model metric|model-scoped">model metrics</dfn> combine them</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Dataset-scoped</h4><p class="small mb0"><code>boardings.unique_cards</code>: <code>COUNT(DISTINCT card_id)</code>, bare field names of its own dataset.</p></div>
-    <div class="card c-cyan"><h4>Model-scoped</h4><p class="small mb0"><code>on_time_rate</code>: <code>AGG(trips.on_time_departures) / AGG(trips.departed_trips)</code>, each part aggregated first.</p></div>
+    <div class="card c-teal frag"><h4>Dataset-scoped</h4><p class="small mb0"><code>boardings.unique_cards</code>: <code>COUNT(DISTINCT card_id)</code>, bare field names of its own dataset.</p></div>
+    <div class="card c-cyan frag"><h4>Model-scoped</h4><p class="small mb0"><code>on_time_rate</code>: <code>AGG(trips.on_time_departures) / AGG(trips.departed_trips)</code>, each part aggregated first.</p></div>
   </div>
-  <div class="callout tip mt"><b>AGG() is the ratio of sums.</b> The division happens after both parts are aggregated, so the layer cannot average ratios by mistake.</div>
-  <aside class="notes"><p>The specification allows a model-scoped metric to read a dataset metric only through AGG(dataset.metric). That rule is how Day 1's ratio-of-sums discipline is enforced by the file itself. Cross-fact ratios such as complaints per 10,000 taps use the same form, and the layer aggregates the two facts separately, as in Session 3.</p></aside>
+  <div class="callout tip mt frag"><b>AGG() is the ratio of sums.</b> The division happens after both parts are aggregated, so the layer cannot average ratios by mistake.</div>
+  <aside class="notes"><p>Press 1: a dataset metric, one aggregate. Press 2: a model metric, built from two of them. Press 3: what AGG() protects. Then ask where complaints per 10,000 taps belongs: the model, because its parts come from two datasets.</p><p>The specification allows a model-scoped metric to read a dataset metric only through AGG(dataset.metric). That rule is how Day 1's ratio of sums is enforced by the file itself. For a ratio across two facts the layer aggregates each fact separately, as in Session 3.</p></aside>
 </section>
 
-<section class="slide" id="share-and-count" data-lo="LO3">
-  <div class="kicker">Shares and counts</div>
-  <h2>Late-running complaints rose to 40% of all complaints, and their count barely moved</h2>
+<section class="slide" id="share-and-count" data-label="May and June" data-lo="LO3">
+  <div class="kicker">Complaints in May and June</div>
+  <h2>What title would you give this panel?</h2>
+  <p class="small">A <dfn>share</dfn> is a part divided by its whole: here, complaints about late running out of all complaints.</p>
   <table class="t small">
     <tr><th></th><th class="num">May</th><th class="num">June</th></tr>
-    <tr><td>Late-running complaints</td><td class="num">89</td><td class="num">91</td></tr>
-    <tr><td>All complaints</td><td class="num">275</td><td class="num">227</td></tr>
-    <tr class="hl"><td>Share of all complaints</td><td class="num">32.4%</td><td class="num">40.1%</td></tr>
-    <tr><td>Per 10,000 taps</td><td class="num">10.95</td><td class="num">9.90</td></tr>
+    <tr><td>Late running, share of all complaints</td><td class="num">32.4%</td><td class="num">40.1%</td></tr>
+    <tr class="frag"><td>Late running, complaints</td><td class="num">89</td><td class="num">91</td></tr>
+    <tr class="frag"><td>All complaints</td><td class="num">275</td><td class="num">227</td></tr>
+    <tr class="frag"><td>Late running, per 10,000 taps</td><td class="num">10.95</td><td class="num">9.90</td></tr>
   </table>
-  <p class="small mt-s">The share rose because complaints about crowding and accessibility fell. From the look-at cell of Lab 2.4.</p>
-  <aside class="notes"><p>Ask the room to write a one-line title for this table before you say anything. Most write "late running is getting worse". Then read the three rows: the count is flat (89 to 91), the share rose 7.7 points, and the rate per 10,000 taps fell, because June carried more riders. Three honest sentences, three different questions. Taps: 81,254 in May, 91,926 in June.</p></aside>
+  <p class="small mt-s frag">The share rose because the rest fell: the count barely moved, and the rate per rider went down.</p>
+  <aside class="notes"><p>Ask everyone to write a one-line title. Most write "late running is getting worse". Press 1: the count is flat, 89 to 91. Press 2: all complaints fell from 275 to 227. Press 3: the rate per 10,000 taps fell, because June carried more riders. Press 4: the three facts in one sentence. Let people rewrite their title.</p><p>From the look-at cell of Lab 2.4. Complaints about crowding and accessibility fell. The share rose 7.7 points. Taps: 81,254 in May, 91,926 in June.</p></aside>
 </section>
 
-<section class="slide" id="share-needs-its-whole" data-lo="LO3">
-  <div class="kicker">A share is a ratio</div>
-  <h2>A share answers "which part of the whole?": define its whole and show the count beside it</h2>
+<section class="slide" id="share-needs-its-whole" data-label="Three figures" data-lo="LO3">
+  <div class="kicker">Three figures, three questions</div>
+  <h2>Count, share or rate: each answers its own question</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Count</h4><p class="small mb0">"How many?" The work that reaches the complaints team.</p></div>
-    <div class="card c-cyan"><h4>Share</h4><p class="small mb0">"Which part of the whole?" It moves when any other part moves.</p></div>
-    <div class="card c-coral"><h4>Rate</h4><p class="small mb0">"How often per rider?" It divides by the exposure, here taps.</p></div>
+    <div class="card c-teal frag"><h4>Count</h4><p class="small mb0">"How many?" The work that reaches the complaints team.</p></div>
+    <div class="card c-cyan frag"><h4>Share</h4><p class="small mb0">"Which part of the whole?" It moves when any other part moves.</p></div>
+    <div class="card c-coral frag"><h4>Rate</h4><p class="small mb0">"How often per rider?" It divides by the exposure, here taps.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> A share can rise because the rest fell. In the model a share is a model metric, AGG(part) / AGG(whole), and its panel shows the count too.</div>
-  <aside class="notes"><p>The share is a ratio of sums like on_time_rate: the part and the whole are both governed counts, aggregated first. The limits line of its definition says "read with the count". Ask which of the three a depot manager needs to staff the complaints desk (the count) and which a board member needs to compare months with different ridership (the rate).</p></aside>
+  <div class="callout warn mt frag"><b>Define the whole, and show the count beside the share.</b> In the model a share is a model metric: AGG(part) / AGG(whole).</div>
+  <aside class="notes"><p>Ask: "A manager must staff the complaints desk for July. Which of the three does she read?" Press 1: the count, because it is work to be done. Press 2: the share. Press 3: the rate, which a board member needs to compare months with different ridership. Press 4: the rule for a share.</p><p>The share is a ratio of sums like on_time_rate: the part and the whole are both governed counts, aggregated first. The limits line of its definition says "read with the count".</p></aside>
 </section>
 
-<section class="slide" id="compiled-sql" data-lo="LO3">
+<section class="slide" id="compiled-sql" data-label="One request" data-lo="LO3">
   <div class="kicker">What the layer generates</div>
   <h2>One request, compiled to the SQL of Session 3</h2>
   <div class="trace s">
     <div class="ev user"><b>request</b>on_time_rate by routes.route_type, where dates.gregorian_month = '2026-09'</div>
-    <div class="ev model"><b>datasets</b>one common table expression each for trips, routes, dates</div>
-    <div class="ev call"><b>aggregate</b>trips joined to routes and dates (many-to-one), summed by route type</div>
-    <div class="ev final"><b>divide</b>on_time_departures / departed_trips: express 89.3%, feeder 82.8%, trunk 67.0%</div>
+    <div class="ev model frag"><b>datasets</b>one named subquery each for trips, routes, dates</div>
+    <div class="ev call frag"><b>aggregate</b>trips joined to routes and dates (many-to-one), summed by route type</div>
+    <div class="ev final frag"><b>divide</b>on_time_departures / departed_trips: express 89.3%, feeder 82.8%, trunk 67.0%</div>
   </div>
-  <aside class="notes"><p>Show the real compiled SQL with m.compile(...) in Lab 2.4, task 3; participants read it there. The numbers are September from the test queries. The trunk routes' low figure returns on Day 3, in the Simpson reversal.</p></aside>
+  <aside class="notes"><p>Read the request. Press 1: the datasets it needs. Press 2: the aggregation, along the arrows only. Before press 3, say that the operator has express, feeder and trunk (main line) routes, and ask which type left on time least often. Press 3: the division, and the answer.</p><p>Show the real compiled SQL with m.compile(...) in Lab 2.4, task 3; participants read it there. The numbers are September from the test queries. The trunk routes' low figure returns on Day 3.</p></aside>
 </section>
 
-<section class="slide" id="labels-and-roles" data-lo="LO3">
-  <div class="kicker">What the interchange does not carry</div>
+<section class="slide" id="labels-and-roles" data-label="Access rules" data-lo="LO3">
+  <div class="kicker">What the file format does not carry</div>
   <h2>Access rules ride in an extension that other tools may ignore</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="the model's extension"><code class="language-yaml">nonportable_extensions:
@@ -441,27 +447,26 @@ relationships:
           clearance: Public
           row_filter: "routes.depot = 'East'"</code></pre>
     <ul class="bullets small">
-      <li>Fields carry a classification: <code>card_id</code> and <code>complaint_text</code> are Restricted</li>
-      <li>A role may count a Restricted field, never group, filter or show it</li>
-      <li>Ossie defines no access rules: <b>every consumer must enforce them again</b></li>
+      <li class="frag">Fields carry a classification: <code>card_id</code> and <code>complaint_text</code> are Restricted</li>
+      <li class="frag">A role may count a Restricted field, never group, filter or show it</li>
+      <li class="frag">Ossie defines no access rules: <b>every consumer must enforce them again</b></li>
     </ul>
   </div>
-  <aside class="notes"><p>The specification says plainly that non-portable extensions are vendor state Ossie carries and does not interpret. That is a design fact worth stating to a governance officer: moving a model between tools can silently drop its access rules. Access across many roles and areas is beyond this course; here there are two roles. Source: Ossie core spec, "Non-portable Extensions".</p></aside>
+  <aside class="notes"><p>Read the two roles: an analyst, and a depot manager who sees only the East depot's rows. Press 1: the labels of Day 1, now in the model. Press 2: what a role may do. Press 3: the gap.</p><p>The specification says plainly that non-portable extensions are vendor state Ossie carries and does not interpret. Tell a governance officer exactly this: moving a model between tools can silently drop its access rules. Access across many roles and areas is beyond this course; here there are two roles. Source: Ossie core spec, "Non-portable Extensions".</p></aside>
 </section>
 
-<section class="slide" id="test-queries" data-lo="LO3">
+<section class="slide" id="test-queries" data-label="Tests" data-lo="LO3">
   <div class="kicker">Proving the model</div>
   <h2>25 test queries, each with a reference computed without the model</h2>
   <ul class="bullets">
-    <li>Each test is a request (metrics, dimensions, filters) and its expected rows</li>
-    <li>The expected rows come from <b>independent SQL</b>, written by hand, not from the layer</li>
-    <li>They cover ratios, distinct counts, Hijri months, the R07 versions, holidays and the October week</li>
-    <li>25 of 25 is the evidence for the third course outcome</li>
+    <li class="frag">Each test is a request (metrics, dimensions, filters) and its expected rows</li>
+    <li class="frag">The expected rows come from <b>independent SQL</b>: a model checked against itself always agrees</li>
+    <li class="frag">They cover ratios, distinct counts, Hijri months, the R07 versions, holidays and an October week</li>
   </ul>
-  <aside class="notes"><p>The reference queries live in labs/_tools/make_reference.py, written in plain SQL over the warehouse and never through transit_semantic.py; participants receive only the expected rows in data/semantic/test_queries.yaml. A test whose reference was produced by the system under test proves only that the system agrees with itself. The capstone asks for the same on the fares area.</p></aside>
+  <aside class="notes"><p>Press 1: what a test is. Press 2: where its expected rows come from. Press 3: what the 25 cover. Passing 25 of 25 is the evidence for the third course outcome.</p><p>The reference queries live in labs/_tools/make_reference.py, written in plain SQL over the warehouse and never through transit_semantic.py; participants receive only the expected rows in data/semantic/test_queries.yaml. The capstone asks for the same on the fares area.</p></aside>
 </section>
 
-<section class="slide" id="checkpoint-4" data-lo="LO3">
+<section class="slide" data-label="Checkpoint" id="checkpoint-4" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
   <h2>Where does the cancellation rate go?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
@@ -477,7 +482,7 @@ relationships:
   <aside class="notes"><p>Answer: D. Option A gives the right number for this particular metric and is a fair discussion point; the reason to prefer D is that the same pattern serves every ratio and keeps the parts governed.</p></aside>
 </section>
 
-<section class="slide" id="check-share-count" data-lo="LO3">
+<section class="slide" data-label="Checkpoint" id="check-share-count" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
   <h2>Which title can the panel carry?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
@@ -490,22 +495,22 @@ relationships:
     </div>
     <div class="callout tip why"><b>Why.</b> The count fell by 3, while the whole fell from 275 to 227, so the share rose from 14.9% to 16.7%. The title states both.</div>
   </div>
-  <aside class="notes"><p>Answer: C. The figures are real, from the same look-at cell. If many choose B, write 16.7 / 14.9 = 1.12 on the board and ask what the 12% is a change of.</p></aside>
+  <aside class="notes"><p>Answer: C. The figures are real, from the same look-at cell. If many choose B, write 16.7 / 14.9 = 1.12 on the board: the 12% is a change of the share, not of the count.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-4" data-auto="lab" data-lab="2.4">
   <aside class="notes"><p>AI-tutor. Typical errors: a qualified name in a dataset metric (boardings.card_id inside COUNT), which validation rejects with a clear message; a model metric without AGG(). Running the 25 tests takes about fifteen seconds on a laptop: the journeys metric computes a window over all taps. Anyone who did not finish still gets the reference model for Days 3 and 4.</p></aside>
 </section>
 
-<section class="slide" id="wrap-up">
+<section class="slide" id="wrap-up" data-label="Wrap-up">
   <div class="kicker">Day 2 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Grain and history</h4><p class="small mb0">Prove each grain; join a fact to the dimension version valid on its date.</p></div>
-    <div class="card c-coral"><h4>Aggregate, then join</h4><p class="small mb0">Count rows after each join; reconcile totals; never join two "many" sides.</p></div>
-    <div class="card c-purple"><h4>Define once</h4><p class="small mb0">One open document holds datasets, joins and metrics; 25 tests prove it.</p></div>
+    <div class="card c-teal frag"><h4>Grain and history</h4><p class="small mb0">Prove each grain; join a fact to the dimension version valid on its date.</p></div>
+    <div class="card c-coral frag"><h4>Aggregate, then join</h4><p class="small mb0">Count rows after each join; reconcile totals; never join two "many" sides.</p></div>
+    <div class="card c-purple frag"><h4>Define once</h4><p class="small mb0">One open document holds datasets, joins and metrics; 25 tests prove it.</p></div>
   </div>
-  <aside class="notes"><p>Ask which of the three participants would explain first to their own team. The model of today is the input of tomorrow's dashboard.</p></aside>
+  <aside class="notes"><p>Press 1: Sessions 1 and 2. Press 2: Session 3. Press 3: Session 4. Then ask which of the three participants would explain first to their own team.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
