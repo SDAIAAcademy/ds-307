@@ -106,7 +106,7 @@ FROM fct_timepoint;</code></pre>
     <li class="frag"><code>route_id</code> is the <dfn>natural key</dfn>, the name riders use; <code>route_key</code>, a surrogate key, identifies one version</li>
     <li class="frag">A join on <code>route_id</code> returns <b>91,418 rows for 85,010 trips</b>: every R07 trip twice</li>
   </ul>
-  <aside class="notes"><p>Ask: "Is the extra row a mistake? What else could it be?" Press 1: route R07 was extended to the hospital in district D-03 on 1 June 2026, and the table keeps both versions. Press 2: two kinds of key. Press 3: what a join on the natural key does, by the recap line of the slide before.</p><p>From Lab 2.1, task 4. Leave one question open: which version should a January trip join? Session 2 answers it.</p></aside>
+  <aside class="notes"><p>Ask: "Is the extra row a mistake? What else could it be?" Press 1: route R07 was extended to the hospital in district D-03 on 1 June 2026, and the table keeps both versions. Press 2: two kinds of key. Press 3: what a join on the natural key does, by the recap line of the slide before.</p><p>From Lab 2.1, task 4. How a query picks the right version is Session 2.</p></aside>
 </section>
 
 <section class="slide" id="conformed-dimensions" data-label="Shared tables" data-lo="LO3">
@@ -143,8 +143,8 @@ FROM fct_timepoint;</code></pre>
 <!-- ======================= SESSION 2 ======================= -->
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
-<section class="slide" id="dimensions-change" data-label="When a route changes" data-lo="LO3">
-  <div class="kicker">When a route changes</div>
+<section class="slide" id="dimensions-change" data-label="Rows that change" data-lo="LO3">
+  <div class="kicker">Rows that change</div>
   <h2>When a route changes, decide whether history changes with it</h2>
   <p class="lead">In a <dfn>slowly changing dimension</dfn>, a row changes now and then: a name is corrected, a route gets longer.</p>
   <div class="cols cols-2">

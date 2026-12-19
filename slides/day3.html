@@ -413,7 +413,7 @@ model.query(["on_time_rate", "trips.departed_trips"],
     <li class="frag"><dfn data-term="restated|restate|restatement">Restated</dfn>, that is corrected and published again, route taps are <b>20,112</b>, +2.5% on the week before</li>
     <li class="frag">No route lost riders; the timetable cut is withdrawn</li>
   </ul>
-  <aside class="notes"><p>Ask the heading: what did each tap keep? Press 1: the method. Ask: "How do you know the method is right before you publish?" Press 2: it reproduces data we already have. Press 3: the corrected week, which is ordinary. Press 4: what it changes.</p><p>A restatement is a model of missing data, so trust it only after such a check. The as-of join is the same idea as Day 2's route versions: the latest trip of that bus that departed before the tap.</p></aside>
+  <aside class="notes"><p>Say that each tap still has its bus and its time, and ask pairs to sketch a method from those two. Press 1: the method. Ask: "How do you know the method is right before you publish?" Press 2: it reproduces data we already have. Press 3: the corrected week, which is ordinary. Press 4: what it changes.</p><p>A restatement is a model of missing data, so trust it only after such a check. The as-of join is the same idea as Day 2's route versions: the latest trip of that bus that departed before the tap.</p></aside>
 </section>
 
 <section class="slide" id="anomaly-note" data-label="The note" data-lo="LO4">
@@ -436,7 +436,7 @@ model.query(["on_time_rate", "trips.departed_trips"],
     <tr><th>Alert when a route is 2 standard deviations worse than its usual level</th><th class="num">Value</th></tr>
     <tr><td>Checks per week: 12 routes × 2 metrics (on-time rate, cancellation rate)</td><td class="num">24</td></tr>
     <tr><td>Chance that one stable check breaks the rule</td><td class="num frag" data-frag="a">about 2.3%</td></tr>
-    <tr><td>Expected chance alerts in 27 ordinary weeks: 24 × 27 × 0.023</td><td class="num frag" data-frag="b">about 15</td></tr>
+    <tr><td>Expected chance alerts in 27 ordinary weeks</td><td class="num frag" data-frag="b">24 × 27 × 0.023, about 15</td></tr>
     <tr><td>Alerts raised in those 27 weeks</td><td class="num frag" data-frag="c">17, in 13 of the weeks</td></tr>
   </table>
   <p class="small mt-s frag"><dfn data-term="multiple testing">Multiple testing</dfn>: check enough numbers, and chance alone raises alerts.</p>
