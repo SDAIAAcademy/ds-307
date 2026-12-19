@@ -393,15 +393,15 @@ model.query(["on_time_rate", "trips.departed_trips"],
 </section>
 
 <section class="slide" id="data-or-demand" data-label="Who is missing" data-lo="LO4">
-  <div class="kicker">Who is missing</div>
-  <h2>A fault hits everyone alike; a change in demand does not</h2>
+  <div class="kicker">Testing a cause</div>
+  <h2>Which riders would be missing?</h2>
   <p class="small">A <dfn>segment</dfn> is one part of the total: a fare type, a route, a depot.</p>
   <div class="cols cols-2">
     <div class="card c-teal frag"><h4>Demand</h4><p class="small mb0">Students fall on a school holiday, adults in a heatwave: segments move unevenly.</p></div>
-    <div class="card c-coral frag"><h4>Data</h4><p class="small mb0">On 5 to 8 October, <b>100% of taps on East buses</b> lost their route, for every fare type alike.</p></div>
+    <div class="card c-coral frag"><h4>Data</h4><p class="small mb0">A fault hits everyone alike. On 5 to 8 October, <b>100% of taps on East buses</b> lost their route, for every fare type alike.</p></div>
   </div>
   <div class="callout warn mt frag"><b>The cause.</b> <code>dim_vehicle</code> shows the East validators' software (firmware) updated from 2.4 to 3.0 on 5 October.</div>
-  <aside class="notes"><p>Go back to the list of causes on the board. For each one ask: "If this were true, which riders would be missing?" Press 1: real changes hit some segments more. Press 2: what the data shows. Press 3: the cause.</p><p>From Lab 3.4, task 3. A school event would have moved students, a road closure one route. Equal loss across every segment points at the equipment. The firmware column is the kind of attribute a vehicle dimension should keep.</p></aside>
+  <aside class="notes"><p>Go back to the list of causes on the board. For each one ask: "If this were true, which riders would be missing?" Press 1: a change in demand hits some segments more. Press 2: what the data shows, and the rule: a fault hits every segment alike. Press 3: the cause.</p><p>From Lab 3.4, task 3. A school event would have moved students, a road closure one route. Equal loss across every segment points at the equipment. The firmware column is the kind of attribute a vehicle dimension should keep.</p></aside>
 </section>
 
 <section class="slide" id="restate" data-label="Repair" data-lo="LO4">
@@ -455,7 +455,7 @@ model.query(["on_time_rate", "trips.departed_trips"],
     </ul>
     <div class="card c-coral frag"><h4>The price</h4><p class="small mb0">Such a rule also finds a real problem later, or never. Weigh a missed week against a wasted investigation.</p></div>
   </div>
-  <aside class="notes"><p>Press 1: fewer checks. Press 2: a stricter rule. Press 3: persistence. Press 4: a second count. Then ask: "Which of these rules would have missed the October fault?" Press 5: the price. The stricter rule would still have raised it: the fault took two thirds of the East depot's route taps. Two weeks in a row would have missed it: it lasted four days, inside one week.</p><p>Numbers from the same look-at cell. Ask the room how many checks their own dashboards run each week, and how many alerts they ignore. An alert that is usually chance trains people to ignore alerts, which is the real cost.</p></aside>
+  <aside class="notes"><p>Press 1: fewer checks. Press 2: a stricter rule. Press 3: persistence. Press 4: a second count. Then ask: "Suppose route taps were also checked every week. Which of these rules would have missed the October fault?" The stricter rule would still have raised it: the fault took two thirds of the East depot's route taps. Two weeks in a row would have missed it: it lasted four days, inside one week. Press 5: the price.</p><p>The 24 checks of the last slide cover on-time rate and cancellation rate only, so as built none of them could see a fault in route taps: choosing few checks also means choosing what goes unseen.</p><p>Numbers from the same look-at cell. Ask the room how many checks their own dashboards run each week, and how many alerts they ignore. An alert that is usually chance trains people to ignore alerts, which is the real cost.</p></aside>
 </section>
 
 <section class="slide" id="simpson" data-label="Two months" data-lo="LO4">

@@ -103,7 +103,7 @@ FROM fct_timepoint;</code></pre>
     <tr><td>8</td><td>R07</td><td>District D-03 Hospital Feeder</td><td class="num">15.8</td><td><time>2026-06-01</time></td><td>(open)</td></tr>
   </table>
   <ul class="bullets small mt-s">
-    <li class="frag"><code>route_id</code> is the <dfn>natural key</dfn>, the name riders use; <code>route_key</code>, a surrogate key, identifies one version</li>
+    <li class="frag"><code>route_id</code> is the <dfn>natural key</dfn>, the name riders use; <code>route_key</code> is a <dfn>surrogate key</dfn>: a number the warehouse gives each version</li>
     <li class="frag">A join on <code>route_id</code> returns <b>91,418 rows for 85,010 trips</b>: every R07 trip twice</li>
   </ul>
   <aside class="notes"><p>Ask: "Is the extra row a mistake? What else could it be?" Press 1: route R07 was extended to the hospital in district D-03 on 1 June 2026, and the table keeps both versions. Press 2: two kinds of key. Press 3: what a join on the natural key does, by the recap line of the slide before.</p><p>From Lab 2.1, task 4. How a query picks the right version is Session 2.</p></aside>
@@ -212,7 +212,7 @@ JOIN dim_route r
     <div class="row"><span>Shawwal 1447 (Eid al-Fitr)</span><div class="bar c-teal frag" data-frag="o" style="--w:87%"></div><span class="val frag" data-frag="o">2,642</span></div>
     <div class="row"><span>Muharram 1448</span><div class="bar c-teal frag" data-frag="o" style="--w:100%"></div><span class="val frag" data-frag="o">3,029</span></div>
   </div>
-  <p class="small mt-s frag">Per day, because months have 28 to 31 days: a total would compare their lengths too.</p>
+  <p class="small mt-s frag">Per day, because Hijri months have 29 or 30 days: a total would compare their lengths too.</p>
   <aside class="notes"><p>Press 1: Shaban, the month before. Ask the room to guess Ramadan from it: more taps a day, the same, or fewer? Press 2: Ramadan. Press 3: the two later months. Press 4: why per day and not per month.</p><p>From Lab 2.2. Ramadan's service runs later in the day in this case, and demand per day was lower. Next year Ramadan starts about eleven days earlier in the Gregorian calendar: a year-on-year comparison by Gregorian month would compare Ramadan with ordinary weeks.</p></aside>
 </section>
 

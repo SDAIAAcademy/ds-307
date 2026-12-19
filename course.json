@@ -923,6 +923,7 @@
     "fact|fact table",
     "dimension|dimension table",
     "natural key",
+    "surrogate key",
     "conformed dimension|conformed",
     "slowly changing dimension",
     "type 1",

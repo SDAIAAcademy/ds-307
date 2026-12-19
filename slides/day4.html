@@ -43,7 +43,7 @@
   <h2>How often does an agent write the right SQL?</h2>
   <p class="small"><dfn>Text-to-SQL</dfn> turns a question into a query. A <dfn data-term="benchmark|benchmarks">benchmark</dfn> is a public set of test questions with known answers.</p>
   <table class="t small">
-    <tr><th>Benchmark</th><th class="num">Best reported accuracy</th></tr>
+    <tr><th>Benchmark</th><th class="num">Accuracy reported in a 2025 paper</th></tr>
     <tr><td>Spider 1.0 (small, clean schemas)</td><td class="num frag">91.2%</td></tr>
     <tr><td>BIRD (larger, less tidy databases)</td><td class="num frag">73.0%</td></tr>
     <tr><td>Spider 2.0 (enterprise workflows)</td><td class="num frag">21.3%</td></tr>
@@ -311,7 +311,7 @@ Reply with JSON only: {"sql": "..."}</code></pre>
   </table>
   <p class="small mt-s frag">With eight questions, one wrong answer moves the rate by 12.5 points, so the interval is wide. With 30, it narrows.</p>
   <div class="callout tip mt frag"><b>Eight questions cannot prove 95%.</b> A decision on them is provisional and says what would confirm it.</div>
-  <aside class="notes"><p>Ask everyone to write the lowest true accuracy that could still give 8 of 8 by luck. Press 1: about 75%. Press 2: one wrong answer. Press 3: a larger set. Press 4: why. Press 5: what to write in the memo.</p><p>Wilson score intervals at 90%, computed by transit_agent.wilson. The stretch of Lab 4.4 prints the table for 30 questions. The honest memo says "answer, provisionally, while the set grows to 30 per type", not "the agent is 100% accurate".</p></aside>
+  <aside class="notes"><p>Ask everyone to write the lowest true accuracy that could still give 8 of 8 by luck. Press 1: about 75%. Press 2: one wrong answer. Press 3: a larger set. Press 4: why. Press 5: what to write in the memo.</p><p>Wilson score intervals at 90%, computed by transit_agent.wilson. The stretch of Lab 4.4 prints the table for 30 questions. The honest memo says "answer, provisionally, while the set grows to 30 per type", not "the agent is 100% accurate". Thirty right answers narrow the doubt; they do not prove 95%, because the low end is still 91.7%. By the same interval it takes 52 right out of 52.</p></aside>
 </section>
 
 <section class="slide" id="decide-per-type" data-label="Five types" data-lo="LO6">
@@ -339,7 +339,7 @@ Reply with JSON only: {"sql": "..."}</code></pre>
     <li class="frag"><b>How sure</b>: the interval for eight questions</li>
     <li class="frag">The <b>next test</b>: 30 questions per type, and after any change of model or layer</li>
   </ul>
-  <aside class="notes"><p>Press 1: tolerance. Press 2: decision. Press 3: evidence from the other configuration. Press 4: uncertainty. Press 5: the next test.</p><p>The checklist of Lab 4.4 (transit_agent.memo_findings) checks these five points mechanically; it does not judge the reasoning, which is the trainer's job. The memo is the evidence for the sixth course outcome and a part of the capstone.</p></aside>
+  <aside class="notes"><p>Press 1: tolerance. Press 2: decision. Press 3: evidence from the other configuration. Press 4: uncertainty. Press 5: the next test; 30 questions narrow the doubt and do not prove 95%, so the memo gives the new interval too.</p><p>The checklist of Lab 4.4 (transit_agent.memo_findings) checks these five points mechanically; it does not judge the reasoning, which is the trainer's job. The memo is the evidence for the sixth course outcome and a part of the capstone.</p></aside>
 </section>
 
 <section class="slide" data-label="Checkpoint" id="checkpoint-4" data-lo="LO6">
@@ -355,7 +355,7 @@ Reply with JSON only: {"sql": "..."}</code></pre>
     </div>
     <div class="callout tip why"><b>Why.</b> One wrong answer in eight is below the tolerance and could be believed; review keeps the answers useful while the errors are caught.</div>
   </div>
-  <aside class="notes"><p>Answer: A. Ask what would move distinct back to "answer": a fix that stops summing distinct counts, then a clean re-test of 30 questions.</p></aside>
+  <aside class="notes"><p>Answer: A. Then ask: "Suppose the agent stops summing weekly counts, and 30 new questions are all right. Do you move distinct to answer?" By the rule yes, and still provisionally: 30 of 30 narrows the doubt but does not prove 95%, because the low end of its interval is 91.7%.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-4-4" data-auto="lab" data-lab="4.4">

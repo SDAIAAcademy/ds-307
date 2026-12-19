@@ -7,7 +7,8 @@ Revised to the pacing standard: one idea a slide, shown step by step, with the q
 - Added: `course-map` after the agenda of day 1 and `course-assumes`, a three-line refresher (data warehouse, grain and key, aggregate), at the start of session 1. Two other assumed ideas are recalled in one line where they are first needed: what a join does to rows (day 2) and the standard deviation (day 3).
 - Added: each technical term is defined once, where the room first meets it (`terms` in course.json).
 - Changed: content slides reveal in steps that the notes follow press by press; headings, kickers and tables no longer show an answer before the question is asked. Three slides moved within day 1: `agenda`, `the-warehouse` and `taps-cards-journeys`.
-- Corrected: `r07-before-after` (day 2) called the effect of the wrong route version "a fall that never happened"; it is a jump in June that never happened. `fewer-false-alerts` (day 3) no longer says that a real fault lasts: the October fault lasted four days, and a two-week rule would miss it.
+- Corrected: `r07-before-after` (day 2) called the effect of the wrong route version "a fall that never happened"; it is a jump in June that never happened. `fewer-false-alerts` (day 3) no longer says that a real fault lasts: the October fault lasted four days, and a two-week rule on route taps would miss it.
+- Corrected: `ramadan-per-day` (day 2) gives the length of Hijri months, 29 or 30 days, and `benchmark-gap` (day 4) dates its scores to the 2025 paper they come from.
 - Changed: the course description and the notes of `conformed-dimensions` no longer name a course that is not on offer.
 - Pre-work: one sentence no longer names the days of another course. No code changed.
 - Practice: one wrong option of `d2-key-test-versions` says "natural key" instead of "business key", the term the course teaches; the key is unchanged.
