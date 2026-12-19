@@ -1435,7 +1435,7 @@
       "prompt": "Before building reports, an analyst runs a key test on four warehouse tables and reads the following output.\ndim_vehicle: 37 rows, 37 distinct vehicle_id.\ndim_route: 13 rows, 12 distinct route_id, 13 distinct route_key.\nfct_trip: 85,010 rows, 85,010 distinct trip_id.\nfct_complaint: 2,400 rows, 2,400 distinct complaint_id.\nA planned report will join fct_trip to dim_route on route_id to add each route's length to every trip. What will the report do?",
       "options": [
         "Drop the trips of one route, because its route_id is missing from dim_route",
-        "Return correct trip counts, because route_id is the business key of every route",
+        "Return correct trip counts, because route_id is the natural key of every route",
         "Stop with an error, because the join column holds the same value in two rows",
         "Repeat each trip of the route that has two versions, so its trip count doubles"
       ],

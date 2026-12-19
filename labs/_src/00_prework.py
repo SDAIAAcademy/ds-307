@@ -145,8 +145,8 @@ except NotImplementedError:
 # %% [markdown]
 # ## Entry quiz
 #
-# Answer before you open the answers. If you miss two or more, revise joins and window functions (FN-104, Day 1 and
-# Day 2) before the course.
+# Answer before you open the answers. If you miss two or more, practise joins and window
+# functions before the course; FN-104 teaches both.
 #
 # 1. A join from 85,010 trips to a route table returns 91,418 rows. What is the most likely cause?
 #    <details><summary>Answer</summary>The route table has more than one row for some route_id (a history), so those

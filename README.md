@@ -7,7 +7,7 @@ Data Science Track · SDAIA Academy · DS-307 · Level 300
 
 Define each number once, model it, show it to the person who decides, and test the agent that answers questions about it
 
-Participants take over performance reporting for a fictional city bus operator (the case organisation) whose three reports give three different on-time figures. On a synthetic warehouse of trips, boardings and routes they write governed metric definitions, build a semantic model that defines each metric once, design a dashboard for one decision within a load-time budget, trace an anomaly to its source, and test a conversational analytics agent on certified questions with and without the semantic layer. Platform-scale semantic layer design is DS-408.
+Participants take over performance reporting for a fictional city bus operator (the case organisation) whose three reports give three different on-time figures. On a synthetic warehouse of trips, boardings and routes they write governed metric definitions, build a semantic model that defines each metric once, design a dashboard for one decision within a load-time budget, trace an anomaly to its source, and test a conversational analytics agent on certified questions with and without the semantic layer. Semantic layers that span many business areas are beyond this course.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -19,7 +19,7 @@ Participants take over performance reporting for a fictional city bus operator (
 | | Outcomes | Level | Evidence |
 |---|---|---|---|
 | LO1 | Explain why reports built on one warehouse disagree on the same measure, given three operator reports with different on-time figures | Awareness | a diagnosis naming the definitional cause of each difference |
-| LO2 | Draft metric definitions stating formula, grain, filters, time logic, owner and limits, given twelve business questions and the data dictionary | Applied | a metric catalogue that passes a peer checklist and reconciles to source totals |
+| LO2 | Draft metric definitions stating formula, grain, filters and deductions, time logic, owner and limits, agreed with the team that owns each measure, given twelve business questions and the data dictionary | Applied | a metric catalogue that passes a peer checklist and reconciles to source totals |
 | LO3 | Implement a star-schema semantic model with a slowly changing route dimension and each metric defined once, given the synthetic transit warehouse | Applied | reference values returned for 25 test queries |
 | LO4 | Analyse a metric anomaly by drill-down and segmentation to find its source, given a seeded drop in weekly ridership | Applied | an anomaly note naming the cause, affected segments and correction |
 | LO5 | Design a dashboard for a named audience and decision within a load-time budget, given the operations director's brief and a three-second budget | Performance | a dashboard, a one-page rationale and recorded timings, scored on a rubric |
