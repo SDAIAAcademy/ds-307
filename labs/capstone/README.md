@@ -50,8 +50,8 @@ generate yourself; no personal data and no internal data of your entity.
 | Agent evaluation | 20 | certified set with refusals; accuracy by type; plausible wrong answers named; a decision with its uncertainty |
 | Reproducibility | 10 | a clean clone reproduces the README's numbers; the mode of every agent answer is recorded |
 
-The capstone repository counts for 60% of the course result, and you need at least 60% on this rubric. The live
-trace counts for 20% and the supervised AI-off check for the other 20%. The pass mark is 70% overall.
+The capstone repository counts for 75% of the course result, and you need at least 60% on this rubric. The live
+trace counts for the other 25%. The pass mark is 70% overall.
 
 **AI policy.** AI is allowed. For each definition an assistant drafted, add a verification note: the query you ran to
 check it and what you changed. The commit history and the query logs are part of the evidence of authorship.

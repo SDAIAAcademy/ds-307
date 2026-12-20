@@ -1,7 +1,7 @@
 ---
 course: "Metrics, Semantic Models and Dashboards"
 code: "DS-307"
-version: "2027.3.1"
+version: "2027.4.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -71,7 +71,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Define once.** One name, one formula, one owner.
 - **Test it.** Against hand values and source totals.
 
-> **AI policy.** Off in each day's first lab and the supervised check. Elsewhere a tutor: it explains errors and writes no definitions.
+> **AI policy.** Off in each day's first lab. Elsewhere a tutor: it explains errors and writes no definitions.
 
 #### [day1#bus-operator] A public city bus operator: twelve routes, three depots, three on-time figures
 
