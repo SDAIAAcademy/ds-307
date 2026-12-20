@@ -1,5 +1,14 @@
 # Changes
 
+## 2027.4.0 (2026-12-20)
+
+The course now promises only what it holds.
+
+- Assessment: the supervised check is no longer promised, because the course holds no items for it. Its 20% is shared between the other two parts: the capstone repository counts for 75% and the live trace for 25%. Passing stays at 70% overall and at least 60% on the capstone rubric. Changed in the README, the capstone brief, the notes of `live-trace` (capstone day) and `how-we-work` (day 1).
+- AI policy: AI stays off in the first lab of each day. Labs 1.1 and 2.1 now give the live trace as the reason.
+- The pre-work notebook with its entry quiz stays: a self-check without marks.
+- No slide id, checkpoint key, outcome, practice question, data file or lab code changed.
+
 ## 2027.3.1 (2026-12-20)
 
 Corrections after a check of every figure against the labs. Slide ids, checkpoint keys, outcomes and lab results are unchanged.

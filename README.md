@@ -58,7 +58,7 @@ analytics agent (وكيل تحليلات حواري). You are the new performanc
   and a short entry quiz on joins, grouping and window functions; then `labs/00_setup_check.ipynb`.
 - **Four teaching days** of four sessions. Each session is about 25 minutes of ideas, a checkpoint and a 25-minute
   lab. Every lab starts from supplied data and has a solution in `labs/solutions/`.
-- **AI policy.** AI off for the first lab of each day (1.1, 2.1, 3.1, 4.1) and for the supervised check; an
+- **AI policy.** AI off for the first lab of each day (1.1, 2.1, 3.1, 4.1); an
   AI tutor in the other labs, explaining errors without writing definitions; AI allowed in the capstone, with a
   verification note for each AI-drafted definition. On Day 4 the agent is under test, not an aid.
 - **Follow-up task** (tracked, after the course): `labs/followup/README.md`. Write three governed definitions and
@@ -66,9 +66,9 @@ analytics agent (وكيل تحليلات حواري). You are the new performanc
 
 ## Assessment
 
-- A supervised AI-off check on definitions, grain and joins (20%).
-- The capstone repository, scored on the rubric below (60%).
-- A live review in which the assessor picks a figure on your dashboard and you reconcile it to source rows (20%).
+- The capstone repository, scored on the rubric below (75%).
+- A live review in which the assessor picks a figure on your dashboard and you reconcile it to source rows (25%).
+- The practice questions on the course page are a self-check on definitions, grain and joins. They carry no marks.
 
 Passing needs 70% overall and at least 60% on the capstone rubric. Authenticity rests on the commit history and the
 query logs of the capstone repository and on the live trace. The certificate is a completion certificate with assessed

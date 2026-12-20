@@ -9,7 +9,7 @@
 # table needs a stated grain and a proven key. You name the grain of each warehouse table, prove it by counting, write
 # the star (which fact reaches which dimension through which key) and find the dimension whose natural key fails.
 #
-# **AI-off.** The grain sentences and key tests are yours; the supervised check asks for them.
+# **AI-off.** The grain sentences and key tests are yours; the capstone's live trace rests on them.
 #
 # **Reference state.** The warehouse through `W.db()` and `data/catalogue/data_dictionary.md`.
 #

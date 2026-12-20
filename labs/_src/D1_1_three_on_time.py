@@ -9,7 +9,7 @@
 # on-time figures: 80.7%, 66.0% and 58.4%. You reproduce each from the rule its owner wrote, walk from one figure to
 # another one rule at a time, and write the diagnosis that names the cause of each difference.
 #
-# **AI-off.** Write the queries and the diagnosis yourself; this is the skill the supervised check asks for.
+# **AI-off.** Write the queries and the diagnosis yourself; this is the skill the capstone's live trace asks for.
 #
 # **Reference state.** The warehouse in `data/warehouse/` through `W.db()`, and `data/reports/three_reports.yaml`.
 #
