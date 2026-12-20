@@ -131,7 +131,7 @@
       "correct": [
         1
       ],
-      "explanation": "A colleague must be able to compute the same number from the definition alone: grain, filters, time logic, unit, a person as owner and limits.",
+      "explanation": "A colleague must be able to compute the same number from the definition alone: grain, filters, time logic, unit, a role as owner and limits.",
       "misconceptions": [
         "Presentation belongs to the dashboard, not to the metric",
         "",
@@ -498,7 +498,7 @@
     {
       "id": "d2-model-scope",
       "type": "single",
-      "prompt": "In an Apache Ossie document, where does on_time_rate = on-time departures divided by departed trips belong?",
+      "prompt": "In an Apache Ossie document, the trips dataset already has the metrics on_time_departures and departed_trips. Where does on_time_rate belong if it reuses those two counts?",
       "options": [
         "In the routes dataset, because the rate is reported by route on every dashboard",
         "In the trips dataset, written as AVG(on_time) over the departed trips of each route",
@@ -511,7 +511,7 @@
       "explanation": "A metric that combines aggregated dataset metrics is model-scoped and reads them with AGG(), so the division happens after aggregation.",
       "misconceptions": [
         "Grouping by route does not move a trip metric into the route dataset",
-        "A mean of a per-trip flag hides the governed parts and does not generalise to other ratios",
+        "A mean of a per-trip flag does not reuse the two counts and does not generalise to other ratios",
         "",
         "Copies the definition into every consumer"
       ],
@@ -1281,7 +1281,7 @@
     {
       "id": "d1-two-report-gaps",
       "type": "multi",
-      "prompt": "The operations team and the customer service team both report complaints per 10,000 taps for September from the same warehouse, and their two figures differ.\nReport A (operations): calendar month, 1 to 30 September; no duplicates removed; 227 complaints and 84,063 taps, a rate of 27.0.\nReport B (customer service): four Sunday-to-Saturday weeks, 6 September to 3 October; 19 duplicate complaints removed first; 205 complaints and 80,110 taps, a rate of 25.6.\nWhich TWO differences between the two definitions explain the gap between the reported rates? (Choose TWO.)",
+      "prompt": "The operations team and the customer service team both report complaints per 10,000 taps for September from the same warehouse, and their two figures differ.\nReport A (operations): calendar month, 1 to 30 September; no duplicates removed; 227 complaints and 84,063 taps, a rate of 27.0.\nReport B (customer service): four Sunday-to-Saturday weeks, 6 September to 3 October; 8 duplicate complaints (same route, subject and day) removed first; 197 complaints and 77,246 taps, a rate of 25.5.\nWhich TWO differences between the two definitions explain the gap between the reported rates? (Choose TWO.)",
       "options": [
         "The period: a calendar month in Report A against four Sunday-to-Saturday weeks in Report B",
         "An arithmetic error: Report B divided its complaints by the wrong number of taps",
@@ -1292,7 +1292,7 @@
         0,
         3
       ],
-      "explanation": "Both rates are computed correctly: 227 / 84,063 × 10,000 = 27.0 and 205 / 80,110 × 10,000 = 25.6. The definitions differ in the period (a calendar month against four Sunday weeks) and in the filter (duplicates removed first), two of the four places where definitions differ.",
+      "explanation": "Both rates are computed correctly: 227 / 84,063 × 10,000 = 27.0 and 197 / 77,246 × 10,000 = 25.5. The definitions differ in the period (a calendar month against four Sunday weeks) and in the filter (duplicates removed first), two of the four places where definitions differ.",
       "misconceptions": [
         "",
         "Assumes a disagreement is a bug before checking the arithmetic, which is right in both reports",

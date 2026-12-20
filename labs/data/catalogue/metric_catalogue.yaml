@@ -78,7 +78,7 @@ metrics:
     time_logic: service_date of the trip (join to fct_trip)
     unit: share of timepoint arrivals
     owner: Network planning manager, network planning
-    limits: weights long trips and late timepoints more than on_time_rate does
+    limits: weights late timepoints more, and partial trips less, than on_time_rate does
   - name: taps_per_departed_trip
     label_ar: النقرات لكل رحلة منطلقة
     question: How many taps were there per trip that departed?

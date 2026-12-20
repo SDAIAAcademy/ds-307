@@ -48,7 +48,7 @@
     <tr><td>Q5 Network taps this week</td><td class="frag" data-frag="b">context</td></tr>
     <tr><td>Q6 Revenue by product</td><td class="frag" data-frag="c">no</td></tr>
     <tr><td>Q7 Top card numbers</td><td class="frag" data-frag="c">no</td></tr>
-    <tr><td>Q8 Next month's forecast</td><td class="frag" data-frag="c">no</td></tr>
+    <tr><td>Q8 Ridership next year</td><td class="frag" data-frag="c">no</td></tr>
     <tr><td>Q9 Delay by timepoint on one route</td><td class="frag" data-frag="d"><dfn>drill-through</dfn>: a second page, opened from a route</td></tr>
   </table>
   <aside class="notes"><p>Read the nine questions aloud and take a vote on each before you press. Press 1: the four that decide. Press 2: one for context. Press 3: three that do not belong here. Press 4: one for a second page.</p><p>Q6 and Q8 are good questions for other people. Q7 is not a question this dashboard may ever answer: card numbers are Restricted.</p></aside>
@@ -244,11 +244,11 @@ model.query(["on_time_rate", "trips.departed_trips"],
   <div class="kicker">Checkpoint</div>
   <h2>Are complaints still growing?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">A panel shows complaints this year: 1,675 at the end of July, 1,938 at the end of August and 2,165 at the end of September. A manager writes "complaints keep growing". Which reading is right?</p>
+    <p class="lead">A panel shows complaints this year: 1,675 at the end of July, 1,938 at the end of August and 2,165 at the end of September. A manager writes "complaints keep growing". Which reading of August to September is right?</p>
     <div class="opts">
       <div class="opt" data-ok>Monthly complaints fell from 263 in August to 227 in September</div>
       <div class="opt" data-why="Reads the rise of a running total as growth in the monthly value">Complaints grew 11.7% from August to September</div>
-      <div class="opt" data-why="Divides the year-to-date figure by the months; an average hides the change between months">Complaints run at about 240 a month and are stable</div>
+      <div class="opt" data-why="Divides the year-to-date figure by the months; an average hides the change between months">Complaints were about 240 in both months</div>
       <div class="opt" data-why="Period values can be computed from any two cumulative values">The panel cannot say anything about single months</div>
     </div>
     <div class="callout tip why"><b>Why.</b> The monthly value is the difference of two year-to-date values: 1,938 − 1,675 = 263 and 2,165 − 1,938 = 227. September was lower.</div>
@@ -313,7 +313,7 @@ model.query(["on_time_rate", "trips.departed_trips"],
     <li class="frag">The mean of seven daily rates gives Friday, with half the trips, a full vote</li>
     <li class="frag">Week of 25 October: the mean of daily rates is off by up to <b>1.9 points</b> on a route</li>
   </ul>
-  <aside class="notes"><p>Press 1: the ratio of sums of Day 1, now a rule for any table that feeds a dashboard. Press 2: what the mean does. Press 3: the size of the error.</p><p>From Lab 3.3, task 4: the rate rebuilt from the parts equals the governed weekly rate exactly; the mean of daily rates does not. 1.9 points is the size of a target miss on several routes, so it would change a decision.</p></aside>
+  <aside class="notes"><p>Press 1: the ratio of sums of Day 1, now a rule for any table that feeds a dashboard. Press 2: what the mean does. Press 3: the size of the error.</p><p>From Lab 3.3, task 4: the rate rebuilt from the parts equals the governed weekly rate exactly; the mean of daily rates does not. The 1.9 points are on R11: 78.3% instead of 76.4%. The smallest miss of the 85% target that week was 2.6 points (R07), so an error of this size can hide most of a miss.</p></aside>
 </section>
 
 <section class="slide" id="same-numbers" data-label="Slow against fast" data-lo="LO5">
@@ -411,7 +411,7 @@ model.query(["on_time_rate", "trips.departed_trips"],
     <li class="frag">Each tap kept its bus; each bus has a home route; an as-of join finds the trip</li>
     <li class="frag">Validated first: on 1 to 3 October the as-of join finds the recorded trip for <b>100%</b> of R09's taps</li>
     <li class="frag"><dfn data-term="restated|restate|restatement">Restated</dfn>, that is corrected and published again, route taps are <b>20,112</b>, +2.5% on the week before</li>
-    <li class="frag">No route lost riders; the timetable cut is withdrawn</li>
+    <li class="frag">East buses gained 4%; the timetable cut is withdrawn</li>
   </ul>
   <aside class="notes"><p>Say that each tap still has its bus and its time, and ask pairs to sketch a method from those two. Press 1: the method. Ask: "How do you know the method is right before you publish?" Press 2: it reproduces data we already have. Press 3: the corrected week, which is ordinary. Press 4: what it changes.</p><p>A restatement is a model of missing data, so trust it only after such a check. The as-of join is the same idea as Day 2's route versions: the latest trip of that bus that departed before the tap.</p></aside>
 </section>
@@ -422,7 +422,7 @@ model.query(["on_time_rate", "trips.departed_trips"],
   <div class="trace s">
     <div class="ev user frag"><b>seen</b>route taps -17% in the week of 4 October (16,210 against 19,615)</div>
     <div class="ev model frag"><b>cause</b>East validator update of 5 October: 3,902 taps without route or trip to 8 October</div>
-    <div class="ev call frag"><b>size</b>restated by bus, 20,112 taps (+2.5%); no route lost riders</div>
+    <div class="ev call frag"><b>size</b>restated by bus, 20,112 taps (+2.5%); East buses gained 4%</div>
     <div class="ev final frag"><b>change</b>the pack shows taps without a route; a test fails above 1% a day</div>
   </div>
   <aside class="notes"><p>Press 1: seen. Press 2: cause. Press 3: size. Press 4: change.</p><p>No blame: the note names a cause and a change, not a person. Each line has a number. The test in the last line is the reconciliation test of Day 2, applied every night. The note is the evidence for the fourth course outcome.</p></aside>

@@ -9,7 +9,7 @@ Every figure below is produced by `prepare_data.py` (seed 307) and checked by th
 | # | What is planted | How it shows | Found in |
 |---|---|---|---|
 | 1 | Three definitions of "on time" for September | operations 80.7% (departure, departed trips), planning 66.0% (every timepoint arrival), board 58.4% (terminus, no early, cancelled as late, Hijri month Rabi al-Thani) | Lab 1.1 |
-| 2 | Taps, cards, journeys and card-days counted from the same taps | week of 13 September: 19,826 taps, 9,864 cards, 16,231 journeys, 13,992 card-days; 11% of taps are free transfers within 60 minutes | Lab 1.2 |
+| 2 | Taps, cards, journeys and card-days counted from the same taps | week of 13 September: 19,826 taps, 9,864 cards, 16,231 journeys, 13,992 card-days; 18.1% of taps are linked transfers within 60 minutes, and 9.8% of paying single-trip taps are free transfers | Lab 1.2 |
 | 3 | Distinct counts that do not add across weeks | four weekly card counts sum to 38,764; the four weeks hold 22,962 cards | Lab 1.3 |
 | 4 | Ratio of sums against mean of ratios | September network on time 80.7% against a mean of route rates of 79.9% | Lab 1.3 |
 | 5 | National Day runs a holiday timetable | taps of the week of 20 September fall 8.5%; the timetable explains 94.2% of the change (log shares) | Lab 1.4 |
@@ -39,7 +39,7 @@ Decisions of Lab 4.4: count and ratio answer (provisionally), distinct and calen
 
 | Deck | Answers in order |
 |---|---|
-| Day 1 | B, D, A, C |
-| Day 2 | C (review), D, A, B, D |
-| Day 3 | B (review), A, D, C, B |
+| Day 1 | B, D, C, A, C, B |
+| Day 2 | C (review), D, A, B, D, C |
+| Day 3 | B (review), A, D, A, C, B, D |
 | Day 4 | A (review), C, B, D, A |

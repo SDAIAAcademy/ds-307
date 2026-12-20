@@ -74,7 +74,7 @@ W.check(counts["unique_cards"] < counts["rider_days"] < counts["journeys"] < cou
         "cards < card-days < journeys < taps: four words, four different numbers")
 
 # %% [markdown]
-# 🔍 There are 60% more taps than cards. Which one would you put in a press release as "riders last week", and
+# 🔍 There are about twice as many taps as cards. Which one would you put in a press release as "riders last week", and
 # which would you refuse to?
 #
 # ## 2 · Write the four definitions in the catalogue template (8')

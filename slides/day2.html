@@ -472,16 +472,16 @@ relationships:
   <div class="kicker">Checkpoint</div>
   <h2>Where does the cancellation rate go?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">You add <code>cancellation_rate</code> to the model. The trips dataset already has <code>cancelled_trips</code> and <code>scheduled_trips</code>. What do you write?</p>
+    <p class="lead">You add <code>cancellation_rate</code> to the model. The trips dataset already has the governed counts <code>cancelled_trips</code> and <code>scheduled_trips</code>. What do you write to reuse them?</p>
     <div class="opts">
-      <div class="opt" data-why="A mean of a per-trip 0 or 1 works here only by accident, and the pattern breaks for any ratio of two different sums">A dataset metric AVG(status = 'cancelled') on trips, used by every ratio</div>
+      <div class="opt" data-why="Reuses neither governed count, and the pattern breaks for any ratio of two different sums">A dataset metric AVG(status = 'cancelled') on trips, used by every ratio</div>
       <div class="opt" data-why="Copies the formula into each report: the definition is no longer written once">A SQL snippet in each dashboard that needs it</div>
       <div class="opt" data-why="Averages daily rates: days with few trips weigh as much as busy days">A model metric that averages a daily cancellation rate</div>
       <div class="opt" data-ok>A model metric AGG(trips.cancelled_trips) / AGG(trips.scheduled_trips)</div>
     </div>
     <div class="callout tip why"><b>Why.</b> It reuses the two governed counts and divides after aggregating, so it is a ratio of sums for any grouping, written once.</div>
   </div>
-  <aside class="notes"><p>Answer: D. Option A gives the right number for this particular metric and is a fair discussion point; the reason to prefer D is that the same pattern serves every ratio and keeps the parts governed.</p></aside>
+  <aside class="notes"><p>Answer: D. Option A gives the right number for this particular metric, but it does not reuse the two counts, as the question asks. The pattern of D serves every ratio and keeps the parts governed.</p></aside>
 </section>
 
 <section class="slide" data-label="Checkpoint" id="check-share-count" data-lo="LO3">

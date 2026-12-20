@@ -205,7 +205,7 @@ def anomaly_note() -> str:
         "Seen: route taps fell 17% in the week of 4 October (16,210 against 19,615).\n"
         "Cause: the East depot validator update of 5 October wrote 3,902 taps without route or trip until 8 October; "
         "the buses, cards and fares are intact.\n"
-        "Size: restated by bus, the week had 20,112 taps (+2.5%); no route lost riders.\n"
+        "Size: restated by bus, the week had 20,112 taps (+2.5%); East buses gained 4%.\n"
         "Change: the pack shows taps without a route as their own line; data platform adds a test that fails when "
         "more than 1% of a day's taps have no route."
     )

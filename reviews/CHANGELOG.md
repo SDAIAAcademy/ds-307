@@ -1,5 +1,19 @@
 # Changes
 
+## 2027.3.1 (2026-12-20)
+
+Corrections after a check of every figure against the labs. Slide ids, checkpoint keys, outcomes and lab results are unchanged.
+
+- Corrected: the rule under the board report (Lab 1.1) names the Hijri month that begins, not ends, in the month of the meeting.
+- Corrected: Lab 1.2 says that there are about twice as many taps as cards (19,826 and 9,864), not 60% more.
+- Corrected: the data dictionary and the notes of `taps-cards-journeys` and `fare-two-figures` (day 1) say that a transfer within 60 minutes is free only when the validator recognised it; other taps within 60 minutes were charged.
+- Corrected: `restate` and `anomaly-note` (day 3) and the example note of Lab 3.4 said that no route lost riders. Some routes had slightly fewer taps in that week; the text now says that East buses gained 4%.
+- Corrected: the notes of `keep-the-parts` (day 3) compare the 1.9 points with the smallest target miss of that week, 2.6 points.
+- Corrected: question Q8 on `brief-questions` (day 3) matches the brief; the limits of `timepoint_on_time_rate` in the catalogue match the data; the notes of Lab 1.2 say that DuckDB rejects a distinct count of two columns without brackets.
+- Corrected: `check-net-gross` (day 1) and practice item `d1-two-report-gaps` use the figures of the warehouse. `d1-definition-parts` names a role as owner, as the course teaches.
+- Corrected: the trainer's answer key lists every deck checkpoint of days 1 to 3, and gives the share of linked and of free transfers.
+- Changed: `checkpoint-4` (day 2), `check-cumulative` (day 3) and practice item `d2-model-scope` are worded so that only the key fits. The keys are unchanged.
+
 ## 2027.3.0 (2026-12-20)
 
 Revised to the pacing standard: one idea a slide, shown step by step, with the question asked before its answer. Slide ids, checkpoint keys, outcomes, measured figures and lab code are unchanged.

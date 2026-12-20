@@ -206,7 +206,7 @@ uv run jupyter lab</code></pre>
     <div class="arrow frag" data-frag="c">→</div>
     <div class="step c-purple frag" data-frag="c"><b>Card</b>one card seen in the period</div>
   </div>
-  <aside class="notes"><p>Ask: "One rider takes two buses to work, changing within the hour, and two buses home. How many does a ridership figure count?" Take three answers. Press 1: taps, what the validator records: four. Press 2: journeys; a transfer does not start a new one: two. Press 3: card-days: one. Press 4: cards: one, and still one if the same card travels all week.</p><p>The 60-minute window is the bus operator's fare rule (a transfer within 60 minutes is free), so the journey definition borrows it. A different window is a different definition, with a different name.</p></aside>
+  <aside class="notes"><p>Ask: "One rider takes two buses to work, changing within the hour, and two buses home. How many does a ridership figure count?" Take three answers. Press 1: taps, what the validator records: four. Press 2: journeys; a transfer does not start a new one: two. Press 3: card-days: one. Press 4: cards: one, and still one if the same card travels all week.</p><p>The 60-minute window is the bus operator's fare rule (a transfer within 60 minutes is free when the validator recognises it), so the journey definition borrows it. A different window is a different definition, with a different name.</p></aside>
 </section>
 
 <section class="slide" id="ridership-four-numbers" data-label="One week" data-lo="LO2">
@@ -311,7 +311,7 @@ uv run jupyter lab</code></pre>
     <div class="row frag"><span>After free transfers</span><div class="bar c-coral" style="--w:72.2%"></div><span class="val">131,094</span></div>
   </div>
   <p class="small mt-s">The same 60,521 single-trip taps, in SAR.</p>
-  <aside class="notes"><p>Ask: "Same taps, same month. What could be worth SAR 50,000?" Press 1: the concessions office values every tap at the full adult fare of SAR 3. Press 2: concession fares take off SAR 36,241.5 (students pay half; seniors and people with disability ride free). Press 3: free transfers within 60 minutes take off SAR 14,227.5, which leaves what riders were charged: the figure finance books. Both figures belong in the board pack, under two names; the next slide gives them.</p><p>From the look-at cell of Lab 1.2. Pass sales, SAR 1,002,500 in September, are a third figure: sold, not tapped.</p></aside>
+  <aside class="notes"><p>Ask: "Same taps, same month. What could be worth SAR 50,000?" Press 1: the concessions office values every tap at the full adult fare of SAR 3. Press 2: concession fares take off SAR 36,241.5 (students pay half; seniors and people with disability ride free). Press 3: free transfers within 60 minutes take off SAR 14,227.5, which leaves what riders were charged: the figure finance books. Only transfers that the validator recognised were free; other taps within 60 minutes were charged. Both figures belong in the board pack, under two names; the next slide gives them.</p><p>From the look-at cell of Lab 1.2. Pass sales, SAR 1,002,500 in September, are a third figure: sold, not tapped.</p></aside>
 </section>
 
 <section class="slide" id="gross-net-deductions" data-label="Two amounts" data-lo="LO2">
@@ -345,20 +345,20 @@ uv run jupyter lab</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>Why do the two fare figures differ?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">October had 58,400 single-trip taps. Finance reports SAR 124,700 of fare revenue; the concessions office reports SAR 175,200 for the same taps. The adult fare is SAR 3. What explains the gap?</p>
+    <p class="lead">October had 62,628 single-trip taps. Finance reports SAR 135,447 of fare revenue; the concessions office reports SAR 187,884 for the same taps. The adult fare is SAR 3. What explains the gap?</p>
     <div class="opts">
       <div class="opt" data-why="Pass sales are sold, not tapped; adding them would make finance's figure larger, not smaller">Finance left out the revenue from pass sales</div>
       <div class="opt" data-why="A double count would not give exactly the taps times the adult fare">The concessions office counted transfers twice</div>
       <div class="opt" data-ok>The concessions office values every tap at the adult fare: it is gross</div>
       <div class="opt" data-why="Both figures cover the same taps, so the period cannot explain the gap">The two offices used different months</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> 58,400 × SAR 3 = SAR 175,200: every tap at full fare, before deductions. Finance's figure is net.</div>
+    <div class="callout tip why"><b>Why.</b> 62,628 × SAR 3 = SAR 187,884: every tap at full fare, before deductions. Finance's figure is net.</div>
   </div>
   <aside class="notes"><p>Answer: C. The arithmetic is the clue: when a figure equals the count times the full price, it is a gross value. Then ask: "The concessions office wants to publish its figure as fare revenue. What do you tell it?" Nobody paid that amount: it answers what the taps would pay at full fare, so it keeps its own name and its own question.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-2" data-auto="lab" data-lab="1.2">
-  <aside class="notes"><p>AI-tutor: an assistant may explain a DuckDB error, not write the YAML. Common problems: YAML indentation (two spaces under the dash); COUNT(DISTINCT card_id, service_date) without the brackets, which DuckDB reads differently; grain lines that do not start with "one". The safety net supplies the reference definitions, so the reconciliation cells run for everyone.</p></aside>
+  <aside class="notes"><p>AI-tutor: an assistant may explain a DuckDB error, not write the YAML. Common problems: YAML indentation (two spaces under the dash); COUNT(DISTINCT card_id, service_date) without the brackets, which DuckDB rejects with an error; grain lines that do not start with "one". The safety net supplies the reference definitions, so the reconciliation cells run for everyone.</p></aside>
 </section>
 
 <!-- ======================= SESSION 3 ======================= -->
