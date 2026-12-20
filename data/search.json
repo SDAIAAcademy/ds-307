@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T01:28:29Z",
-    "version": "2027.3.0",
-    "commit": "8cfdffe"
+    "at": "2026-12-20T06:31:08Z",
+    "version": "2027.3.1",
+    "commit": "4eca7e9"
   },
   "lang": "en",
   "dir": "ltr",
@@ -276,7 +276,7 @@
       "n": 30,
       "session": 2,
       "title": "Why do the two fare figures differ?",
-      "text": "Checkpoint Why do the two fare figures differ? October had 58,400 single-trip taps. Finance reports SAR 124,700 of fare revenue; the concessions office reports SAR 175,200 for the same taps. The adult fare is SAR 3. What explains the gap? Finance left out the revenue from pass sales The concessions office counted transfers twice The concessions office values every tap at the adult fare: it is gross The two offices used different months",
+      "text": "Checkpoint Why do the two fare figures differ? October had 62,628 single-trip taps. Finance reports SAR 135,447 of fare revenue; the concessions office reports SAR 187,884 for the same taps. The adult fare is SAR 3. What explains the gap? Finance left out the revenue from pass sales The concessions office counted transfers twice The concessions office values every tap at the adult fare: it is gross The two offices used different months",
       "href": "../slides/day1.html#check-net-gross"
     },
     {
@@ -843,7 +843,7 @@
       "n": 40,
       "session": 4,
       "title": "Where does the cancellation rate go?",
-      "text": "Checkpoint Where does the cancellation rate go? You add cancellation_rate to the model. The trips dataset already has cancelled_trips and scheduled_trips. What do you write? A dataset metric AVG(status = 'cancelled') on trips, used by every ratio A SQL snippet in each dashboard that needs it A model metric that averages a daily cancellation rate A model metric AGG(trips.cancelled_trips) / AGG(trips.scheduled_trips)",
+      "text": "Checkpoint Where does the cancellation rate go? You add cancellation_rate to the model. The trips dataset already has the governed counts cancelled_trips and scheduled_trips. What do you write to reuse them? A dataset metric AVG(status = 'cancelled') on trips, used by every ratio A SQL snippet in each dashboard that needs it A model metric that averages a daily cancellation rate A model metric AGG(trips.cancelled_trips) / AGG(trips.scheduled_trips)",
       "href": "../slides/day2.html#checkpoint-4"
     },
     {
@@ -933,7 +933,7 @@
       "n": 6,
       "session": 1,
       "title": "Nine good questions. Which ones help to place a bus?",
-      "text": "The brief Nine good questions. Which ones help to place a bus? Question For this decision Q1 Which routes leave late, against the 85% target? decides Q2 Where were trips cancelled? decides Q3 Which routes are crowded? decides Q4 What are riders complaining about? decides Q5 Network taps this week context Q6 Revenue by product no Q7 Top card numbers no Q8 Next month's forecast no Q9 Delay by timepoint on one route drill-through: a second page, opened from a route",
+      "text": "The brief Nine good questions. Which ones help to place a bus? Question For this decision Q1 Which routes leave late, against the 85% target? decides Q2 Where were trips cancelled? decides Q3 Which routes are crowded? decides Q4 What are riders complaining about? decides Q5 Network taps this week context Q6 Revenue by product no Q7 Top card numbers no Q8 Ridership next year no Q9 Delay by timepoint on one route drill-through: a second page, opened from a route",
       "href": "../slides/day3.html#brief-questions"
     },
     {
@@ -1077,7 +1077,7 @@
       "n": 22,
       "session": 2,
       "title": "Are complaints still growing?",
-      "text": "Checkpoint Are complaints still growing? A panel shows complaints this year: 1,675 at the end of July, 1,938 at the end of August and 2,165 at the end of September. A manager writes \"complaints keep growing\". Which reading is right? Monthly complaints fell from 263 in August to 227 in September Complaints grew 11.7% from August to September Complaints run at about 240 a month and are stable The panel cannot say anything about single months",
+      "text": "Checkpoint Are complaints still growing? A panel shows complaints this year: 1,675 at the end of July, 1,938 at the end of August and 2,165 at the end of September. A manager writes \"complaints keep growing\". Which reading of August to September is right? Monthly complaints fell from 263 in August to 227 in September Complaints grew 11.7% from August to September Complaints were about 240 in both months The panel cannot say anything about single months",
       "href": "../slides/day3.html#check-cumulative"
     },
     {
@@ -1212,7 +1212,7 @@
       "n": 37,
       "session": 4,
       "title": "The taps lost their route. Can you give it back?",
-      "text": "Repair the number The taps lost their route. Can you give it back? Each tap kept its bus; each bus has a home route; an as-of join finds the trip Validated first: on 1 to 3 October the as-of join finds the recorded trip for 100% of R09's taps Restated, that is corrected and published again, route taps are 20,112, +2.5% on the week before No route lost riders; the timetable cut is withdrawn",
+      "text": "Repair the number The taps lost their route. Can you give it back? Each tap kept its bus; each bus has a home route; an as-of join finds the trip Validated first: on 1 to 3 October the as-of join finds the recorded trip for 100% of R09's taps Restated, that is corrected and published again, route taps are 20,112, +2.5% on the week before East buses gained 4%; the timetable cut is withdrawn",
       "href": "../slides/day3.html#restate"
     },
     {
@@ -1221,7 +1221,7 @@
       "n": 38,
       "session": 4,
       "title": "Four lines: seen, cause, size, change",
-      "text": "The anomaly note Four lines: seen, cause, size, change seen route taps -17% in the week of 4 October (16,210 against 19,615) cause East validator update of 5 October: 3,902 taps without route or trip to 8 October size restated by bus, 20,112 taps (+2.5%); no route lost riders change the pack shows taps without a route; a test fails above 1% a day",
+      "text": "The anomaly note Four lines: seen, cause, size, change seen route taps -17% in the week of 4 October (16,210 against 19,615) cause East validator update of 5 October: 3,902 taps without route or trip to 8 October size restated by bus, 20,112 taps (+2.5%); East buses gained 4% change the pack shows taps without a route; a test fails above 1% a day",
       "href": "../slides/day3.html#anomaly-note"
     },
     {

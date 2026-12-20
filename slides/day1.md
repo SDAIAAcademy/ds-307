@@ -1,7 +1,7 @@
 ---
 course: "Metrics, Semantic Models and Dashboards"
 code: "DS-307"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -349,7 +349,7 @@ The same 60,521 single-trip taps, in SAR.
 
 *Checkpoint*
 
-**Question:** October had 58,400 single-trip taps. Finance reports SAR 124,700 of fare revenue; the concessions office reports SAR 175,200 for the same taps. The adult fare is SAR 3. What explains the gap?
+**Question:** October had 62,628 single-trip taps. Finance reports SAR 135,447 of fare revenue; the concessions office reports SAR 187,884 for the same taps. The adult fare is SAR 3. What explains the gap?
 
 - A. Finance left out the revenue from pass sales
 - B. The concessions office counted transfers twice

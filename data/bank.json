@@ -6,7 +6,7 @@
     "code": "DS-307",
     "title": "Metrics, Semantic Models and Dashboards",
     "lang": "en",
-    "version": "2027.3.0"
+    "version": "2027.3.1"
   },
   "questions": [
     {
@@ -72,7 +72,7 @@
     {
       "id": "check-net-gross-q1",
       "type": "single",
-      "prompt": "October had 58,400 single-trip taps. Finance reports SAR 124,700 of fare revenue; the concessions office reports SAR 175,200 for the same taps. The adult fare is SAR 3. What explains the gap?",
+      "prompt": "October had 62,628 single-trip taps. Finance reports SAR 135,447 of fare revenue; the concessions office reports SAR 187,884 for the same taps. The adult fare is SAR 3. What explains the gap?",
       "options": [
         "Finance left out the revenue from pass sales",
         "The concessions office counted transfers twice",
@@ -82,7 +82,7 @@
       "correct": [
         2
       ],
-      "explanation": "58,400 × SAR 3 = SAR 175,200: every tap at full fare, before deductions. Finance's figure is net.",
+      "explanation": "62,628 × SAR 3 = SAR 187,884: every tap at full fare, before deductions. Finance's figure is net.",
       "misconceptions": [
         "Pass sales are sold, not tapped; adding them would make finance's figure larger, not smaller",
         "A double count would not give exactly the taps times the adult fare",
@@ -311,7 +311,7 @@
     {
       "id": "checkpoint-4-q1",
       "type": "single",
-      "prompt": "You add cancellation_rate to the model. The trips dataset already has cancelled_trips and scheduled_trips. What do you write?",
+      "prompt": "You add cancellation_rate to the model. The trips dataset already has the governed counts cancelled_trips and scheduled_trips. What do you write to reuse them?",
       "options": [
         "A dataset metric AVG(status = 'cancelled') on trips, used by every ratio",
         "A SQL snippet in each dashboard that needs it",
@@ -323,7 +323,7 @@
       ],
       "explanation": "It reuses the two governed counts and divides after aggregating, so it is a ratio of sums for any grouping, written once.",
       "misconceptions": [
-        "A mean of a per-trip 0 or 1 works here only by accident, and the pattern breaks for any ratio of two different sums",
+        "Reuses neither governed count, and the pattern breaks for any ratio of two different sums",
         "Copies the formula into each report: the definition is no longer written once",
         "Averages daily rates: days with few trips weigh as much as busy days",
         ""
@@ -460,11 +460,11 @@
     {
       "id": "check-cumulative-q1",
       "type": "single",
-      "prompt": "A panel shows complaints this year: 1,675 at the end of July, 1,938 at the end of August and 2,165 at the end of September. A manager writes \"complaints keep growing\". Which reading is right?",
+      "prompt": "A panel shows complaints this year: 1,675 at the end of July, 1,938 at the end of August and 2,165 at the end of September. A manager writes \"complaints keep growing\". Which reading of August to September is right?",
       "options": [
         "Monthly complaints fell from 263 in August to 227 in September",
         "Complaints grew 11.7% from August to September",
-        "Complaints run at about 240 a month and are stable",
+        "Complaints were about 240 in both months",
         "The panel cannot say anything about single months"
       ],
       "correct": [
@@ -859,7 +859,7 @@
       "correct": [
         1
       ],
-      "explanation": "A colleague must be able to compute the same number from the definition alone: grain, filters, time logic, unit, a person as owner and limits.",
+      "explanation": "A colleague must be able to compute the same number from the definition alone: grain, filters, time logic, unit, a role as owner and limits.",
       "misconceptions": [
         "Presentation belongs to the dashboard, not to the metric",
         "",
@@ -1239,7 +1239,7 @@
     {
       "id": "d2-model-scope",
       "type": "single",
-      "prompt": "In an Apache Ossie document, where does on_time_rate = on-time departures divided by departed trips belong?",
+      "prompt": "In an Apache Ossie document, the trips dataset already has the metrics on_time_departures and departed_trips. Where does on_time_rate belong if it reuses those two counts?",
       "options": [
         "In the routes dataset, because the rate is reported by route on every dashboard",
         "In the trips dataset, written as AVG(on_time) over the departed trips of each route",
@@ -1252,7 +1252,7 @@
       "explanation": "A metric that combines aggregated dataset metrics is model-scoped and reads them with AGG(), so the division happens after aggregation.",
       "misconceptions": [
         "Grouping by route does not move a trip metric into the route dataset",
-        "A mean of a per-trip flag hides the governed parts and does not generalise to other ratios",
+        "A mean of a per-trip flag does not reuse the two counts and does not generalise to other ratios",
         "",
         "Copies the definition into every consumer"
       ],
@@ -2049,7 +2049,7 @@
     {
       "id": "d1-two-report-gaps",
       "type": "multi",
-      "prompt": "The operations team and the customer service team both report complaints per 10,000 taps for September from the same warehouse, and their two figures differ.\nReport A (operations): calendar month, 1 to 30 September; no duplicates removed; 227 complaints and 84,063 taps, a rate of 27.0.\nReport B (customer service): four Sunday-to-Saturday weeks, 6 September to 3 October; 19 duplicate complaints removed first; 205 complaints and 80,110 taps, a rate of 25.6.\nWhich TWO differences between the two definitions explain the gap between the reported rates? (Choose TWO.)",
+      "prompt": "The operations team and the customer service team both report complaints per 10,000 taps for September from the same warehouse, and their two figures differ.\nReport A (operations): calendar month, 1 to 30 September; no duplicates removed; 227 complaints and 84,063 taps, a rate of 27.0.\nReport B (customer service): four Sunday-to-Saturday weeks, 6 September to 3 October; 8 duplicate complaints (same route, subject and day) removed first; 197 complaints and 77,246 taps, a rate of 25.5.\nWhich TWO differences between the two definitions explain the gap between the reported rates? (Choose TWO.)",
       "options": [
         "The period: a calendar month in Report A against four Sunday-to-Saturday weeks in Report B",
         "An arithmetic error: Report B divided its complaints by the wrong number of taps",
@@ -2060,7 +2060,7 @@
         0,
         3
       ],
-      "explanation": "Both rates are computed correctly: 227 / 84,063 × 10,000 = 27.0 and 205 / 80,110 × 10,000 = 25.6. The definitions differ in the period (a calendar month against four Sunday weeks) and in the filter (duplicates removed first), two of the four places where definitions differ.",
+      "explanation": "Both rates are computed correctly: 227 / 84,063 × 10,000 = 27.0 and 197 / 77,246 × 10,000 = 25.5. The definitions differ in the period (a calendar month against four Sunday weeks) and in the filter (duplicates removed first), two of the four places where definitions differ.",
       "misconceptions": [
         "",
         "Assumes a disagreement is a bug before checking the arithmetic, which is right in both reports",

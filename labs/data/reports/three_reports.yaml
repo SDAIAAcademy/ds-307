@@ -19,5 +19,5 @@ board:
   published: 58.4%
   rule_as_written: >-
     A trip is on time when it reaches its terminus no more than five minutes late. A trip that did not run, or
-    did not reach the terminus, is not on time. The board pack reports the Hijri month that ends in the
+    did not reach the terminus, is not on time. The board pack reports the Hijri month that begins in the
     meeting's month: Rabi al-Thani 1448.

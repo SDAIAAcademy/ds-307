@@ -1,7 +1,7 @@
 ---
 course: "Metrics, Semantic Models and Dashboards"
 code: "DS-307"
-version: "2027.3.0"
+version: "2027.3.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-307/index.html"
@@ -209,4 +209,4 @@ Catalogue, semantic model, dashboard and agent memo for a second subject area (f
 
 SDAIA Academy · Data Science Track · Metrics, Semantic Models and Dashboards
 
-Course version 2027.3.0 · engine 1.1.1 · built 2026-12-20 · commit 8cfdffe
+Course version 2027.3.1 · engine 1.1.2 · built 2026-12-20 · commit 4eca7e9

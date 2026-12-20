@@ -1,7 +1,7 @@
 ---
 course: "Metrics, Semantic Models and Dashboards"
 code: "DS-307"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -497,7 +497,7 @@ nonportable_extensions:
 
 *Checkpoint*
 
-**Question:** You add `cancellation_rate` to the model. The trips dataset already has `cancelled_trips` and `scheduled_trips`. What do you write?
+**Question:** You add `cancellation_rate` to the model. The trips dataset already has the governed counts `cancelled_trips` and `scheduled_trips`. What do you write to reuse them?
 
 - A. A dataset metric AVG(status = 'cancelled') on trips, used by every ratio
 - B. A SQL snippet in each dashboard that needs it

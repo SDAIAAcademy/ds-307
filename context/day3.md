@@ -1,7 +1,7 @@
 ---
 course: "Metrics, Semantic Models and Dashboards"
 code: "DS-307"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day3"
 day: 3
 language: "en"
@@ -78,7 +78,7 @@ Course map: Day 3 of 4, session 1 of 4
 | Q5 Network taps this week | context |
 | Q6 Revenue by product | no |
 | Q7 Top card numbers | no |
-| Q8 Next month's forecast | no |
+| Q8 Ridership next year | no |
 | Q9 Delay by timepoint on one route | drill-through: a second page, opened from a route |
 
 #### [day3#question-to-panel] A panel is a question, a governed metric, a split, a comparison and an owner
@@ -264,11 +264,11 @@ model.query(["on_time_rate", "trips.departed_trips"],
 
 *Checkpoint*
 
-**Question:** A panel shows complaints this year: 1,675 at the end of July, 1,938 at the end of August and 2,165 at the end of September. A manager writes "complaints keep growing". Which reading is right?
+**Question:** A panel shows complaints this year: 1,675 at the end of July, 1,938 at the end of August and 2,165 at the end of September. A manager writes "complaints keep growing". Which reading of August to September is right?
 
 - A. Monthly complaints fell from 263 in August to 227 in September
 - B. Complaints grew 11.7% from August to September
-- C. Complaints run at about 240 a month and are stable
+- C. Complaints were about 240 in both months
 - D. The panel cannot say anything about single months
 
 #### [day3#lab-3-2] Three bilingual panels
@@ -441,7 +441,7 @@ A segment is one part of the total: a fare type, a route, a depot.
 - Each tap kept its bus; each bus has a home route; an as-of join finds the trip
 - Validated first: on 1 to 3 October the as-of join finds the recorded trip for **100%** of R09's taps
 - Restated, that is corrected and published again, route taps are **20,112**, +2.5% on the week before
-- No route lost riders; the timetable cut is withdrawn
+- East buses gained 4%; the timetable cut is withdrawn
 
 #### [day3#anomaly-note] Four lines: seen, cause, size, change
 
@@ -449,7 +449,7 @@ A segment is one part of the total: a fare type, a route, a depot.
 
 - seen: route taps -17% in the week of 4 October (16,210 against 19,615)
 - cause: East validator update of 5 October: 3,902 taps without route or trip to 8 October
-- size: restated by bus, 20,112 taps (+2.5%); no route lost riders
+- size: restated by bus, 20,112 taps (+2.5%); East buses gained 4%
 - change: the pack shows taps without a route; a test fails above 1% a day
 
 #### [day3#many-checks] Nothing happened in 27 weeks. How many alerts fired?
