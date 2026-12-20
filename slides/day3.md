@@ -1,7 +1,7 @@
 ---
 course: "Metrics, Semantic Models and Dashboards"
 code: "DS-307"
-version: "2027.2.1"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -55,33 +55,37 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Course map: Day 3 of 4, session 1 of 4
 
-#### [day3#dashboard-is-for] A dashboard serves one audience making one decision on a cadence
+#### [day3#dashboard-is-for] A dashboard serves one audience making one decision, again and again
 
 *What a dashboard is for*
 
 - **Audience.** The operations director and the three depot managers; two read Arabic first.
 - **Decision.** Where the six reserve buses and four field supervisors go next week.
-- **Cadence.** Sunday morning, before the depots open; data to Saturday.
+- **Cadence.** How often the decision comes: Sunday morning, before the depots open; data to Saturday.
 
-> **What goes wrong.** "A dashboard for operations" names no decision, so every question qualifies and the page fills up.
+> "A dashboard for operations" names no decision, so every question qualifies and the page fills up.
 
-#### [day3#brief-questions] Nine good questions; four of them decide
+#### [day3#brief-questions] Nine good questions. Which ones help to place a bus?
 
 *The brief*
 
-| Question | Serves the decision? |
+| Question | For this decision |
 | --- | --- |
 | Q1 Which routes leave late, against the 85% target? | decides |
 | Q2 Where were trips cancelled? | decides |
 | Q3 Which routes are crowded? | decides |
 | Q4 What are riders complaining about? | decides |
 | Q5 Network taps this week | context |
-| Q6 Revenue by product · Q7 Top card numbers · Q8 Next month's forecast | no |
-| Q9 Delay by timepoint on one route | drill-through |
+| Q6 Revenue by product | no |
+| Q7 Top card numbers | no |
+| Q8 Next month's forecast | no |
+| Q9 Delay by timepoint on one route | drill-through: a second page, opened from a route |
 
 #### [day3#question-to-panel] A panel is a question, a governed metric, a split, a comparison and an owner
 
 *From question to panel*
+
+A wireframe is the plan of a page, made before the page. One panel of it:
 
 ```yaml
 # file: Lab 3.1 · wireframe
@@ -94,17 +98,17 @@ Course map: Day 3 of 4, session 1 of 4
   owner: Control centre manager, control centre
 ```
 
-> **Only governed metrics.** A panel that cannot name a metric of the model is asking for a definition first.
+> **Only governed metrics.** A panel that cannot name a metric of the model needs a definition first.
 
-#### [day3#every-panel-compares] A number alone does not say whether to act
+#### [day3#every-panel-compares] Route R11 left on time for 76% of its trips. Do you send a bus?
 
-*Comparisons*
+*One number*
 
 - **Target.** 76% against 85%: below the promise.
 - **Prior period.** 76% against a usual 86%: a bad week.
 - **Peer.** 76% against other feeders at 77% to 90%: this route.
 
-> **Pick the comparison the decision needs.** A reserve bus fixes a bad week, so Q1 shows the target and the usual level.
+> **Show the comparison the decision needs.** A reserve bus fixes a bad week, so Q1 shows the target and the usual level.
 
 #### [day3#few-panels] The wish list gets 13 findings; five panels get none
 
@@ -123,8 +127,8 @@ Course map: Day 3 of 4, session 1 of 4
 *The national standard*
 
 - The NDMO Business Intelligence and Analytics domain asks for **identified, prioritised use cases**
-- It asks that their outcomes be **validated**, personal data protection included
-- The wireframe is the use case; the brief checker and Lab 3.3's equality test are the validation
+- Their outcomes are **validated**, personal data protection included
+- Here the wireframe is the use case; the checker and Lab 3.3's equality test validate it
 
 #### [day3#checkpoint-1] Which panel do you cut?
 
@@ -177,7 +181,7 @@ model.query(["on_time_rate", "trips.departed_trips"],
 ```
 
 - The same definition as the catalogue and the 25 tests
-- Arabic and English route names come from the model, not from a translation table in the chart
+- Arabic and English route names come from the model, not from a list in the chart
 
 #### [day3#target-and-usual] Eight routes miss 85%; only some of them had a bad week
 
@@ -185,59 +189,59 @@ model.query(["on_time_rate", "trips.departed_trips"],
 
 | Route | Last week | Usual (4 weeks) | Reading |
 | --- | --- | --- | --- |
+| R11 District D-01 Feeder | 76.4% | 85.5% | a bad week: reserve bus |
 | R09 East Trunk | 60.8% | 65.7% | always far below: timetable |
 | R01 District D-02 to City Centre | 66.4% | 69.6% | always below: timetable |
-| R11 District D-01 Feeder | 76.4% | 85.5% | a bad week: reserve bus |
 | R02 District D-04 Loop | 77.7% | 85.2% | a bad week: reserve bus |
 
 > **Two comparisons, two actions.** The target says "below"; the usual level says "unusual".
 
-#### [day3#cumulative-climbs] A year-to-date line climbs even in a bad month
+#### [day3#cumulative-climbs] Was September a good month?
 
-*Period or cumulative*
+*Card taps since January*
 
 | Card taps | July | August | September | September against August |
 | --- | --- | --- | --- | --- |
-| In the month (period) | 91,883 | 95,536 | 84,063 | -12.0% |
-| Year to date (cumulative) | 582,396 | 677,932 | 761,995 | +12.4% |
+| Year to date: since 1 January | 582,396 | 677,932 | 761,995 | +12.4% |
+| In the month | 91,883 | 95,536 | 84,063 | -12.0% |
 
-> **What goes wrong.** A cumulative total can only rise while events keep arriving. A rising year-to-date line says nothing about whether this month was better.
+> A cumulative total adds up from a start date: it rises while events keep arriving. A period value counts one period, so it shows change.
 
 #### [day3#period-for-decisions] Compare periods to see change; keep the cumulative for progress to an annual target
 
 *Which to show*
 
-- **Period value.** This week or this month, against the same period before or a year ago. It answers "did it change?"
-- **Cumulative value.** Year to date, against the target's path to the same date. It answers "are we on track for the year?"
+- **Period value.** Against the same period before or a year ago. "Did it change?"
+- **Cumulative value.** Year to date, against the target's path to the same date. "Are we on track for the year?"
 
 > **Say which in the title and the time logic.** "Taps in September" and "taps, 1 January to 30 September" are two metrics.
 
-#### [day3#rtl-mirroring] In Arabic the panel mirrors; it is not only translated
+#### [day3#rtl-mirroring] What changes in the Arabic version besides the words?
 
-*Two directions*
+*Two languages*
 
-- **English, left to right.** Labels on the left; bars grow to the right; the title starts on the left.
-- **Arabic, right to left.** Labels on the right; bars grow to the left; the title starts on the right; the page has `dir="rtl"`.
+- **English, left to right.** Labels and title on the left; bars grow to the right.
+- **Arabic, right to left.** Labels and title on the right; bars grow to the left; the page has `dir="rtl"`.
 
 - Digits stay Western (0 to 9) in both, as in the Academy's Arabic material
-- Route names from `route_name_ar`; subjects from a reviewed list, never machine-translated on the fly
+- Route names from `route_name_ar`; subjects from a reviewed list
 
-#### [day3#small-counts] Counts below ten are hidden, and the page says so
+#### [day3#small-counts] Counts below ten are suppressed: not shown, and the page says so
 
 *Before publishing*
 
 - Complaints by subject, one week: 4 of 6 subjects have fewer than 10
 - Small counts can point to a person and move by chance
 - The threshold is in the model's extension: `small_count_threshold: 10`
-- Hidden values are removed from the data, not only from the chart
+- The values are removed from the data, not only from the chart
 
 - **On the page.** "fewer than 10: accessibility, card, cleanliness, driver". The subject is named; its count is not.
 
-#### [day3#colour-not-alone] Meaning must survive without colour
+#### [day3#colour-not-alone] Can every reader tell the bar from the tick?
 
-*Colour*
+*Two colours on one panel*
 
-| Pair | Contrast |
+| Pair | Contrast (1 to 1 is none) |
 | --- | --- |
 | teal bar on white | 5.47 to 1 |
 | orange tick on white | 5.18 to 1 |
@@ -299,12 +303,12 @@ Course map: Day 3 of 4, session 3 of 4
 
 - The operations director opens the page on a tablet at the depot; a slow page is not opened twice
 - The budget is measured, not felt: **time each part, then add**
-- The work splits into refresh time (night) and view time (Sunday morning)
+- Refresh time is the night work that prepares the data; view time is the wait on Sunday morning
 - Only view time counts against the budget
 
-#### [day3#n-plus-one] One query per tile: 672 queries, 24.6 seconds
+#### [day3#n-plus-one] How long do 336 tiles take, with two queries each?
 
-*Where the seconds go*
+*The first version*
 
 ```python
 # file: Lab 3.3 · the first version
@@ -314,11 +318,12 @@ for r in ROUTES:          # 12
         model.value("boardings_per_departed_trip", [r, d])
 ```
 
+- **672 queries, 24.6 seconds**
 - Each query reads the files, plans the joins and returns one number
 - The work is the same; only the filter changes
-- The pattern has a name: **N+1 queries**
+- N+1 queries: a page that asks the database once per item
 
-#### [day3#pre-aggregate] One grouped query at refresh time, one small read at view time
+#### [day3#pre-aggregate] Pre-aggregate: one grouped query at refresh time, one small read at view time
 
 *Step by step*
 
@@ -326,7 +331,7 @@ for r in ROUTES:          # 12
 2. **2 · Keep the parts** on-time departures, departed trips, taps
 3. **3 · Read the table** every tile in one query: 0.005 s
 
-> **Takeaway.** The table took 0.04 s to build; the dashboard became thousands of times faster.
+> The table took 0.04 s to build; the dashboard became thousands of times faster.
 
 #### [day3#keep-the-parts] Store the numerator and the denominator, never the rate
 
@@ -336,15 +341,13 @@ for r in ROUTES:          # 12
 - The mean of seven daily rates gives Friday, with half the trips, a full vote
 - Week of 25 October: the mean of daily rates is off by up to **1.9 points** on a route
 
-- **Day 1, again.** The ratio of sums from Lab 1.3, now as a rule for any table that feeds a dashboard.
-
 #### [day3#same-numbers] A faster dashboard that shows other numbers is a new dashboard
 
 *The equality test*
 
 - Compare every tile, slow against fast, before switching
-- In the first run, 16 crowding tiles differed: **0 in the slow version, empty in the fast one**
-- Those route-days had no tap with a route (East, 5 to 8 October): the table must hold 0, not nothing
+- In the first run, 16 crowding tiles differed: **0 in one version, empty in the other**
+- No taps were counted there: a count of nothing is 0, so the table must hold 0
 - State freshness under the title: "Data to 31 October"
 
 #### [day3#checkpoint-3] What goes in the route-day table?
@@ -389,20 +392,22 @@ Course map: Day 3 of 4, session 4 of 4
 
 *Monday's network pack*
 
+An anomaly is a value far outside its usual range.
+
 - Route taps: **16,210** against 19,615 the week before
 - The board asks which routes lost their riders
 - Planning drafts a timetable cut for the East
 
 - **First question.** Not "who left?" but "is the drop in the riders or in the data?"
 
-#### [day3#two-counts] All taps rose 2.5%; taps with a route fell 17.4%
+#### [day3#two-counts] Count the same weeks a second way
 
 *Confirm the drop*
 
-| Week of | All taps | Taps with a route |
+| Week of | Taps with a route (the pack) | All taps |
 | --- | --- | --- |
 | 2026-09-27 | 19,615 | 19,615 |
-| 2026-10-04 | 20,112 | 16,210 |
+| 2026-10-04 | 16,210 | 20,112 |
 | 2026-10-11 | 19,863 | 19,863 |
 
 > **3,902 taps** are in the data and missing from the pack: they lost their route, not their riders.
@@ -416,24 +421,26 @@ Course map: Day 3 of 4, session 4 of 4
 3. **Bus depot** East buses: 5,533 to 5,764
 4. **Day** no route on 5 to 8 October
 
-> **Takeaway.** By route the East lost two thirds; by bus it gained. The buses kept their riders.
+> By route the East lost two thirds; by bus it gained. The buses kept their riders.
 
-#### [day3#data-or-demand] A fault hits everyone alike; a change in demand does not
+#### [day3#data-or-demand] Which riders would be missing?
 
-*Segment*
+*Testing a cause*
 
-- **Demand.** Students fall on a school holiday; adults fall in a heatwave; segments move unevenly.
-- **Data.** On 5 to 8 October, **100% of taps on East buses** lost their route, for every fare type alike.
+A segment is one part of the total: a fare type, a route, a depot.
 
-> **The cause.** `dim_vehicle` shows the East validators updated from firmware 2.4 to 3.0 on 5 October.
+- **Demand.** Students fall on a school holiday, adults in a heatwave: segments move unevenly.
+- **Data.** A fault hits everyone alike. On 5 to 8 October, **100% of taps on East buses** lost their route, for every fare type alike.
 
-#### [day3#restate] Restated by bus, the week of 4 October is ordinary
+> **The cause.** `dim_vehicle` shows the East validators' software (firmware) updated from 2.4 to 3.0 on 5 October.
 
-*Correct*
+#### [day3#restate] The taps lost their route. Can you give it back?
+
+*Repair the number*
 
 - Each tap kept its bus; each bus has a home route; an as-of join finds the trip
 - Validated first: on 1 to 3 October the as-of join finds the recorded trip for **100%** of R09's taps
-- Restated route taps: **20,112**, +2.5% on the week before
+- Restated, that is corrected and published again, route taps are **20,112**, +2.5% on the week before
 - No route lost riders; the timetable cut is withdrawn
 
 #### [day3#anomaly-note] Four lines: seen, cause, size, change
@@ -445,17 +452,20 @@ Course map: Day 3 of 4, session 4 of 4
 - size: restated by bus, 20,112 taps (+2.5%); no route lost riders
 - change: the pack shows taps without a route; a test fails above 1% a day
 
-#### [day3#many-checks] Check 24 numbers a week and chance alone raises an alert in almost half the weeks
+#### [day3#many-checks] Nothing happened in 27 weeks. How many alerts fired?
 
-*Alerts and chance*
+*Weekly checks*
 
-| Rule: alert when a route is 2 standard deviations worse than its usual level | Value |
+> **Recap.** The standard deviation is the usual distance of a value from its mean.
+
+| Alert when a route is 2 standard deviations worse than its usual level | Value |
 | --- | --- |
 | Checks per week: 12 routes × 2 metrics (on-time rate, cancellation rate) | 24 |
 | Chance that one stable check breaks the rule | about 2.3% |
-| Expected chance alerts in 27 ordinary weeks: 648 × 0.023 | about 15 |
-| Alerts raised in those 27 weeks, with no event behind them | 17 |
-| Weeks with at least one alert | 13 of 27 |
+| Expected chance alerts in 27 ordinary weeks | 24 × 27 × 0.023, about 15 |
+| Alerts raised in those 27 weeks | 17, in 13 of the weeks |
+
+Multiple testing: check enough numbers, and chance alone raises alerts.
 
 #### [day3#fewer-false-alerts] Declare few checks, ask for more evidence, and confirm before acting
 
@@ -463,27 +473,29 @@ Course map: Day 3 of 4, session 4 of 4
 
 - **Fewer checks**: only the metrics the decision uses, chosen before the season
 - **A stricter rule**: 3 standard deviations raised 1 alert in the 27 weeks
-- **Persistence**: two weeks in a row raised none; a real fault lasts
+- **Persistence**: two weeks in a row raised none
 - **Confirm**: a second count of the same events, as for the October drop
 
-- **The price.** A stricter or slower rule also finds a real problem later. Choose it by what a missed week costs against a wasted investigation.
+- **The price.** Such a rule also finds a real problem later, or never. Weigh a missed week against a wasted investigation.
 
-#### [day3#simpson] The network improved while every route type got worse
+#### [day3#simpson] Every route type got worse. What did the network do?
 
-*When the mix moves*
+*August and September*
 
 | On time | August | September | Departed trips, Aug to Sep |
 | --- | --- | --- | --- |
+| network | 79.0% | 80.7% |  |
 | express | 92.3% | 89.3% | 873 to 1,864 |
 | feeder | 83.0% | 82.8% | 4,498 to 4,312 |
 | trunk | 69.6% | 67.0% | 3,210 to 1,857 |
-| network | 79.0% | 80.7% |  |
+
+Simpson's paradox: the total moves against all its parts, because the mix of the parts changed.
 
 #### [day3#checkpoint-4] Data or demand?
 
 *Checkpoint*
 
-**Question:** Route taps on the East depot fell by two thirds for four days. Taps on East buses did not fall. Every fare type lost its route in the same share. What do you conclude?
+**Question:** Route taps on the East depot fell by two thirds in one week. Taps on East buses did not fall. Every fare type lost its route in the same share. What do you conclude?
 
 - A. East riders moved to other routes
 - B. A recording fault: the taps lost their route, not their riders
@@ -527,4 +539,4 @@ Drill into the seeded drop in weekly ridership, segment it by depot, route, day,
 
 *Next*
 
-Tomorrow an AI agent answers questions about the network, with and without the semantic layer, and you decide which question types it may answer without review. Unfinished labs can be finished at home with the solution notebooks.
+Tomorrow an AI agent answers questions about the network, with and without the semantic layer, and you decide which question types it may answer without review.

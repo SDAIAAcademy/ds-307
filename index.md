@@ -1,7 +1,7 @@
 ---
 course: "Metrics, Semantic Models and Dashboards"
 code: "DS-307"
-version: "2027.2.1"
+version: "2027.3.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-307/index.html"
@@ -15,7 +15,7 @@ Data Science Track · 4 teaching days + capstone day · 26 hours · Level 300
 
 Define each number once, model it, show it to the person who decides, and test the agent that answers questions about it
 
-Participants take over performance reporting for a fictional city bus operator (the case organisation) whose three reports give three different on-time figures. On a synthetic warehouse of trips, boardings and routes they write governed metric definitions, build a semantic model that defines each metric once, design a dashboard for one decision within a load-time budget, trace an anomaly to its source, and test a conversational analytics agent on certified questions with and without the semantic layer. Platform-scale semantic layer design is DS-408.
+Participants take over performance reporting for a fictional city bus operator (the case organisation) whose three reports give three different on-time figures. On a synthetic warehouse of trips, boardings and routes they write governed metric definitions, build a semantic model that defines each metric once, design a dashboard for one decision within a load-time budget, trace an anomaly to its source, and test a conversational analytics agent on certified questions with and without the semantic layer. Semantic layers that span many business areas are beyond this course.
 
 **Who it is for:** Practitioners. Data scientists and analysts who have completed the level 200 set or can show equivalent work: an analysis they framed, carried out and explained to a stakeholder.
 
@@ -209,4 +209,4 @@ Catalogue, semantic model, dashboard and agent memo for a second subject area (f
 
 SDAIA Academy · Data Science Track · Metrics, Semantic Models and Dashboards
 
-Course version 2027.2.1 · engine 1.1.1 · built 2026-12-15 · commit 7cacafb
+Course version 2027.3.0 · engine 1.1.1 · built 2026-12-20 · commit 8cfdffe

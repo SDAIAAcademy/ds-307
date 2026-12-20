@@ -2,17 +2,17 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T11:40:45Z",
-    "version": "2027.2.1",
-    "commit": "7cacafb"
+    "at": "2026-12-20T01:28:29Z",
+    "version": "2027.3.0",
+    "commit": "8cfdffe"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
-    "slides": 187,
-    "words": 11966,
-    "notes": 164,
+    "slides": 189,
+    "words": 12182,
+    "notes": 167,
     "notes_ratio": 0.88,
     "activities": 24,
     "styles": 21,
@@ -25,7 +25,7 @@
       "code": 17,
       "tokens": 0,
       "flows": 10,
-      "stats": 8,
+      "stats": 7,
       "bars": 5,
       "meters": 0,
       "agendas": 5,
@@ -39,10 +39,10 @@
       "figures": 1,
       "matrices": 0,
       "timers": 3,
-      "columns": 63,
+      "columns": 62,
       "images": 0,
       "drawings": 17,
-      "fragments": 19
+      "fragments": 493
     },
     "minutes": 800
   },
@@ -52,22 +52,22 @@
       "kind": "day",
       "label": "Day 1",
       "title": "Define the numbers",
-      "slides": 51,
-      "words": 3195,
-      "notes": 46,
-      "notes_ratio": 0.9,
+      "slides": 53,
+      "words": 3230,
+      "notes": 48,
+      "notes_ratio": 0.91,
       "activities": 6,
       "styles": 12,
       "slide_minutes": null,
       "components": {
-        "cards": 30,
+        "cards": 31,
         "pills": 0,
-        "callouts": 18,
+        "callouts": 16,
         "tables": 8,
         "code": 3,
         "tokens": 0,
         "flows": 4,
-        "stats": 6,
+        "stats": 5,
         "bars": 3,
         "meters": 0,
         "agendas": 1,
@@ -84,7 +84,7 @@
         "columns": 22,
         "images": 0,
         "drawings": 4,
-        "fragments": 0
+        "fragments": 169
       },
       "minutes": 200,
       "sessions": [
@@ -92,18 +92,18 @@
           "n": 1,
           "label": "Session 1",
           "title": "Why three reports disagree",
-          "slides": 9,
-          "words": 529,
-          "notes": 8,
-          "notes_ratio": 0.89,
+          "slides": 11,
+          "words": 668,
+          "notes": 10,
+          "notes_ratio": 0.91,
           "activities": 1,
           "styles": 5,
           "slide_minutes": null,
           "components": {
-            "cards": 6,
+            "cards": 8,
             "pills": 0,
             "callouts": 3,
-            "tables": 2,
+            "tables": 3,
             "code": 0,
             "tokens": 0,
             "flows": 0,
@@ -121,10 +121,10 @@
             "figures": 0,
             "matrices": 0,
             "timers": 0,
-            "columns": 4,
+            "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 37
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -134,7 +134,7 @@
           "label": "Session 2",
           "title": "Anatomy of a metric definition",
           "slides": 13,
-          "words": 842,
+          "words": 822,
           "notes": 12,
           "notes_ratio": 0.92,
           "activities": 2,
@@ -143,7 +143,7 @@
           "components": {
             "cards": 3,
             "pills": 0,
-            "callouts": 5,
+            "callouts": 4,
             "tables": 0,
             "code": 2,
             "tokens": 0,
@@ -165,7 +165,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 43
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -175,21 +175,21 @@
           "label": "Session 3",
           "title": "Ratios, distinct counts and time logic",
           "slides": 9,
-          "words": 576,
+          "words": 577,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
           "styles": 0,
           "slide_minutes": null,
           "components": {
-            "cards": 3,
+            "cards": 4,
             "pills": 0,
             "callouts": 3,
             "tables": 3,
             "code": 0,
             "tokens": 0,
             "flows": 1,
-            "stats": 3,
+            "stats": 2,
             "bars": 0,
             "meters": 0,
             "agendas": 0,
@@ -206,7 +206,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 31
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -216,7 +216,7 @@
           "label": "Session 4",
           "title": "Metric trees",
           "slides": 13,
-          "words": 767,
+          "words": 761,
           "notes": 12,
           "notes_ratio": 0.92,
           "activities": 2,
@@ -225,7 +225,7 @@
           "components": {
             "cards": 6,
             "pills": 0,
-            "callouts": 5,
+            "callouts": 4,
             "tables": 2,
             "code": 0,
             "tokens": 0,
@@ -247,7 +247,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 42
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -260,7 +260,7 @@
       "label": "Day 2",
       "title": "Model once",
       "slides": 44,
-      "words": 2775,
+      "words": 2896,
       "notes": 39,
       "notes_ratio": 0.89,
       "activities": 6,
@@ -269,7 +269,7 @@
       "components": {
         "cards": 14,
         "pills": 0,
-        "callouts": 12,
+        "callouts": 13,
         "tables": 4,
         "code": 7,
         "tokens": 0,
@@ -291,7 +291,7 @@
         "columns": 14,
         "images": 0,
         "drawings": 5,
-        "fragments": 0
+        "fragments": 92
       },
       "minutes": 200,
       "sessions": [
@@ -300,7 +300,7 @@
           "label": "Session 1",
           "title": "Star schemas for analysis",
           "slides": 9,
-          "words": 522,
+          "words": 543,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -309,7 +309,7 @@
           "components": {
             "cards": 2,
             "pills": 0,
-            "callouts": 2,
+            "callouts": 3,
             "tables": 1,
             "code": 1,
             "tokens": 0,
@@ -331,7 +331,7 @@
             "columns": 3,
             "images": 0,
             "drawings": 2,
-            "fragments": 0
+            "fragments": 20
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -341,7 +341,7 @@
           "label": "Session 2",
           "title": "Changing dimensions and calendars",
           "slides": 8,
-          "words": 499,
+          "words": 565,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
@@ -372,7 +372,7 @@
             "columns": 3,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 25
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -382,7 +382,7 @@
           "label": "Session 3",
           "title": "Fan-out and join paths",
           "slides": 9,
-          "words": 585,
+          "words": 621,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -413,7 +413,7 @@
             "columns": 2,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 17
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -423,7 +423,7 @@
           "label": "Session 4",
           "title": "Metrics in an open specification",
           "slides": 15,
-          "words": 974,
+          "words": 972,
           "notes": 14,
           "notes_ratio": 0.93,
           "activities": 2,
@@ -454,7 +454,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 30
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -467,16 +467,16 @@
       "label": "Day 3",
       "title": "Show and investigate",
       "slides": 46,
-      "words": 3138,
+      "words": 3183,
       "notes": 41,
       "notes_ratio": 0.89,
       "activities": 7,
       "styles": 0,
       "slide_minutes": null,
       "components": {
-        "cards": 20,
+        "cards": 19,
         "pills": 0,
-        "callouts": 18,
+        "callouts": 19,
         "tables": 7,
         "code": 3,
         "tokens": 0,
@@ -495,10 +495,10 @@
         "figures": 0,
         "matrices": 0,
         "timers": 0,
-        "columns": 16,
+        "columns": 15,
         "images": 0,
         "drawings": 4,
-        "fragments": 12
+        "fragments": 119
       },
       "minutes": 200,
       "sessions": [
@@ -507,7 +507,7 @@
           "label": "Session 1",
           "title": "Dashboards start from a decision",
           "slides": 9,
-          "words": 603,
+          "words": 632,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -538,7 +538,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 27
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -548,7 +548,7 @@
           "label": "Session 2",
           "title": "Comparisons and bilingual layout",
           "slides": 11,
-          "words": 802,
+          "words": 791,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 2,
@@ -579,7 +579,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 26
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -589,14 +589,14 @@
           "label": "Session 3",
           "title": "Load time is a design constraint",
           "slides": 8,
-          "words": 530,
+          "words": 519,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
           "styles": 0,
           "slide_minutes": null,
           "components": {
-            "cards": 1,
+            "cards": 0,
             "pills": 0,
             "callouts": 2,
             "tables": 0,
@@ -617,10 +617,10 @@
             "figures": 0,
             "matrices": 0,
             "timers": 0,
-            "columns": 3,
+            "columns": 2,
             "images": 0,
             "drawings": 1,
-            "fragments": 5
+            "fragments": 21
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -630,7 +630,7 @@
           "label": "Session 4",
           "title": "Investigating an anomaly",
           "slides": 15,
-          "words": 989,
+          "words": 1027,
           "notes": 14,
           "notes_ratio": 0.93,
           "activities": 2,
@@ -639,7 +639,7 @@
           "components": {
             "cards": 7,
             "pills": 0,
-            "callouts": 5,
+            "callouts": 6,
             "tables": 3,
             "code": 0,
             "tokens": 0,
@@ -661,7 +661,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 7
+            "fragments": 45
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -674,7 +674,7 @@
       "label": "Day 4",
       "title": "Let an agent answer",
       "slides": 35,
-      "words": 2484,
+      "words": 2499,
       "notes": 30,
       "notes_ratio": 0.86,
       "activities": 5,
@@ -705,7 +705,7 @@
         "columns": 9,
         "images": 0,
         "drawings": 4,
-        "fragments": 7
+        "fragments": 98
       },
       "minutes": 200,
       "sessions": [
@@ -714,7 +714,7 @@
           "label": "Session 1",
           "title": "From question to query",
           "slides": 8,
-          "words": 622,
+          "words": 649,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
@@ -745,7 +745,7 @@
             "columns": 2,
             "images": 0,
             "drawings": 1,
-            "fragments": 7
+            "fragments": 32
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -755,7 +755,7 @@
           "label": "Session 2",
           "title": "Certified questions",
           "slides": 7,
-          "words": 512,
+          "words": 511,
           "notes": 6,
           "notes_ratio": 0.86,
           "activities": 1,
@@ -786,7 +786,7 @@
             "columns": 2,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 15
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -796,7 +796,7 @@
           "label": "Session 3",
           "title": "With and without the semantic layer",
           "slides": 7,
-          "words": 503,
+          "words": 501,
           "notes": 6,
           "notes_ratio": 0.86,
           "activities": 1,
@@ -827,7 +827,7 @@
             "columns": 3,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 24
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -837,7 +837,7 @@
           "label": "Session 4",
           "title": "What the agent may answer",
           "slides": 10,
-          "words": 652,
+          "words": 643,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,
@@ -868,7 +868,7 @@
             "columns": 2,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 27
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -882,8 +882,8 @@
       "title": "Capstone: fares and concessions",
       "slides": 11,
       "words": 374,
-      "notes": 8,
-      "notes_ratio": 0.73,
+      "notes": 9,
+      "notes_ratio": 0.82,
       "activities": 0,
       "styles": 5,
       "slide_minutes": null,
@@ -912,7 +912,7 @@
         "columns": 2,
         "images": 0,
         "drawings": 0,
-        "fragments": 0
+        "fragments": 15
       },
       "minutes": null,
       "sessions": []
@@ -924,6 +924,7 @@
       "text": "Explain why reports built on one warehouse disagree on the same measure, given three operator reports with different on-time figures",
       "level": "Awareness",
       "slides": [
+        "day1#course-assumes",
         "day1#three-figures",
         "day1#rules-as-written",
         "day1#four-places",
@@ -957,8 +958,8 @@
       "text": "Draft metric definitions stating formula, grain, filters and deductions, time logic, owner and limits, agreed with the team that owns each measure, given twelve business questions and the data dictionary",
       "level": "Applied",
       "slides": [
-        "day1#ridership-four-numbers",
         "day1#taps-cards-journeys",
+        "day1#ridership-four-numbers",
         "day1#eight-parts",
         "day1#one-definition",
         "day1#owner-and-change",

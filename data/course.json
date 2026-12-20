@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T11:40:45Z",
-    "version": "2027.2.1",
-    "commit": "7cacafb"
+    "at": "2026-12-20T01:28:29Z",
+    "version": "2027.3.0",
+    "commit": "8cfdffe"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,10 +15,10 @@
   "course": {
     "id": "ds-307",
     "code": "DS-307",
-    "version": "2027.2.1",
+    "version": "2027.3.0",
     "title": "Metrics, Semantic Models and Dashboards",
     "tagline": "Define each number once, model it, show it to the person who decides, and test the agent that answers questions about it",
-    "description": "Participants take over performance reporting for a fictional city bus operator (the case organisation) whose three reports give three different on-time figures. On a synthetic warehouse of trips, boardings and routes they write governed metric definitions, build a semantic model that defines each metric once, design a dashboard for one decision within a load-time budget, trace an anomaly to its source, and test a conversational analytics agent on certified questions with and without the semantic layer. Platform-scale semantic layer design is DS-408.",
+    "description": "Participants take over performance reporting for a fictional city bus operator (the case organisation) whose three reports give three different on-time figures. On a synthetic warehouse of trips, boardings and routes they write governed metric definitions, build a semantic model that defines each metric once, design a dashboard for one decision within a load-time budget, trace an anomaly to its source, and test a conversational analytics agent on certified questions with and without the semantic layer. Semantic layers that span many business areas are beyond this course.",
     "track": "data-science",
     "track_name": "Data Science Track",
     "level": 300,

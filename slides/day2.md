@@ -1,7 +1,7 @@
 ---
 course: "Metrics, Semantic Models and Dashboards"
 code: "DS-307"
-version: "2027.2.1"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -60,28 +60,30 @@ Course map: Day 2 of 4, session 1 of 4
 *From catalogue to model*
 
 1. **Catalogue** meaning, owner, limits (Day 1)
-2. **Star schema** facts at a grain, dimensions to slice by
-3. **Semantic model** each metric written once, joins decided once
+2. **Star schema** tables of events, joined to tables that describe them
+3. **Semantic model** a file where each metric and each join is written once
 4. **Every consumer** dashboard, notebook, agent
 
 #### [day2#facts-and-dimensions] Facts record events at a grain; dimensions describe them
 
 *Two kinds of table*
 
-- **Facts.** Trips, timepoint arrivals, taps, complaints. Many rows, numeric columns to aggregate, foreign keys to dimensions.
+- **Facts.** Trips, timepoint arrivals, taps, complaints. Many rows, numbers to aggregate, and the key of each dimension.
 - **Dimensions.** Routes, dates, vehicles, depots. Few rows, descriptive columns to group and filter by, one key each.
 
 > **Ask of every column:** do I add it up, or do I slice by it? The answer places it in a fact or in a dimension.
 
-#### [day2#star-of-the-network] Four facts share dates, routes and vehicles
+#### [day2#star-of-the-network] Four facts use the same dates, routes and vehicles
 
 *The star*
 
-Figure: Facts are rectangles, dimensions rounded. Every line is many-to-one, from the fact to what it points at.
+Figure: Facts are rectangles, dimensions rounded. Every line is many-to-one: many trips, one route.
+
+Taps and timepoints also point to trips: one trip, many taps.
 
 #### [day2#grain-recap] A grain is a sentence; a key test proves it
 
-*Recap from FN-104*
+*Proving a grain*
 
 ```sql
 -- file: Lab 2.1 · key_test
@@ -92,30 +94,30 @@ SELECT count(*)                         AS rows,
 FROM fct_timepoint;
 ```
 
-- `fct_timepoint`: one departed trip at one timepoint
-- 329,188 rows, 329,188 keys, none empty: the grain holds
-- Grain, keys and orphans were taught in FN-104, Day 1; today they are the input of a model
+- The sentence: one departed trip at one timepoint
+- The proof: 329,188 rows, 329,188 keys, none empty
+
+> **Recap.** A join repeats a row once for every row it matches on the other side. One match keeps the count; several matches multiply it.
 
 #### [day2#natural-key-fails] dim_route has 13 rows for 12 routes
 
-*The planted surprise*
+*A surprise in the route table*
 
 | route_key | route_id | route_name_en | length_km | valid_from | valid_to |
 | --- | --- | --- | --- | --- | --- |
 | 7 | R07 | District D-03 Feeder | 11.4 | 2026-01-01 | 2026-05-31 |
 | 8 | R07 | District D-03 Hospital Feeder | 15.8 | 2026-06-01 | (open) |
 
-- `route_id` is the natural key riders use; `route_key` identifies one version
+- `route_id` is the natural key, the name riders use; `route_key` is a surrogate key: a number the warehouse gives each version
 - A join on `route_id` returns **91,418 rows for 85,010 trips**: every R07 trip twice
 
 #### [day2#conformed-dimensions] One date table and one route table serve every fact
 
-*Conformed dimensions*
+*Shared tables*
 
 - Trips and taps grouped by the same `dim_date.week_start` mean the same week
 - A second date table with Monday weeks would bring back yesterday's disagreement
-- Conformed means: **same keys, same attributes, same meaning** for every fact
-- Lab 2.1's stretch checks that every service date of every fact is a row of `dim_date`
+- A conformed dimension has the **same keys, attributes and meaning** for every fact
 
 #### [day2#checkpoint-1] What is the grain of the timepoint table?
 
@@ -156,16 +158,18 @@ Course map: Day 2 of 4, session 2 of 4
 
 #### [day2#dimensions-change] When a route changes, decide whether history changes with it
 
-*Slowly changing dimensions*
+*Rows that change*
+
+In a slowly changing dimension, a row changes now and then: a name is corrected, a route gets longer.
 
 - **Type 1: overwrite.** The new value replaces the old everywhere, past included. Right for corrections: a misspelt name.
 - **Type 2: add a version.** A new row with its own key and validity dates. Right for real changes: a longer route, a new depot.
 
 > **The test.** Would a January figure be wrong if it used the June value? Then it is type 2.
 
-#### [day2#as-of-join] Join each fact row to the version valid on its date
+#### [day2#as-of-join] An as-of join matches each fact row to the version valid on its date
 
-*The as-of join*
+*Picking the version*
 
 ```sql
 -- file: Lab 2.2 · trips_with_version
@@ -177,18 +181,22 @@ JOIN dim_route r
  AND (r.valid_to IS NULL OR t.service_date <= r.valid_to)
 ```
 
-85,010 trips in, 85,010 rows out. The open `valid_to` means "still valid".
+An empty `valid_to` means "still valid". Without that condition, every trip of a current version is lost.
 
-#### [day2#r07-before-after] Per kilometre, R07 barely changed; per trip, it jumped
+85,010 trips in, 85,010 rows out.
+
+#### [day2#r07-before-after] R07 got longer in June. Did riders use it more?
 
 *Why the version matters*
 
-| Version | Length | Departed trips | Taps | Taps per trip-km |
-| --- | --- | --- | --- | --- |
-| District D-03 Feeder (Jan to May) | 11.4 | 3,068 | 22,716 | 0.649 |
-| District D-03 Hospital Feeder (Jun to Oct) | 15.8 | 3,187 | 33,513 | 0.666 |
+| Version | Length (km) | Departed trips | Taps | Taps per trip | Taps per trip-km |
+| --- | --- | --- | --- | --- | --- |
+| District D-03 Feeder (Jan to May) | 11.4 | 3,068 | 22,716 | 7.4 | 0.649 |
+| District D-03 Hospital Feeder (Jun to Oct) | 15.8 | 3,187 | 33,513 | 10.5 | 0.666 |
 
-> **With the current row for every date** the first five months show 0.469 taps per km: a fall that never happened.
+A trip-km is one departed trip over one kilometre of its route.
+
+> **With the current 15.8 km for every date**, January to May shows 0.469 taps per km: a jump in June that never happened.
 
 #### [day2#dual-calendar] The date dimension carries the Gregorian and the Hijri calendar
 
@@ -206,18 +214,20 @@ JOIN dim_route r
 - Every report picks a column, never a conversion of its own
 - Ramadan, the Eids and school terms are flags, not guesses
 
-#### [day2#ramadan-per-day] Compare months per service day: Ramadan ran at 2,186 taps a day
+#### [day2#ramadan-per-day] How busy was Ramadan against the months around it?
 
 *Like with like*
+
+Card taps per service day, by Hijri month.
 
 | Item | Value |
 | --- | --- |
 | Shaban 1447 | 2,855 |
 | Ramadan 1447 | 2,186 |
-| Shawwal 1447 | 2,642 |
+| Shawwal 1447 (Eid al-Fitr) | 2,642 |
 | Muharram 1448 | 3,029 |
 
-Taps per service day by Hijri month, Lab 2.2. Shawwal includes Eid al-Fitr.
+Per day, because Hijri months have 29 or 30 days: a total would compare their lengths too.
 
 #### [day2#checkpoint-2] Which change is type 2?
 
@@ -267,18 +277,21 @@ SELECT t.route_id, count(b.tap_id) AS taps,
 FROM fct_trip t
 JOIN fct_boarding  b ON b.trip_id = t.trip_id
 JOIN fct_timepoint p ON p.trip_id = t.trip_id
-WHERE t.service_date BETWEEN ... GROUP BY t.route_id
+WHERE t.service_date BETWEEN ... AND p.delay_min IS NOT NULL
+GROUP BY t.route_id
 ```
 
-#### [day2#fan-trap] Joining two "many" sides through one row multiplies both
+#### [day2#fan-trap] Two "many" sides that meet at one row multiply each other
 
-*The fan trap*
+*Count the rows after each join*
 
 1. **8,268 trips** September
-2. **84,063 rows** each trip once per tap
-3. **334,786 rows** each tap once per timepoint
+2. **84,063 rows** taps joined: each trip once per tap
+3. **334,786 rows** timepoints joined: each tap once per timepoint
 
-> **3.98 times.** Every tap is repeated by the number of timepoints its trip reached: four, or two for a partial trip.
+3.98 times, not 4: a partial trip reached only two timepoints.
+
+> A fan-out is a join that repeats the rows you are counting.
 
 #### [day2#chasm-weighting] The punctuality column is wrong too, and nothing looks odd
 
@@ -287,11 +300,13 @@ WHERE t.service_date BETWEEN ... GROUP BY t.route_id
 - **49.0%** R01 timepoint punctuality in the report
 - **51.1%** R01 timepoint punctuality, computed alone
 
-After the join each arrival is weighted by the taps of its trip: busy, late trips count more.
+Each arrival now counts once per tap of its trip, so busy, late trips weigh more.
+
+A chasm trap: two facts, here taps and timepoints, meet only through a table on the "one" side of both, here trips.
 
 #### [day2#reconciliation-test] A reconciliation test compares the report with the source counted another way
 
-*The test that catches it*
+*A test for the report*
 
 ```python
 # file: Lab 2.3 · reconciles
@@ -306,7 +321,7 @@ def reconciles(df) -> bool:
 
 #### [day2#aggregate-then-join] Aggregate each fact to the shared grain, then join
 
-*The fix*
+*The repair*
 
 ```sql
 -- file: Lab 2.3 · fixed_report
@@ -325,9 +340,9 @@ Each fact joins only "up" to trips, which is many-to-one; the two results meet a
 *The rule a model enforces*
 
 - Every relationship is declared **from** the many side **to** the one side
-- A metric is aggregated in its own dataset, joining only along those arrows
-- A grouping that needs a "many" side is **refused**, not computed
+- A metric is aggregated in its own table, joining only along those arrows
 - Two metrics of two facts are aggregated apart, then joined on the dimensions asked for
+- A grouping that needs a "many" side is **refused**, not computed
 
 - request: boardings by timepoints.tp_seq
 - refused: no many-to-one path from boardings to timepoints: grouping would repeat rows
@@ -372,10 +387,10 @@ Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#define-once] Write each metric once; every tool asks for it by name
 
-*The point of a semantic layer*
+*Who writes the SQL*
 
-- **Without it.** Each dashboard, notebook and agent writes its own SQL for "on-time rate". Three teams, three queries, three numbers.
-- **With it.** The model holds datasets, joins and metrics. A tool asks for `on_time_rate` by route type; the layer writes the SQL.
+- **Each tool for itself.** Each dashboard, notebook and agent writes its own SQL for "on-time rate". Three teams, three queries, three numbers.
+- **One layer for all.** A semantic layer is the software that reads the model and writes the SQL. A tool asks it for `on_time_rate` by route type.
 
 Tools: MetricFlow, Cube Core, Apache Ossie files
 
@@ -385,8 +400,8 @@ Tools: MetricFlow, Cube Core, Apache Ossie files
 
 - Formerly **Open Semantic Interchange** (OSI); renamed on entering the Apache Incubator in 2026
 - One YAML or JSON document per model: datasets, fields, relationships, metrics
-- A JSON Schema checks the document; converters move it between tools
-- The version in this course, **0.3.0.dev0**, is still in development: re-check before each cohort
+- A JSON Schema, a file that states the allowed structure, checks the document; converters move it between tools
+- This course uses version **0.3.0.dev0**, still in development
 
 #### [day2#ossie-document] Datasets with fields, relationships from many to one, metrics
 
@@ -416,41 +431,43 @@ relationships:
 
 > **AGG() is the ratio of sums.** The division happens after both parts are aggregated, so the layer cannot average ratios by mistake.
 
-#### [day2#share-and-count] Late-running complaints rose to 40% of all complaints, and their count barely moved
+#### [day2#share-and-count] What title would you give this panel?
 
-*Shares and counts*
+*Complaints in May and June*
+
+A share is a part divided by its whole: here, complaints about late running out of all complaints.
 
 |  | May | June |
 | --- | --- | --- |
-| Late-running complaints | 89 | 91 |
+| Late running, share of all complaints | 32.4% | 40.1% |
+| Late running, complaints | 89 | 91 |
 | All complaints | 275 | 227 |
-| Share of all complaints | 32.4% | 40.1% |
-| Per 10,000 taps | 10.95 | 9.90 |
+| Late running, per 10,000 taps | 10.95 | 9.90 |
 
-The share rose because complaints about crowding and accessibility fell. From the look-at cell of Lab 2.4.
+The share rose because the rest fell: the count barely moved, and the rate per rider went down.
 
-#### [day2#share-needs-its-whole] A share answers "which part of the whole?": define its whole and show the count beside it
+#### [day2#share-needs-its-whole] Count, share or rate: each answers its own question
 
-*A share is a ratio*
+*Three figures, three questions*
 
 - **Count.** "How many?" The work that reaches the complaints team.
 - **Share.** "Which part of the whole?" It moves when any other part moves.
 - **Rate.** "How often per rider?" It divides by the exposure, here taps.
 
-> **What goes wrong.** A share can rise because the rest fell. In the model a share is a model metric, AGG(part) / AGG(whole), and its panel shows the count too.
+> **Define the whole, and show the count beside the share.** In the model a share is a model metric: AGG(part) / AGG(whole).
 
 #### [day2#compiled-sql] One request, compiled to the SQL of Session 3
 
 *What the layer generates*
 
 - request: on_time_rate by routes.route_type, where dates.gregorian_month = '2026-09'
-- datasets: one common table expression each for trips, routes, dates
+- datasets: one named subquery each for trips, routes, dates
 - aggregate: trips joined to routes and dates (many-to-one), summed by route type
 - divide: on_time_departures / departed_trips: express 89.3%, feeder 82.8%, trunk 67.0%
 
 #### [day2#labels-and-roles] Access rules ride in an extension that other tools may ignore
 
-*What the interchange does not carry*
+*What the file format does not carry*
 
 ```yaml
 # file: the model's extension
@@ -473,9 +490,8 @@ nonportable_extensions:
 *Proving the model*
 
 - Each test is a request (metrics, dimensions, filters) and its expected rows
-- The expected rows come from **independent SQL**, written by hand, not from the layer
-- They cover ratios, distinct counts, Hijri months, the R07 versions, holidays and the October week
-- 25 of 25 is the evidence for the third course outcome
+- The expected rows come from **independent SQL**: a model checked against itself always agrees
+- They cover ratios, distinct counts, Hijri months, the R07 versions, holidays and an October week
 
 #### [day2#checkpoint-4] Where does the cancellation rate go?
 

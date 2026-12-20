@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T11:40:45Z",
-    "version": "2027.2.1",
-    "commit": "7cacafb"
+    "at": "2026-12-20T01:28:29Z",
+    "version": "2027.3.0",
+    "commit": "8cfdffe"
   },
   "lang": "en",
   "dir": "ltr",
@@ -20,57 +20,57 @@
     },
     {
       "deck": "day1",
-      "id": "four-days-one-operator",
+      "id": "agenda",
       "n": 2,
       "session": 0,
-      "title": "Four days from a disputed number to an agent you can trust with it",
-      "text": "The course at a glance Four days from a disputed number to an agent you can trust with it Day 1 · Define Why reports disagree, definitions, ratios, metric trees. Day 2 · Model Star schemas, history, fan-out, each metric defined once. Day 3 · Show A dashboard for one decision; an anomaly traced. Day 4 · Test An agent on certified questions, and a go or no-go. Day 5 · Capstone. The same four pieces for fares and concessions, defended in a ten-minute review.",
+      "title": "Define the numbers",
+      "text": "Today Define the numbers Session 1 · Why three reports disagree What makes three reports on one warehouse give three numbers Session 2 · Anatomy of a metric definition The eight parts of a definition someone else can compute, and gross and net amounts as two metrics Session 3 · Ratios, distinct counts and time logic Ratios, distinct counts and the calendar inside a metric Session 4 · Metric trees From one goal metric to the drivers a team can move, with each KPI agreed with the team that runs the service",
+      "href": "../slides/day1.html#agenda"
+    },
+    {
+      "deck": "day1",
+      "id": "course-map",
+      "n": 3,
+      "session": 0,
+      "title": "The course at a glance",
+      "text": "Metrics, Semantic Models and Dashboards The course at a glance Day 1 You are here Define the numbers Why three reports disagree Lab 1.1 Anatomy of a metric definition Lab 1.2 Ratios, distinct counts and time logic Lab 1.3 Metric trees Lab 1.4 Day 2 Model once Star schemas for analysis Lab 2.1 Changing dimensions and calendars Lab 2.2 Fan-out and join paths Lab 2.3 Metrics in an open specification Lab 2.4 Day 3 Show and investigate Dashboards start from a decision Lab 3.1 Comparisons and bilingual layout Lab 3.2 Load time is a design constraint Lab 3.3 Investigating an anomaly Lab 3.4 Day 4 Let an agent answer From question to query Lab 4.1 Certified questions Lab 4.2 With and without the semantic layer Lab 4.3 What the agent may answer Lab 4.4 Capstone Fares and concessions",
+      "href": "../slides/day1.html#course-map"
+    },
+    {
+      "deck": "day1",
+      "id": "four-days-one-operator",
+      "n": 4,
+      "session": 0,
+      "title": "Four days, from a disputed number to one you can defend",
+      "text": "The course at a glance Four days, from a disputed number to one you can defend Day 1 · Define Write a number down so others get the same one. Day 2 · Model Compute it in one place, for every report. Day 3 · Show A dashboard for one decision; a sudden drop traced. Day 4 · Test An agent: an AI program that answers by querying the data. Day 5 · Capstone. The same four pieces for fares, defended in a ten-minute review.",
       "href": "../slides/day1.html#four-days-one-operator"
     },
     {
       "deck": "day1",
       "id": "how-we-work",
-      "n": 3,
+      "n": 5,
       "session": 0,
       "title": "Every number you show this week can be traced to its definition and its rows",
-      "text": "How this course works Every number you show this week can be traced to its definition and its rows Reproduce first Compute a number again from its written rule before you argue about it. Define once One name, one formula, one owner. Test it Hand values, source totals and reference queries. AI policy. AI off in the first lab of each day and in the supervised check. Elsewhere a tutor explains errors; it does not write definitions.",
+      "text": "How this course works Every number you show this week can be traced to its definition and its rows Reproduce first Compute a number from its written rule before you argue. Define once One name, one formula, one owner. Test it Against hand values and source totals. AI policy. Off in each day's first lab and the supervised check. Elsewhere a tutor: it explains errors and writes no definitions.",
       "href": "../slides/day1.html#how-we-work"
     },
     {
       "deck": "day1",
       "id": "bus-operator",
-      "n": 4,
+      "n": 6,
       "session": 0,
-      "title": "A public city bus operator: twelve bus routes, three depots, three on-time figures",
-      "text": "One case study all week A public city bus operator: twelve bus routes, three depots, three on-time figures The case organisation (مشغّل عام للنقل بالحافلات), fictional, with synthetic data for January to October 2026. You are its new performance analyst. Operations director Decides each Sunday where reserve buses go. Three report owners Control centre, network planning, and strategy and finance (the board pack). Platform and governance The data platform lead and the data governance officer.",
+      "title": "A public city bus operator: twelve routes, three depots, three on-time figures",
+      "text": "One case study all week A public city bus operator: twelve routes, three depots, three on-time figures The case organisation (مشغّل عام للنقل بالحافلات), fictional, with synthetic data for January to October 2026. You are its new performance analyst. Operations director Decides each Sunday where reserve buses go Three report owners Control centre, network planning, strategy and finance (the board pack) Platform and governance Data platform lead, data governance officer",
       "href": "../slides/day1.html#bus-operator"
     },
     {
       "deck": "day1",
-      "id": "the-warehouse",
-      "n": 5,
-      "session": 0,
-      "title": "Five facts, six dimensions, one embedded analytical database",
-      "text": "What you work on Five facts, six dimensions, one embedded analytical database Fact table Rows One row is fct_trip 85,010 a scheduled trip fct_timepoint 329,188 a trip at one of four timepoints fct_boarding 848,501 a card tap at a validator fct_complaint 2,400 a complaint fct_fare_sale 121,133 a pass sold (capstone) DuckDB in the notebook W.db() opens the Parquet files as read-only views. Dimensions Dates in two calendars, routes with history, vehicles, depots, fares.",
-      "href": "../slides/day1.html#the-warehouse"
-    },
-    {
-      "deck": "day1",
       "id": "setup-check",
-      "n": 6,
-      "session": 0,
-      "title": "Run the setup check before the first lab",
-      "text": "Lab environment Run the setup check before the first lab Google Colab : open a lab from the course page On a laptop: install uv, then the commands on the right Run 00_setup_check.ipynb first git clone https://github.com/SDAIAAcademy/ds-307 cd ds-307/labs uv sync uv run jupyter lab",
-      "href": "../slides/day1.html#setup-check"
-    },
-    {
-      "deck": "day1",
-      "id": "agenda",
       "n": 7,
       "session": 0,
-      "title": "Define the numbers",
-      "text": "Today Define the numbers Session 1 · Why three reports disagree What makes three reports on one warehouse give three numbers Session 2 · Anatomy of a metric definition The eight parts of a definition someone else can compute, and gross and net amounts as two metrics Session 3 · Ratios, distinct counts and time logic Ratios, distinct counts and the calendar inside a metric Session 4 · Metric trees From one goal metric to the drivers a team can move, with each KPI agreed with the team that runs the service",
-      "href": "../slides/day1.html#agenda"
+      "title": "Run the setup check before the first lab",
+      "text": "Lab environment Run the setup check before the first lab Google Colab : open a lab from the course page On a laptop: install uv, then the commands Run 00_setup_check.ipynb first git clone https://github.com/SDAIAAcademy/ds-307 cd ds-307/labs uv sync uv run jupyter lab",
+      "href": "../slides/day1.html#setup-check"
     },
     {
       "deck": "day1",
@@ -83,53 +83,71 @@
     },
     {
       "deck": "day1",
-      "id": "three-figures",
+      "id": "course-assumes",
       "n": 9,
       "session": 1,
+      "title": "What this course assumes you know",
+      "text": "Refresher What this course assumes you know A data warehouse gathers an organisation's data in one database, for analysis. The grain of a table is what one row stands for; its key is the column, or columns, that identify that row. An aggregate turns many rows into one value: a count, a sum, a mean. More depth: FN-104.",
+      "href": "../slides/day1.html#course-assumes"
+    },
+    {
+      "deck": "day1",
+      "id": "the-warehouse",
+      "n": 10,
+      "session": 1,
+      "title": "Five tables of events, and six that describe them",
+      "text": "What you work on Five tables of events, and six that describe them Table Rows One row is fct_trip 85,010 a scheduled trip fct_timepoint 329,188 a trip at one of four timepoints (timed stops) fct_boarding 848,501 a card tap at a validator (the card reader) fct_complaint 2,400 a complaint fct_fare_sale 121,133 a pass sold (capstone) The other six Dates, routes, vehicles, depots, fare types, products. DuckDB in the notebook W.db() opens the warehouse, read only.",
+      "href": "../slides/day1.html#the-warehouse"
+    },
+    {
+      "deck": "day1",
+      "id": "three-figures",
+      "n": 11,
+      "session": 1,
       "title": "One warehouse, one month, three on-time figures",
-      "text": "The problem you inherit One warehouse, one month, three on-time figures 80.7% Operations report, September 66.0% Planning service review, September 58.4% Board pack, September meeting Nobody made an arithmetic error. Each figure is right for its own rule.",
+      "text": "The problem you inherit One warehouse, one month, three on-time figures 80.7% Operations report, September 66.0% Planning service review, September 58.4% Board pack, September meeting No arithmetic error: each figure is right for its own rule.",
       "href": "../slides/day1.html#three-figures"
     },
     {
       "deck": "day1",
       "id": "rules-as-written",
-      "n": 10,
+      "n": 12,
       "session": 1,
       "title": "The three owners wrote three different rules under one name",
-      "text": "Read the rules, not the totals The three owners wrote three different rules under one name Report Counts On time means Cancelled trips Period Operations (control centre) trips left the first stop 1 min early to 5 late left out September Planning (network planning) timepoint arrivals 1 min early to 5 late, at every timepoint no arrivals to count September Board (strategy and finance) trips reached the terminus at most 5 min late count as late Rabi al-Thani 1448 Source: labs/data/reports/three_reports.yaml, the sentence under each report.",
+      "text": "Read the rules, not the totals The three owners wrote three different rules under one name Report Counts On time means Cancelled trips Period Operations trips left the first stop 1 min early to 5 late left out September Planning timepoint arrivals 1 min early to 5 late, at every timepoint no arrivals to count September Board trips reached the terminus (last stop) at most 5 min late count as late Rabi al-Thani 1448",
       "href": "../slides/day1.html#rules-as-written"
     },
     {
       "deck": "day1",
       "id": "four-places",
-      "n": 11,
+      "n": 13,
       "session": 1,
       "title": "Two definitions of one measure differ in four places",
-      "text": "Where definitions differ Two definitions of one measure differ in four places Grain What is counted: trips, timepoint arrivals, cards. Rule Where it is measured, and the tolerance. Filter What enters: cancelled trips, partial trips, holidays. Period Gregorian or Hijri month, Sunday or ISO week. A checklist. Two figures that disagree differ in at least one of these four. Find which before you look for a bug.",
+      "text": "Where definitions differ Two definitions of one measure differ in four places Grain What is counted: trips, timepoint arrivals, cards. Rule Where it is measured, and the tolerance: how far off still passes. Filter What enters: cancelled trips, partial trips, holidays. Period Gregorian or Hijri month; a week from Sunday or Monday. A gap that comes from one of these is a definitional difference. Look for it before a bug.",
       "href": "../slides/day1.html#four-places"
     },
     {
       "deck": "day1",
       "id": "reconciliation-walk",
-      "n": 12,
+      "n": 14,
       "session": 1,
       "title": "Change one rule at a time and the gap explains itself",
-      "text": "A reconciliation walk Change one rule at a time and the gap explains itself Operations rules 80.7% Measured at the terminus 50.4% Early arrivals allowed 59.7% Cancelled trips count as late 58.0% Hijri month, not September 58.4%",
+      "text": "From operations to the board Change one rule at a time and the gap explains itself Operations rules 80.7% Measured at the terminus 50.4% Early arrivals allowed 59.7% Cancelled trips count as late 58.0% Hijri month, not September 58.4% This is a reconciliation walk: every step accounted for, until one figure becomes the other.",
       "href": "../slides/day1.html#reconciliation-walk"
     },
     {
       "deck": "day1",
       "id": "grain-changes-question",
-      "n": 13,
+      "n": 15,
       "session": 1,
       "title": "Counting timepoints, not trips, asks a different question",
-      "text": "The biggest step Counting timepoints, not trips, asks a different question Per trip, at the first stop \"Did the bus leave when the timetable said?\" Per timepoint arrival \"Was the bus on time along the way?\" Delays build up, so later timepoints pull the figure down. Neither is wrong. The fault is the shared name.",
+      "text": "Operations and planning Counting timepoints, not trips, asks a different question Per trip, at the first stop \"Did the bus leave when the timetable said?\" Per timepoint arrival \"Was the bus on time along the way?\" Delays build up, so later timepoints pull the figure down. Neither is wrong: the fault is the shared name.",
       "href": "../slides/day1.html#grain-changes-question"
     },
     {
       "deck": "day1",
       "id": "diagnosis-table",
-      "n": 14,
+      "n": 16,
       "session": 1,
       "title": "The diagnosis names a definitional cause for each difference",
       "text": "What you hand over The diagnosis names a definitional cause for each difference Difference Causes, in walk order Operations 80.7% vs planning 66.0% grain (trips vs timepoint arrivals) Operations 80.7% vs board 58.4% point measured, tolerance, cancelled trips, period",
@@ -138,7 +156,7 @@
     {
       "deck": "day1",
       "id": "checkpoint-1",
-      "n": 15,
+      "n": 17,
       "session": 1,
       "title": "Why is the planning figure lower?",
       "text": "Checkpoint Why is the planning figure lower? Operations reports 80.7% and planning 66.0% for the same September and warehouse, with the same tolerance. What explains most of the gap? Planning reads a stale copy of the data Planning counts every timepoint arrival, where delays have built up Planning counts cancelled trips as late Planning reports a Hijri month",
@@ -147,7 +165,7 @@
     {
       "deck": "day1",
       "id": "lab-1-1",
-      "n": 16,
+      "n": 18,
       "session": 1,
       "title": "Three on-time figures",
       "text": "Lab 1.1 · 25 min Three on-time figures Compute the operations, planning and board on-time figures for September from their written rules, walk from one to the next one rule at a time, and write the diagnosis. Open in Colab Compute the operations figure from its rule 6 min Compute the planning and board figures 7 min Walk from one figure to the next, one rule at a time 8 min Write the diagnosis: one cause per difference 4 min ✱ Stretch: Which figure answers the question the operations director asks every Sunday?",
@@ -156,7 +174,7 @@
     {
       "deck": "day1",
       "id": "s2",
-      "n": 17,
+      "n": 19,
       "session": 2,
       "title": "Anatomy of a metric definition",
       "text": "Session 2 Anatomy of a metric definition Write a definition with formula, grain, filters, time logic, owner and limits Tell taps, cards and journeys apart Reconcile a definition to the source totals Tell a gross amount from a net one by the deductions its definition names 02 Day 1 Define the numbers You are here Day 2 Model once Day 3 Show and investigate Day 4 Let an agent answer Capstone",
@@ -164,89 +182,89 @@
     },
     {
       "deck": "day1",
-      "id": "ridership-four-numbers",
-      "n": 18,
-      "session": 2,
-      "title": "\"Ridership last week\" is four different numbers",
-      "text": "One word, four numbers \"Ridership last week\" is four different numbers Card taps 19,826 Linked journeys 16,231 Card-days 13,992 Different cards 9,864 The week of 13 to 19 September 2026, from Lab 1.2.",
-      "href": "../slides/day1.html#ridership-four-numbers"
-    },
-    {
-      "deck": "day1",
       "id": "taps-cards-journeys",
-      "n": 19,
+      "n": 20,
       "session": 2,
-      "title": "A tap, a journey and a card count different things",
-      "text": "Counting units in transit A tap, a journey and a card count different things Tap one card at one validator, every boarding → Journey taps of one card within 60 minutes linked as one trip → Card-day one card that travelled on a day → Card one card seen in the period The trap. Card-days add across days; cards do not.",
+      "title": "What can a ridership figure count?",
+      "text": "One word, many meanings What can a ridership figure count? Tap one card at one validator, every boarding → Journey one card's taps, each within 60 minutes of the last → Card-day one card that travelled on a day → Card one card seen in the period",
       "href": "../slides/day1.html#taps-cards-journeys"
     },
     {
       "deck": "day1",
+      "id": "ridership-four-numbers",
+      "n": 21,
+      "session": 2,
+      "title": "\"Ridership last week\" is four different numbers",
+      "text": "The week of 13 to 19 September 2026 \"Ridership last week\" is four different numbers Card taps 19,826 Linked journeys 16,231 Card-days 13,992 Different cards 9,864 None of the four counts people.",
+      "href": "../slides/day1.html#ridership-four-numbers"
+    },
+    {
+      "deck": "day1",
       "id": "eight-parts",
-      "n": 20,
+      "n": 22,
       "session": 2,
       "title": "A definition someone else can compute has eight parts",
-      "text": "Anatomy of a definition A definition someone else can compute has eight parts Name and the question it answers Formula : one aggregate, or a ratio of two Grain : what one counted row is Filters : what is in and out Time logic : which date, which calendar, which week Unit of the result Owner : a person and their role Limits : what it must not be used for The test. A colleague computes your number without asking you anything.",
+      "text": "Anatomy of a definition A definition someone else can compute has eight parts Name and the question it answers Formula : one aggregate, or a ratio of two Grain : what one counted row is Filters : what is in and out Time logic: which date, which calendar, which week Unit of the result Owner : the role that answers for it Limits : what it must not be used for The test. A colleague computes your number without asking you. A measure defined this way is a metric.",
       "href": "../slides/day1.html#eight-parts"
     },
     {
       "deck": "day1",
       "id": "one-definition",
-      "n": 21,
+      "n": 23,
       "session": 2,
-      "title": "The journeys definition, as the catalogue holds it",
-      "text": "An entry of the catalogue The journeys definition, as the catalogue holds it - name: journeys question: How many journeys did riders make, counting a transfer as part of one journey? formula: SUM(journey_start) table: boarding_linked grain: one card tap, journey_start = 1 when the card made no tap in the 60 minutes before filters: none time_logic: service_date of the tap; the 60-minute look-back crosses midnight unit: journeys owner: Network planning manager, network planning limits: a return trip within 60 minutes counts as a transfer",
+      "title": "Journeys, written so that anyone can compute it",
+      "text": "One definition, complete Journeys, written so that anyone can compute it - name: journeys question: How many journeys did riders make, counting a transfer as part of one journey? formula: SUM(journey_start) table: boarding_linked grain: one card tap, journey_start = 1 when the card made no tap in the 60 minutes before filters: none time_logic: service_date of the tap; the 60-minute look-back crosses midnight unit: journeys owner: Network planning manager, network planning limits: a return trip within 60 minutes counts as a transfer The metric catalogue holds every agreed definition. Its metrics are governed: agreed, owned, the same in every report.",
       "href": "../slides/day1.html#one-definition"
     },
     {
       "deck": "day1",
       "id": "owner-and-change",
-      "n": 22,
+      "n": 24,
       "session": 2,
       "title": "An owner decides what the metric means; a change gets a new version",
-      "text": "Owners and change control An owner decides what the metric means; a change gets a new version The owner answers questions about the definition and approves changes A change that moves the number is announced, dated and versioned A second meaning is a second metric with its own name The board's measure stays as terminal_on_time_rate",
+      "text": "Owners and change control An owner decides what the metric means; a change gets a new version The owner answers questions about the definition and approves changes A change that moves the number is announced and dated A second meaning is a second metric with its own name The board's measure stays, as terminal_on_time_rate",
       "href": "../slides/day1.html#owner-and-change"
     },
     {
       "deck": "day1",
       "id": "reconcile-to-source",
-      "n": 23,
+      "n": 25,
       "session": 2,
       "title": "A definition reconciles when its formula, run as written, gives the source total",
-      "text": "Proof, not belief A definition reconciles when its formula, run as written, gives the source total for d in defs: got = W.measure(con, d, *WEEK) W.check(got == counts[d[\"name\"]], d[\"name\"]) Run the formula as written, for the period Compare with a count taken directly from the source Sum test: taps by route plus taps without a route equal all taps",
+      "text": "Proof, not belief A definition reconciles when its formula, run as written, gives the source total for d in defs: got = W.measure(con, d, *WEEK) W.check(got == counts[d[\"name\"]], d[\"name\"]) Run the formula as written Compare with a direct count of the source Sum test: taps by route plus taps without a route equal all taps",
       "href": "../slides/day1.html#reconcile-to-source"
     },
     {
       "deck": "day1",
       "id": "dictionary-classification",
-      "n": 24,
+      "n": 26,
       "session": 2,
-      "title": "The dictionary marks what a metric may count but never show",
-      "text": "Responsible use, from the first definition The dictionary marks what a metric may count but never show card_id is pseudonymous personal data: Restricted Counting distinct cards is allowed; listing them is not The PDPL limits personal data to what the purpose needs Four levels The NDMO Data Classification Policy has four: Top Secret, Secret, Restricted, Public. Label every field the catalogue uses.",
+      "title": "What may a metric do with a card number?",
+      "text": "The data dictionary What may a metric do with a card number? card_id follows one person's travel: personal data, marked Restricted Count distinct cards; never list them The Personal Data Protection Law limits personal data to what the purpose needs Four levels The Data Classification Policy of the National Data Management Office (NDMO): Top Secret, Secret, Restricted, Public.",
       "href": "../slides/day1.html#dictionary-classification"
     },
     {
       "deck": "day1",
       "id": "fare-two-figures",
-      "n": 25,
+      "n": 27,
       "session": 2,
-      "title": "September single-trip fares: SAR 181,563 gross, SAR 131,094 net",
-      "text": "Money has the same problem September single-trip fares: SAR 181,563 gross, SAR 131,094 net Every tap at the adult fare (gross) 181,563 After concession fares 145,322 After free transfers (net, charged) 131,094 60,521 single-trip taps, 1 to 30 September 2026, in SAR. From the look-at cell of Lab 1.2.",
+      "title": "September single-trip fares: SAR 181,563 in one report, SAR 131,094 in another",
+      "text": "Money has the same problem September single-trip fares: SAR 181,563 in one report, SAR 131,094 in another Every tap at the adult fare 181,563 After concession (reduced) fares 145,322 After free transfers 131,094 The same 60,521 single-trip taps, in SAR.",
       "href": "../slides/day1.html#fare-two-figures"
     },
     {
       "deck": "day1",
       "id": "gross-net-deductions",
-      "n": 26,
+      "n": 28,
       "session": 2,
       "title": "Gross is before deductions, net is after: the definition lists each deduction",
-      "text": "Gross and net Gross is before deductions, net is after: the definition lists each deduction gross_fare_value Every tap at the adult fare: \"what would these taps pay at full fare?\" net_fare_revenue The fare charged: \"what did riders pay?\" Concessions and free transfers are taken off. What goes wrong. \"Revenue\" that does not say gross or net is two numbers.",
+      "text": "Two names for two amounts Gross is before deductions, net is after: the definition lists each deduction gross_fare_value \"What would these taps pay at full fare?\" net_fare_revenue \"What did riders pay?\" Concessions and free transfers are taken off. \"Revenue\" that does not say gross or net is two numbers.",
       "href": "../slides/day1.html#gross-net-deductions"
     },
     {
       "deck": "day1",
       "id": "checkpoint-2",
-      "n": 27,
+      "n": 29,
       "session": 2,
       "title": "Which definition can a colleague compute without asking?",
       "text": "Checkpoint Which definition can a colleague compute without asking? Four drafts of \"weekly riders\". Which one gives a colleague your number for any week? Distinct cards in fct_boarding per week COUNT(DISTINCT card_id) Riders who used the network last week, owned by planning COUNT(DISTINCT card_id) on fct_boarding, by service_date, weeks Sunday to Saturday",
@@ -255,7 +273,7 @@
     {
       "deck": "day1",
       "id": "check-net-gross",
-      "n": 28,
+      "n": 30,
       "session": 2,
       "title": "Why do the two fare figures differ?",
       "text": "Checkpoint Why do the two fare figures differ? October had 58,400 single-trip taps. Finance reports SAR 124,700 of fare revenue; the concessions office reports SAR 175,200 for the same taps. The adult fare is SAR 3. What explains the gap? Finance left out the revenue from pass sales The concessions office counted transfers twice The concessions office values every tap at the adult fare: it is gross The two offices used different months",
@@ -264,7 +282,7 @@
     {
       "deck": "day1",
       "id": "lab-1-2",
-      "n": 29,
+      "n": 31,
       "session": 2,
       "title": "Four ridership definitions",
       "text": "Lab 1.2 · 25 min Four ridership definitions Count four ridership numbers for one week, write each as a governed definition, run the peer checklist and reconcile every definition to the source totals. Open in Colab Count four ridership numbers for one week 6 min Write the four definitions in the catalogue template 8 min Run the peer checklist 5 min Reconcile each definition to the source totals 6 min ✱ Stretch: Add the Arabic name and a limits line to each definition",
@@ -273,7 +291,7 @@
     {
       "deck": "day1",
       "id": "s3",
-      "n": 30,
+      "n": 32,
       "session": 3,
       "title": "Ratios, distinct counts and time logic",
       "text": "Session 3 Ratios, distinct counts and time logic Compute a ratio of sums and say why it differs from a mean of ratios Explain why distinct counts do not add across periods Test a metric against hand-computed values 03 Day 1 Define the numbers You are here Day 2 Model once Day 3 Show and investigate Day 4 Let an agent answer Capstone",
@@ -282,61 +300,61 @@
     {
       "deck": "day1",
       "id": "ratio-of-sums",
-      "n": 31,
+      "n": 33,
       "session": 3,
-      "title": "A network rate is a ratio of sums, not a mean of route rates",
-      "text": "Ratios A network rate is a ratio of sums, not a mean of route rates Route Departed On time Rate A 100 90 90% B 10 5 50% C 40 30 75% Network 150 125 83.3% 71.7% mean of the three route rates Not the network It gives route B's 10 trips the weight of route A's 100.",
+      "title": "Three routes, three rates. What is the network's rate?",
+      "text": "A small network Three routes, three rates. What is the network's rate? Route Departed On time Rate A 100 90 90% B 10 5 50% C 40 30 75% Network 150 125 83.3% 83.3%: add first, then divide A ratio of sums counts each trip once. 71.7%: the mean of the three rates It gives route B's 10 trips the weight of route A's 100.",
       "href": "../slides/day1.html#ratio-of-sums"
     },
     {
       "deck": "day1",
       "id": "when-mean-of-ratios",
-      "n": 32,
+      "n": 34,
       "session": 3,
-      "title": "A mean of ratios answers \"how does a typical route do?\"",
-      "text": "When the mean is right A mean of ratios answers \"how does a typical route do?\" Network performance: ratio of sums, each trip counted once The typical route: mean of route ratios, each route counted once Both are legitimate: two metrics, two names Averaging a column of percentages chooses the second without saying so",
+      "title": "Is the mean of the route rates ever the right answer?",
+      "text": "The other calculation Is the mean of the route rates ever the right answer? Network performance: ratio of sums, each trip counted once The typical route: mean of route rates, each route counted once Both are right: two metrics, two names Averaging a column of percentages silently chooses the second",
       "href": "../slides/day1.html#when-mean-of-ratios"
     },
     {
       "deck": "day1",
       "id": "distinct-not-additive",
-      "n": 33,
+      "n": 35,
       "session": 3,
-      "title": "Weekly distinct cards do not add up to a month",
-      "text": "Distinct counts Weekly distinct cards do not add up to a month Week starting Distinct cards 2026-09-06 9,909 2026-09-13 9,864 2026-09-20 9,257 2026-09-27 9,734 38,764 the four weeks added 22,962 distinct over the four weeks",
+      "title": "How many different cards travelled in these four weeks?",
+      "text": "Distinct counts How many different cards travelled in these four weeks? Week starting Distinct cards 2026-09-06 9,909 2026-09-13 9,864 2026-09-20 9,257 2026-09-27 9,734 38,764 the four weeks added 22,962 distinct over the four weeks A distinct count is not additive: its parts do not sum to the whole. Count again.",
       "href": "../slides/day1.html#distinct-not-additive"
     },
     {
       "deck": "day1",
       "id": "snapshots-and-flows",
-      "n": 34,
+      "n": 36,
       "session": 3,
-      "title": "Flows add over time; snapshots do not",
-      "text": "Flows and snapshots Flows add over time; snapshots do not Flow Taps, trips, complaints: events in a period. A month is the sum of its days. Snapshot Active passes, open complaints: a state on a date. A month is a chosen day or a mean of days, never a sum. State the rule. The time logic of a snapshot names the day it is taken.",
+      "title": "Can you add up the days to get the month?",
+      "text": "Events and states Can you add up the days to get the month? Flow Taps, trips, complaints: events in a period. A month is the sum of its days. Snapshot Active passes, open complaints: a state on a date. A month is one day or a mean, never a sum. The time logic of a snapshot names the day it is taken.",
       "href": "../slides/day1.html#snapshots-and-flows"
     },
     {
       "deck": "day1",
       "id": "time-logic",
-      "n": 35,
+      "n": 37,
       "session": 3,
       "title": "Which date, which week, which calendar",
-      "text": "Time logic Which date, which week, which calendar Choice At the bus operator What goes wrong otherwise The date that places a row the service date of the trip a trip after midnight lands on the next day The week Sunday to Saturday ISO weeks start on Monday and split the working week The month Gregorian unless a Hijri month is named Ramadan and the Eids move eleven days a year Like with like compare holiday timetables with holidays National Day looks like a fall in demand",
+      "text": "Time logic Which date, which week, which calendar Choice At the bus operator What goes wrong otherwise The date that places a row the service date: the day of the timetable a trip after midnight lands on the next day The week Sunday to Saturday a Monday start splits the working week The month Gregorian unless a Hijri month is named Ramadan and the Eids move eleven days a year Like with like holidays with holidays a holiday looks like a fall in demand",
       "href": "../slides/day1.html#time-logic"
     },
     {
       "deck": "day1",
       "id": "test-a-metric",
-      "n": 36,
+      "n": 38,
       "session": 3,
       "title": "Test a metric on an example you computed by hand, then on the source",
-      "text": "Testing a metric Test a metric on an example you computed by hand, then on the source 1 · By hand a toy of three routes, on paper → 2 · Same rows the toy as a table → 3 · Equal the function returns the hand value → 4 · Network September, against a reference Also test what it must not equal. A test that would pass with the wrong formula proves nothing.",
+      "text": "Testing a metric Test a metric on an example you computed by hand, then on the source 1 · By hand three small routes, on paper → 2 · Same rows as a table → 3 · Equal function and hand value agree → 4 · Network September, against a reference A test that would also pass with the wrong formula proves nothing.",
       "href": "../slides/day1.html#test-a-metric"
     },
     {
       "deck": "day1",
       "id": "checkpoint-3",
-      "n": 37,
+      "n": 39,
       "session": 3,
       "title": "How many cards travelled in September?",
       "text": "Checkpoint How many cards travelled in September? A dashboard shows distinct cards per week. A manager wants the September total. What do you give? A new distinct count over all of September's service dates The sum of the weekly figures The average of the weekly figures The largest weekly figure",
@@ -345,7 +363,7 @@
     {
       "deck": "day1",
       "id": "lab-1-3",
-      "n": 38,
+      "n": 40,
       "session": 3,
       "title": "Two ratio metrics, tested",
       "text": "Lab 1.3 · 25 min Two ratio metrics, tested Implement the on-time rate and the cancellation rate as functions and test them against hand-computed values and the network totals; see why weekly distinct cards do not add to a month. Open in Colab Hand-compute the on-time rate of a small example 5 min Implement the two ratio metrics 8 min Test them against the hand values and the network 6 min Show that weekly distinct cards do not add to a month 6 min ✱ Stretch: The same two metrics by Hijri month",
@@ -354,7 +372,7 @@
     {
       "deck": "day1",
       "id": "s4",
-      "n": 39,
+      "n": 41,
       "session": 4,
       "title": "Metric trees",
       "text": "Session 4 Metric trees Decompose a goal metric into drivers that multiply back to it Add a guardrail that a driver could harm Assign an owner to each node Agree a KPI definition with the team that runs the service before it is published 04 Day 1 Define the numbers You are here Day 2 Model once Day 3 Show and investigate Day 4 Let an agent answer Capstone",
@@ -363,70 +381,70 @@
     {
       "deck": "day1",
       "id": "tree-shape",
-      "n": 40,
+      "n": 42,
       "session": 4,
-      "title": "A metric tree links one goal to the drivers that teams can move",
-      "text": "Metric trees A metric tree links one goal to the drivers that teams can move Goal weekly card taps = Timetable scheduled trips × Delivery 1 − cancellation rate × Demand taps per departed trip Guardrail. Complaints per 10,000 taps watch for harm, such as crowding.",
+      "title": "A metric tree links one goal to its drivers, the numbers that teams can move",
+      "text": "One goal, taken apart A metric tree links one goal to its drivers, the numbers that teams can move Goal weekly card taps = Timetable scheduled trips × Delivery 1 − cancellation rate × Demand taps per departed trip A guardrail stands beside the tree and watches for harm: here, complaints per 10,000 taps.",
       "href": "../slides/day1.html#tree-shape"
     },
     {
       "deck": "day1",
       "id": "tree-kinds",
-      "n": 41,
+      "n": 43,
       "session": 4,
-      "title": "Multiply for rates and volumes, add for segments",
-      "text": "Two kinds of tree Multiply for rates and volumes, add for segments Multiplicative Taps = trips × (1 − cancelled) × taps per trip. Log changes add. Additive Taps = North + Central + East. Day 3 drills down this way. Use both. Multiply to find which driver moved; add to find where.",
+      "title": "Multiply to find which driver moved; add to find where",
+      "text": "Two kinds of tree Multiply to find which driver moved; add to find where Multiplicative Taps = trips × (1 − cancelled) × taps per trip. Additive Taps = North + Central + East, the three depots.",
       "href": "../slides/day1.html#tree-kinds"
     },
     {
       "deck": "day1",
       "id": "tree-two-weeks",
-      "n": 42,
+      "n": 44,
       "session": 4,
-      "title": "Taps fell 8.5%: the timetable explains almost all of it",
-      "text": "The tree on two weeks Taps fell 8.5%: the timetable explains almost all of it Node Week of 13 Sep Week of 20 Sep Change Taps (goal) 19,826 18,146 -8.5% Scheduled trips 1,950 1,794 -8.0% 1 − cancellation rate 97.0% 97.7% +0.8% Taps per departed trip 10.48 10.35 -1.3%",
+      "title": "Taps fell 8.5% in a week. Which driver moved?",
+      "text": "The tree on two weeks Taps fell 8.5% in a week. Which driver moved? Part of the tree Week of 13 Sep Week of 20 Sep Change Taps (goal) 19,826 18,146 -8.5% Scheduled trips 1,950 1,794 -8.0% 1 − cancellation rate 97.0% 97.7% +0.8% Taps per departed trip 10.48 10.35 -1.3% The timetable explains almost all of it: National Day ran a holiday timetable.",
       "href": "../slides/day1.html#tree-two-weeks"
     },
     {
       "deck": "day1",
       "id": "guardrail-and-owners",
-      "n": 43,
+      "n": 45,
       "session": 4,
-      "title": "Every node has an owner, and the guardrail has a direction",
-      "text": "Owners on the nodes Every node has an owner, and the guardrail has a direction Node Owner Taps Data platform lead Scheduled trips, taps per departed trip Network planning manager Cancellation rate Control centre manager Complaints per 10,000 taps (guardrail, worry if up) Strategy and finance analyst",
+      "title": "Every part has an owner, and the guardrail has a direction",
+      "text": "Owners on the tree Every part has an owner, and the guardrail has a direction Part Owner Taps Data platform lead Scheduled trips, taps per departed trip Network planning manager Cancellation rate Control centre manager Complaints per 10,000 taps (guardrail, worry if up) Strategy and finance analyst",
       "href": "../slides/day1.html#guardrail-and-owners"
     },
     {
       "deck": "day1",
       "id": "tree-pitfalls",
-      "n": 44,
+      "n": 46,
       "session": 4,
       "title": "A tree misleads when its drivers overlap or do not reconcile",
-      "text": "What goes wrong A tree misleads when its drivers overlap or do not reconcile Two drivers that count the same thing double its effect A driver at another grain or period breaks the product A driver nobody owns is a number nobody acts on Without a guardrail, a tree rewards crowding or cut-short trips",
+      "text": "What goes wrong A tree misleads when its drivers overlap or do not reconcile Two drivers that count the same thing double its effect A driver at another grain or period breaks the product A driver nobody owns is a number nobody acts on Without a guardrail, a tree rewards crowding",
       "href": "../slides/day1.html#tree-pitfalls"
     },
     {
       "deck": "day1",
       "id": "agree-with-domain",
-      "n": 45,
+      "n": 47,
       "session": 4,
-      "title": "A KPI is agreed with the team that runs the service, then published",
-      "text": "Agreeing a KPI A KPI is agreed with the team that runs the service, then published 1 · Draft the analyst writes the eight parts → 2 · Domain review the control centre tests the rule against how buses run → 3 · Agree the owner signs; a disagreement becomes two metrics → 4 · Register who agreed, when, next review What goes wrong. A KPI the analyst publishes alone becomes a fourth on-time figure.",
+      "title": "Agree a number with the team that runs the service, then publish it",
+      "text": "Before you publish Agree a number with the team that runs the service, then publish it A key performance indicator (KPI) is a metric by which a team's work is judged. 1 · Draft the analyst writes the eight parts → 2 · Domain review the control centre tests it against how buses run → 3 · Agree the owner signs, or it becomes two metrics → 4 · Register who agreed, when, next review A KPI published alone becomes a fourth on-time figure.",
       "href": "../slides/day1.html#agree-with-domain"
     },
     {
       "deck": "day1",
       "id": "nbia-kpis",
-      "n": 46,
+      "n": 48,
       "session": 4,
       "title": "The NDMO standards ask for analytics KPIs, measured and registered",
-      "text": "The national standard The NDMO standards ask for analytics KPIs, measured and registered The Business Intelligence and Analytics domain has 5 controls and 10 specifications It asks for prioritised use cases, validated outcomes, KPIs and a register The governed catalogue is that register For this course Each dashboard is a use case: validate it and record its metrics with their owners.",
+      "text": "The national standard The NDMO standards ask for analytics KPIs, measured and registered The Business Intelligence and Analytics domain: 5 controls, 10 specifications Prioritised use cases, validated outcomes, KPIs and a register Our catalogue is that register For this course Each dashboard is a use case: validate it and register its metrics.",
       "href": "../slides/day1.html#nbia-kpis"
     },
     {
       "deck": "day1",
       "id": "checkpoint-4",
-      "n": 47,
+      "n": 49,
       "session": 4,
       "title": "Which driver belongs in the tree?",
       "text": "Checkpoint Which driver belongs in the tree? Taps = scheduled trips × (1 − cancellation rate) × taps per departed trip. A colleague proposes \"on-time rate\" as a fourth driver. What do you say? Add it: punctuality drives demand Replace the cancellation rate with it Keep it beside the tree, as a guardrail or its own goal Leave it out of the review",
@@ -435,7 +453,7 @@
     {
       "deck": "day1",
       "id": "check-kpi-agreed",
-      "n": 48,
+      "n": 50,
       "session": 4,
       "title": "The control centre objects to your draft. What now?",
       "text": "Checkpoint The control centre objects to your draft. What now? Your draft KPI: on time is 1 minute early to 5 late. The control centre says buses on two routes (18% of trips) wait for the train by plan. The dashboard goes live on Sunday. What do you do? Publish the draft and revise it after complaints Agree the rule with the owner, record it, then publish Drop the two routes quietly and publish Publish both rules under one name",
@@ -444,7 +462,7 @@
     {
       "deck": "day1",
       "id": "lab-1-4",
-      "n": 49,
+      "n": 51,
       "session": 4,
       "title": "A network metric tree",
       "text": "Lab 1.4 · 25 min A network metric tree Build a tree from weekly boardings to three drivers and a guardrail, reconcile it for two weeks and say which driver moved. Open in Colab Choose the goal and its decomposition 5 min Compute the three drivers for two weeks 8 min Reconcile the tree to the goal 6 min Add the guardrail and the owners 6 min ✱ Stretch: Attribute the week-on-week change to each driver with log changes",
@@ -453,19 +471,19 @@
     {
       "deck": "day1",
       "id": "wrap-up",
-      "n": 50,
+      "n": 52,
       "session": 4,
       "title": "Three things to keep",
-      "text": "Day 1 · wrap-up Three things to keep Diagnose before you debug Grain, rule, filter or period, before a bug. One name, one meaning Eight parts, agreed with the owner; gross and net are two metrics. Ratios and distinct counts Ratio of sums; distinct counts are never summed.",
+      "text": "Day 1 · wrap-up Three things to keep Diagnose before you debug Grain, rule, filter or period first. One name, one meaning Eight parts, agreed with the owner; gross is not net. Ratios and distinct counts Add first, then divide; never add distinct counts.",
       "href": "../slides/day1.html#wrap-up"
     },
     {
       "deck": "day1",
       "id": "next",
-      "n": 51,
+      "n": 53,
       "session": 4,
       "title": "Day 2: Model once",
-      "text": "Next Day 2: Model once Tomorrow the catalogue becomes a star schema and a semantic model. Day 2 starts from the supplied catalogue.",
+      "text": "Next Day 2: Model once Tomorrow each definition is computed in one place, for every report.",
       "href": "../slides/day1.html#next"
     },
     {
@@ -510,7 +528,7 @@
       "n": 5,
       "session": 1,
       "title": "A definition says what a number means; a model computes it the same way everywhere",
-      "text": "From catalogue to model A definition says what a number means; a model computes it the same way everywhere Catalogue meaning, owner, limits (Day 1) → Star schema facts at a grain, dimensions to slice by → Semantic model each metric written once, joins decided once → Every consumer dashboard, notebook, agent",
+      "text": "From catalogue to model A definition says what a number means; a model computes it the same way everywhere Catalogue meaning, owner, limits (Day 1) → Star schema tables of events, joined to tables that describe them → Semantic model a file where each metric and each join is written once → Every consumer dashboard, notebook, agent",
       "href": "../slides/day2.html#why-a-model"
     },
     {
@@ -519,7 +537,7 @@
       "n": 6,
       "session": 1,
       "title": "Facts record events at a grain; dimensions describe them",
-      "text": "Two kinds of table Facts record events at a grain; dimensions describe them Facts Trips, timepoint arrivals, taps, complaints. Many rows, numeric columns to aggregate, foreign keys to dimensions. Dimensions Routes, dates, vehicles, depots. Few rows, descriptive columns to group and filter by, one key each. Ask of every column: do I add it up, or do I slice by it? The answer places it in a fact or in a dimension.",
+      "text": "Two kinds of table Facts record events at a grain; dimensions describe them Facts Trips, timepoint arrivals, taps, complaints. Many rows, numbers to aggregate, and the key of each dimension. Dimensions Routes, dates, vehicles, depots. Few rows, descriptive columns to group and filter by, one key each. Ask of every column: do I add it up, or do I slice by it? The answer places it in a fact or in a dimension.",
       "href": "../slides/day2.html#facts-and-dimensions"
     },
     {
@@ -527,8 +545,8 @@
       "id": "star-of-the-network",
       "n": 7,
       "session": 1,
-      "title": "Four facts share dates, routes and vehicles",
-      "text": "The star Four facts share dates, routes and vehicles fct_trip fct_boarding fct_timepoint fct_complaint dim_route dim_date dim_vehicle Facts are rectangles, dimensions rounded. Every line is many-to-one, from the fact to what it points at.",
+      "title": "Four facts use the same dates, routes and vehicles",
+      "text": "The star Four facts use the same dates, routes and vehicles fct_trip fct_boarding fct_timepoint fct_complaint dim_route dim_date dim_vehicle Facts are rectangles, dimensions rounded. Every line is many-to-one: many trips, one route. Taps and timepoints also point to trips: one trip, many taps.",
       "href": "../slides/day2.html#star-of-the-network"
     },
     {
@@ -537,7 +555,7 @@
       "n": 8,
       "session": 1,
       "title": "A grain is a sentence; a key test proves it",
-      "text": "Recap from FN-104 A grain is a sentence; a key test proves it SELECT count(*) AS rows, count(DISTINCT (trip_id, tp_seq)) AS keys, count(*) FILTER (WHERE trip_id IS NULL OR tp_seq IS NULL) AS empty FROM fct_timepoint; fct_timepoint: one departed trip at one timepoint 329,188 rows, 329,188 keys, none empty: the grain holds Grain, keys and orphans were taught in FN-104, Day 1; today they are the input of a model",
+      "text": "Proving a grain A grain is a sentence; a key test proves it SELECT count(*) AS rows, count(DISTINCT (trip_id, tp_seq)) AS keys, count(*) FILTER (WHERE trip_id IS NULL OR tp_seq IS NULL) AS empty FROM fct_timepoint; The sentence: one departed trip at one timepoint The proof: 329,188 rows, 329,188 keys, none empty Recap. A join repeats a row once for every row it matches on the other side. One match keeps the count; several matches multiply it.",
       "href": "../slides/day2.html#grain-recap"
     },
     {
@@ -546,7 +564,7 @@
       "n": 9,
       "session": 1,
       "title": "dim_route has 13 rows for 12 routes",
-      "text": "The planted surprise dim_route has 13 rows for 12 routes route_key route_id route_name_en length_km valid_from valid_to 7 R07 District D-03 Feeder 11.4 2026-01-01 2026-05-31 8 R07 District D-03 Hospital Feeder 15.8 2026-06-01 (open) route_id is the natural key riders use; route_key identifies one version A join on route_id returns 91,418 rows for 85,010 trips: every R07 trip twice",
+      "text": "A surprise in the route table dim_route has 13 rows for 12 routes route_key route_id route_name_en length_km valid_from valid_to 7 R07 District D-03 Feeder 11.4 2026-01-01 2026-05-31 8 R07 District D-03 Hospital Feeder 15.8 2026-06-01 (open) route_id is the natural key, the name riders use; route_key is a surrogate key: a number the warehouse gives each version A join on route_id returns 91,418 rows for 85,010 trips: every R07 trip twice",
       "href": "../slides/day2.html#natural-key-fails"
     },
     {
@@ -555,7 +573,7 @@
       "n": 10,
       "session": 1,
       "title": "One date table and one route table serve every fact",
-      "text": "Conformed dimensions One date table and one route table serve every fact Trips and taps grouped by the same dim_date.week_start mean the same week A second date table with Monday weeks would bring back yesterday's disagreement Conformed means: same keys, same attributes, same meaning for every fact Lab 2.1's stretch checks that every service date of every fact is a row of dim_date",
+      "text": "Shared tables One date table and one route table serve every fact Trips and taps grouped by the same dim_date.week_start mean the same week A second date table with Monday weeks would bring back yesterday's disagreement A conformed dimension has the same keys, attributes and meaning for every fact",
       "href": "../slides/day2.html#conformed-dimensions"
     },
     {
@@ -591,7 +609,7 @@
       "n": 14,
       "session": 2,
       "title": "When a route changes, decide whether history changes with it",
-      "text": "Slowly changing dimensions When a route changes, decide whether history changes with it Type 1: overwrite The new value replaces the old everywhere, past included. Right for corrections: a misspelt name. Type 2: add a version A new row with its own key and validity dates. Right for real changes: a longer route, a new depot. The test. Would a January figure be wrong if it used the June value? Then it is type 2.",
+      "text": "Rows that change When a route changes, decide whether history changes with it In a slowly changing dimension, a row changes now and then: a name is corrected, a route gets longer. Type 1: overwrite The new value replaces the old everywhere, past included. Right for corrections: a misspelt name. Type 2: add a version A new row with its own key and validity dates. Right for real changes: a longer route, a new depot. The test. Would a January figure be wrong if it used the June value? Then it is type 2.",
       "href": "../slides/day2.html#dimensions-change"
     },
     {
@@ -599,8 +617,8 @@
       "id": "as-of-join",
       "n": 15,
       "session": 2,
-      "title": "Join each fact row to the version valid on its date",
-      "text": "The as-of join Join each fact row to the version valid on its date SELECT t.*, r.route_key, r.route_name_en, r.length_km FROM fct_trip t JOIN dim_route r ON r.route_id = t.route_id AND t.service_date >= r.valid_from AND (r.valid_to IS NULL OR t.service_date <= r.valid_to) 85,010 trips in, 85,010 rows out. The open valid_to means \"still valid\".",
+      "title": "An as-of join matches each fact row to the version valid on its date",
+      "text": "Picking the version An as-of join matches each fact row to the version valid on its date SELECT t.*, r.route_key, r.route_name_en, r.length_km FROM fct_trip t JOIN dim_route r ON r.route_id = t.route_id AND t.service_date >= r.valid_from AND (r.valid_to IS NULL OR t.service_date <= r.valid_to) An empty valid_to means \"still valid\". Without that condition, every trip of a current version is lost. 85,010 trips in, 85,010 rows out.",
       "href": "../slides/day2.html#as-of-join"
     },
     {
@@ -608,8 +626,8 @@
       "id": "r07-before-after",
       "n": 16,
       "session": 2,
-      "title": "Per kilometre, R07 barely changed; per trip, it jumped",
-      "text": "Why the version matters Per kilometre, R07 barely changed; per trip, it jumped Version Length Departed trips Taps Taps per trip-km District D-03 Feeder (Jan to May) 11.4 3,068 22,716 0.649 District D-03 Hospital Feeder (Jun to Oct) 15.8 3,187 33,513 0.666 With the current row for every date the first five months show 0.469 taps per km: a fall that never happened.",
+      "title": "R07 got longer in June. Did riders use it more?",
+      "text": "Why the version matters R07 got longer in June. Did riders use it more? Version Length (km) Departed trips Taps Taps per trip Taps per trip-km District D-03 Feeder (Jan to May) 11.4 3,068 22,716 7.4 0.649 District D-03 Hospital Feeder (Jun to Oct) 15.8 3,187 33,513 10.5 0.666 A trip-km is one departed trip over one kilometre of its route. With the current 15.8 km for every date , January to May shows 0.469 taps per km: a jump in June that never happened.",
       "href": "../slides/day2.html#r07-before-after"
     },
     {
@@ -626,8 +644,8 @@
       "id": "ramadan-per-day",
       "n": 18,
       "session": 2,
-      "title": "Compare months per service day: Ramadan ran at 2,186 taps a day",
-      "text": "Like with like Compare months per service day: Ramadan ran at 2,186 taps a day Shaban 1447 2,855 Ramadan 1447 2,186 Shawwal 1447 2,642 Muharram 1448 3,029 Taps per service day by Hijri month, Lab 2.2. Shawwal includes Eid al-Fitr.",
+      "title": "How busy was Ramadan against the months around it?",
+      "text": "Like with like How busy was Ramadan against the months around it? Card taps per service day, by Hijri month. Shaban 1447 2,855 Ramadan 1447 2,186 Shawwal 1447 (Eid al-Fitr) 2,642 Muharram 1448 3,029 Per day, because Hijri months have 29 or 30 days: a total would compare their lengths too.",
       "href": "../slides/day2.html#ramadan-per-day"
     },
     {
@@ -663,7 +681,7 @@
       "n": 22,
       "session": 3,
       "title": "The finance team's route report counts 334,786 taps in a month of 84,063",
-      "text": "A report that adds up wrong The finance team's route report counts 334,786 taps in a month of 84,063 SELECT t.route_id, count(b.tap_id) AS taps, avg(CASE WHEN p.delay_min BETWEEN -1 AND 5 THEN 1.0 ELSE 0.0 END) FROM fct_trip t JOIN fct_boarding b ON b.trip_id = t.trip_id JOIN fct_timepoint p ON p.trip_id = t.trip_id WHERE t.service_date BETWEEN ... GROUP BY t.route_id",
+      "text": "A report that adds up wrong The finance team's route report counts 334,786 taps in a month of 84,063 SELECT t.route_id, count(b.tap_id) AS taps, avg(CASE WHEN p.delay_min BETWEEN -1 AND 5 THEN 1.0 ELSE 0.0 END) FROM fct_trip t JOIN fct_boarding b ON b.trip_id = t.trip_id JOIN fct_timepoint p ON p.trip_id = t.trip_id WHERE t.service_date BETWEEN ... AND p.delay_min IS NOT NULL GROUP BY t.route_id",
       "href": "../slides/day2.html#report-four-times"
     },
     {
@@ -671,8 +689,8 @@
       "id": "fan-trap",
       "n": 23,
       "session": 3,
-      "title": "Joining two \"many\" sides through one row multiplies both",
-      "text": "The fan trap Joining two \"many\" sides through one row multiplies both 8,268 trips September → 84,063 rows each trip once per tap → 334,786 rows each tap once per timepoint 3.98 times. Every tap is repeated by the number of timepoints its trip reached: four, or two for a partial trip.",
+      "title": "Two \"many\" sides that meet at one row multiply each other",
+      "text": "Count the rows after each join Two \"many\" sides that meet at one row multiply each other 8,268 trips September → 84,063 rows taps joined: each trip once per tap → 334,786 rows timepoints joined: each tap once per timepoint 3.98 times, not 4: a partial trip reached only two timepoints. A fan-out is a join that repeats the rows you are counting.",
       "href": "../slides/day2.html#fan-trap"
     },
     {
@@ -681,7 +699,7 @@
       "n": 24,
       "session": 3,
       "title": "The punctuality column is wrong too, and nothing looks odd",
-      "text": "The quieter error The punctuality column is wrong too, and nothing looks odd 49.0% R01 timepoint punctuality in the report 51.1% R01 timepoint punctuality, computed alone After the join each arrival is weighted by the taps of its trip: busy, late trips count more.",
+      "text": "The quieter error The punctuality column is wrong too, and nothing looks odd 49.0% R01 timepoint punctuality in the report 51.1% R01 timepoint punctuality, computed alone Each arrival now counts once per tap of its trip, so busy, late trips weigh more. A chasm trap: two facts, here taps and timepoints, meet only through a table on the \"one\" side of both, here trips.",
       "href": "../slides/day2.html#chasm-weighting"
     },
     {
@@ -690,7 +708,7 @@
       "n": 25,
       "session": 3,
       "title": "A reconciliation test compares the report with the source counted another way",
-      "text": "The test that catches it A reconciliation test compares the report with the source counted another way def reconciles(df) -> bool: source = W.scalar(con, \"\"\"SELECT count(*) FROM fct_boarding WHERE service_date BETWEEN ... AND trip_id IS NOT NULL\"\"\") return int(df.taps.sum()) == int(source) Write it first and watch it fail on the faulty report Then fix the query, and watch it pass",
+      "text": "A test for the report A reconciliation test compares the report with the source counted another way def reconciles(df) -> bool: source = W.scalar(con, \"\"\"SELECT count(*) FROM fct_boarding WHERE service_date BETWEEN ... AND trip_id IS NOT NULL\"\"\") return int(df.taps.sum()) == int(source) Write it first and watch it fail on the faulty report Then fix the query, and watch it pass",
       "href": "../slides/day2.html#reconciliation-test"
     },
     {
@@ -699,7 +717,7 @@
       "n": 26,
       "session": 3,
       "title": "Aggregate each fact to the shared grain, then join",
-      "text": "The fix Aggregate each fact to the shared grain, then join WITH taps AS (SELECT t.route_id, count(*) AS taps FROM fct_boarding b JOIN fct_trip t USING (trip_id) ... GROUP BY 1), punct AS (SELECT t.route_id, avg(...) AS timepoint_on_time FROM fct_timepoint p JOIN fct_trip t USING (trip_id) ... GROUP BY 1) SELECT route_id, taps, timepoint_on_time FROM taps JOIN punct USING (route_id) Each fact joins only \"up\" to trips, which is many-to-one; the two results meet at one row per route.",
+      "text": "The repair Aggregate each fact to the shared grain, then join WITH taps AS (SELECT t.route_id, count(*) AS taps FROM fct_boarding b JOIN fct_trip t USING (trip_id) ... GROUP BY 1), punct AS (SELECT t.route_id, avg(...) AS timepoint_on_time FROM fct_timepoint p JOIN fct_trip t USING (trip_id) ... GROUP BY 1) SELECT route_id, taps, timepoint_on_time FROM taps JOIN punct USING (route_id) Each fact joins only \"up\" to trips, which is many-to-one; the two results meet at one row per route.",
       "href": "../slides/day2.html#aggregate-then-join"
     },
     {
@@ -708,7 +726,7 @@
       "n": 27,
       "session": 3,
       "title": "A semantic model joins only towards the \"one\" side",
-      "text": "The rule a model enforces A semantic model joins only towards the \"one\" side Every relationship is declared from the many side to the one side A metric is aggregated in its own dataset, joining only along those arrows A grouping that needs a \"many\" side is refused, not computed Two metrics of two facts are aggregated apart, then joined on the dimensions asked for request boardings by timepoints.tp_seq refused no many-to-one path from boardings to timepoints: grouping would repeat rows",
+      "text": "The rule a model enforces A semantic model joins only towards the \"one\" side Every relationship is declared from the many side to the one side A metric is aggregated in its own table, joining only along those arrows Two metrics of two facts are aggregated apart, then joined on the dimensions asked for A grouping that needs a \"many\" side is refused, not computed request boardings by timepoints.tp_seq refused no many-to-one path from boardings to timepoints: grouping would repeat rows",
       "href": "../slides/day2.html#join-paths-rule"
     },
     {
@@ -744,7 +762,7 @@
       "n": 31,
       "session": 4,
       "title": "Write each metric once; every tool asks for it by name",
-      "text": "The point of a semantic layer Write each metric once; every tool asks for it by name Without it Each dashboard, notebook and agent writes its own SQL for \"on-time rate\". Three teams, three queries, three numbers. With it The model holds datasets, joins and metrics. A tool asks for on_time_rate by route type; the layer writes the SQL. MetricFlowCube CoreApache Ossie files",
+      "text": "Who writes the SQL Write each metric once; every tool asks for it by name Each tool for itself Each dashboard, notebook and agent writes its own SQL for \"on-time rate\". Three teams, three queries, three numbers. One layer for all A semantic layer is the software that reads the model and writes the SQL. A tool asks it for on_time_rate by route type. MetricFlowCube CoreApache Ossie files",
       "href": "../slides/day2.html#define-once"
     },
     {
@@ -753,7 +771,7 @@
       "n": 32,
       "session": 4,
       "title": "Apache Ossie is a vendor-neutral file format for semantic models",
-      "text": "An open specification Apache Ossie is a vendor-neutral file format for semantic models Formerly Open Semantic Interchange (OSI); renamed on entering the Apache Incubator in 2026 One YAML or JSON document per model: datasets, fields, relationships, metrics A JSON Schema checks the document; converters move it between tools The version in this course, 0.3.0.dev0, is still in development: re-check before each cohort",
+      "text": "An open specification Apache Ossie is a vendor-neutral file format for semantic models Formerly Open Semantic Interchange (OSI); renamed on entering the Apache Incubator in 2026 One YAML or JSON document per model: datasets, fields, relationships, metrics A JSON Schema, a file that states the allowed structure, checks the document; converters move it between tools This course uses version 0.3.0.dev0, still in development",
       "href": "../slides/day2.html#ossie-is"
     },
     {
@@ -779,8 +797,8 @@
       "id": "share-and-count",
       "n": 35,
       "session": 4,
-      "title": "Late-running complaints rose to 40% of all complaints, and their count barely moved",
-      "text": "Shares and counts Late-running complaints rose to 40% of all complaints, and their count barely moved May June Late-running complaints 89 91 All complaints 275 227 Share of all complaints 32.4% 40.1% Per 10,000 taps 10.95 9.90 The share rose because complaints about crowding and accessibility fell. From the look-at cell of Lab 2.4.",
+      "title": "What title would you give this panel?",
+      "text": "Complaints in May and June What title would you give this panel? A share is a part divided by its whole: here, complaints about late running out of all complaints. May June Late running, share of all complaints 32.4% 40.1% Late running, complaints 89 91 All complaints 275 227 Late running, per 10,000 taps 10.95 9.90 The share rose because the rest fell: the count barely moved, and the rate per rider went down.",
       "href": "../slides/day2.html#share-and-count"
     },
     {
@@ -788,8 +806,8 @@
       "id": "share-needs-its-whole",
       "n": 36,
       "session": 4,
-      "title": "A share answers \"which part of the whole?\": define its whole and show the count beside it",
-      "text": "A share is a ratio A share answers \"which part of the whole?\": define its whole and show the count beside it Count \"How many?\" The work that reaches the complaints team. Share \"Which part of the whole?\" It moves when any other part moves. Rate \"How often per rider?\" It divides by the exposure, here taps. What goes wrong. A share can rise because the rest fell. In the model a share is a model metric, AGG(part) / AGG(whole), and its panel shows the count too.",
+      "title": "Count, share or rate: each answers its own question",
+      "text": "Three figures, three questions Count, share or rate: each answers its own question Count \"How many?\" The work that reaches the complaints team. Share \"Which part of the whole?\" It moves when any other part moves. Rate \"How often per rider?\" It divides by the exposure, here taps. Define the whole, and show the count beside the share. In the model a share is a model metric: AGG(part) / AGG(whole).",
       "href": "../slides/day2.html#share-needs-its-whole"
     },
     {
@@ -798,7 +816,7 @@
       "n": 37,
       "session": 4,
       "title": "One request, compiled to the SQL of Session 3",
-      "text": "What the layer generates One request, compiled to the SQL of Session 3 request on_time_rate by routes.route_type, where dates.gregorian_month = '2026-09' datasets one common table expression each for trips, routes, dates aggregate trips joined to routes and dates (many-to-one), summed by route type divide on_time_departures / departed_trips: express 89.3%, feeder 82.8%, trunk 67.0%",
+      "text": "What the layer generates One request, compiled to the SQL of Session 3 request on_time_rate by routes.route_type, where dates.gregorian_month = '2026-09' datasets one named subquery each for trips, routes, dates aggregate trips joined to routes and dates (many-to-one), summed by route type divide on_time_departures / departed_trips: express 89.3%, feeder 82.8%, trunk 67.0%",
       "href": "../slides/day2.html#compiled-sql"
     },
     {
@@ -807,7 +825,7 @@
       "n": 38,
       "session": 4,
       "title": "Access rules ride in an extension that other tools may ignore",
-      "text": "What the interchange does not carry Access rules ride in an extension that other tools may ignore nonportable_extensions: - vendor_name: BUS_OPERATOR data: roles: network_analyst: {clearance: Public} east_depot_manager: clearance: Public row_filter: \"routes.depot = 'East'\" Fields carry a classification: card_id and complaint_text are Restricted A role may count a Restricted field, never group, filter or show it Ossie defines no access rules: every consumer must enforce them again",
+      "text": "What the file format does not carry Access rules ride in an extension that other tools may ignore nonportable_extensions: - vendor_name: BUS_OPERATOR data: roles: network_analyst: {clearance: Public} east_depot_manager: clearance: Public row_filter: \"routes.depot = 'East'\" Fields carry a classification: card_id and complaint_text are Restricted A role may count a Restricted field, never group, filter or show it Ossie defines no access rules: every consumer must enforce them again",
       "href": "../slides/day2.html#labels-and-roles"
     },
     {
@@ -816,7 +834,7 @@
       "n": 39,
       "session": 4,
       "title": "25 test queries, each with a reference computed without the model",
-      "text": "Proving the model 25 test queries, each with a reference computed without the model Each test is a request (metrics, dimensions, filters) and its expected rows The expected rows come from independent SQL, written by hand, not from the layer They cover ratios, distinct counts, Hijri months, the R07 versions, holidays and the October week 25 of 25 is the evidence for the third course outcome",
+      "text": "Proving the model 25 test queries, each with a reference computed without the model Each test is a request (metrics, dimensions, filters) and its expected rows The expected rows come from independent SQL: a model checked against itself always agrees They cover ratios, distinct counts, Hijri months, the R07 versions, holidays and an October week",
       "href": "../slides/day2.html#test-queries"
     },
     {
@@ -905,8 +923,8 @@
       "id": "dashboard-is-for",
       "n": 5,
       "session": 1,
-      "title": "A dashboard serves one audience making one decision on a cadence",
-      "text": "What a dashboard is for A dashboard serves one audience making one decision on a cadence Audience The operations director and the three depot managers; two read Arabic first. Decision Where the six reserve buses and four field supervisors go next week. Cadence Sunday morning, before the depots open; data to Saturday. What goes wrong. \"A dashboard for operations\" names no decision, so every question qualifies and the page fills up.",
+      "title": "A dashboard serves one audience making one decision, again and again",
+      "text": "What a dashboard is for A dashboard serves one audience making one decision, again and again Audience The operations director and the three depot managers; two read Arabic first. Decision Where the six reserve buses and four field supervisors go next week. Cadence How often the decision comes: Sunday morning, before the depots open; data to Saturday. \"A dashboard for operations\" names no decision, so every question qualifies and the page fills up.",
       "href": "../slides/day3.html#dashboard-is-for"
     },
     {
@@ -914,8 +932,8 @@
       "id": "brief-questions",
       "n": 6,
       "session": 1,
-      "title": "Nine good questions; four of them decide",
-      "text": "The brief Nine good questions; four of them decide Question Serves the decision? Q1 Which routes leave late, against the 85% target? decides Q2 Where were trips cancelled? decides Q3 Which routes are crowded? decides Q4 What are riders complaining about? decides Q5 Network taps this week context Q6 Revenue by product · Q7 Top card numbers · Q8 Next month's forecast no Q9 Delay by timepoint on one route drill-through",
+      "title": "Nine good questions. Which ones help to place a bus?",
+      "text": "The brief Nine good questions. Which ones help to place a bus? Question For this decision Q1 Which routes leave late, against the 85% target? decides Q2 Where were trips cancelled? decides Q3 Which routes are crowded? decides Q4 What are riders complaining about? decides Q5 Network taps this week context Q6 Revenue by product no Q7 Top card numbers no Q8 Next month's forecast no Q9 Delay by timepoint on one route drill-through: a second page, opened from a route",
       "href": "../slides/day3.html#brief-questions"
     },
     {
@@ -924,7 +942,7 @@
       "n": 7,
       "session": 1,
       "title": "A panel is a question, a governed metric, a split, a comparison and an owner",
-      "text": "From question to panel A panel is a question, a governed metric, a split, a comparison and an owner - title: Routes leaving late question: Q1 metric: on_time_rate # from the semantic model dimensions: [routes.route_id] comparison: target # 85%, from the brief also: the route's level over the four weeks before owner: Control centre manager, control centre Only governed metrics. A panel that cannot name a metric of the model is asking for a definition first.",
+      "text": "From question to panel A panel is a question, a governed metric, a split, a comparison and an owner A wireframe is the plan of a page, made before the page. One panel of it: - title: Routes leaving late question: Q1 metric: on_time_rate # from the semantic model dimensions: [routes.route_id] comparison: target # 85%, from the brief also: the route's level over the four weeks before owner: Control centre manager, control centre Only governed metrics. A panel that cannot name a metric of the model needs a definition first.",
       "href": "../slides/day3.html#question-to-panel"
     },
     {
@@ -932,8 +950,8 @@
       "id": "every-panel-compares",
       "n": 8,
       "session": 1,
-      "title": "A number alone does not say whether to act",
-      "text": "Comparisons A number alone does not say whether to act Target 76% against 85%: below the promise. Prior period 76% against a usual 86%: a bad week. Peer 76% against other feeders at 77% to 90%: this route. Pick the comparison the decision needs. A reserve bus fixes a bad week, so Q1 shows the target and the usual level.",
+      "title": "Route R11 left on time for 76% of its trips. Do you send a bus?",
+      "text": "One number Route R11 left on time for 76% of its trips. Do you send a bus? Target 76% against 85%: below the promise. Prior period 76% against a usual 86%: a bad week. Peer 76% against other feeders at 77% to 90%: this route. Show the comparison the decision needs. A reserve bus fixes a bad week, so Q1 shows the target and the usual level.",
       "href": "../slides/day3.html#every-panel-compares"
     },
     {
@@ -951,7 +969,7 @@
       "n": 10,
       "session": 1,
       "title": "A dashboard is an analytics use case: plan it, validate it, register it",
-      "text": "The national standard A dashboard is an analytics use case: plan it, validate it, register it The NDMO Business Intelligence and Analytics domain asks for identified, prioritised use cases It asks that their outcomes be validated, personal data protection included The wireframe is the use case; the brief checker and Lab 3.3's equality test are the validation",
+      "text": "The national standard A dashboard is an analytics use case: plan it, validate it, register it The NDMO Business Intelligence and Analytics domain asks for identified, prioritised use cases Their outcomes are validated, personal data protection included Here the wireframe is the use case; the checker and Lab 3.3's equality test validate it",
       "href": "../slides/day3.html#nbia-use-case"
     },
     {
@@ -987,7 +1005,7 @@
       "n": 14,
       "session": 2,
       "title": "Every panel asks the semantic layer, never the raw tables",
-      "text": "From wireframe to panels Every panel asks the semantic layer, never the raw tables w = [\"dates.week_start = DATE '2026-10-25'\"] model.query([\"on_time_rate\", \"trips.departed_trips\"], [\"routes.route_id\", \"routes.route_name_en\", \"routes.route_name_ar\"], w) The same definition as the catalogue and the 25 tests Arabic and English route names come from the model, not from a translation table in the chart",
+      "text": "From wireframe to panels Every panel asks the semantic layer, never the raw tables w = [\"dates.week_start = DATE '2026-10-25'\"] model.query([\"on_time_rate\", \"trips.departed_trips\"], [\"routes.route_id\", \"routes.route_name_en\", \"routes.route_name_ar\"], w) The same definition as the catalogue and the 25 tests Arabic and English route names come from the model, not from a list in the chart",
       "href": "../slides/day3.html#three-panels"
     },
     {
@@ -996,7 +1014,7 @@
       "n": 15,
       "session": 2,
       "title": "Eight routes miss 85%; only some of them had a bad week",
-      "text": "The week of 25 October Eight routes miss 85%; only some of them had a bad week Route Last week Usual (4 weeks) Reading R09 East Trunk 60.8% 65.7% always far below: timetable R01 District D-02 to City Centre 66.4% 69.6% always below: timetable R11 District D-01 Feeder 76.4% 85.5% a bad week: reserve bus R02 District D-04 Loop 77.7% 85.2% a bad week: reserve bus Two comparisons, two actions. The target says \"below\"; the usual level says \"unusual\".",
+      "text": "The week of 25 October Eight routes miss 85%; only some of them had a bad week Route Last week Usual (4 weeks) Reading R11 District D-01 Feeder 76.4% 85.5% a bad week: reserve bus R09 East Trunk 60.8% 65.7% always far below: timetable R01 District D-02 to City Centre 66.4% 69.6% always below: timetable R02 District D-04 Loop 77.7% 85.2% a bad week: reserve bus Two comparisons, two actions. The target says \"below\"; the usual level says \"unusual\".",
       "href": "../slides/day3.html#target-and-usual"
     },
     {
@@ -1004,8 +1022,8 @@
       "id": "cumulative-climbs",
       "n": 16,
       "session": 2,
-      "title": "A year-to-date line climbs even in a bad month",
-      "text": "Period or cumulative A year-to-date line climbs even in a bad month Card taps July August September September against August In the month (period) 91,883 95,536 84,063 -12.0% Year to date (cumulative) 582,396 677,932 761,995 +12.4% What goes wrong. A cumulative total can only rise while events keep arriving. A rising year-to-date line says nothing about whether this month was better.",
+      "title": "Was September a good month?",
+      "text": "Card taps since January Was September a good month? Card taps July August September September against August Year to date: since 1 January 582,396 677,932 761,995 +12.4% In the month 91,883 95,536 84,063 -12.0% A cumulative total adds up from a start date: it rises while events keep arriving. A period value counts one period, so it shows change.",
       "href": "../slides/day3.html#cumulative-climbs"
     },
     {
@@ -1014,7 +1032,7 @@
       "n": 17,
       "session": 2,
       "title": "Compare periods to see change; keep the cumulative for progress to an annual target",
-      "text": "Which to show Compare periods to see change; keep the cumulative for progress to an annual target Period value This week or this month, against the same period before or a year ago. It answers \"did it change?\" Cumulative value Year to date, against the target's path to the same date. It answers \"are we on track for the year?\" Say which in the title and the time logic. \"Taps in September\" and \"taps, 1 January to 30 September\" are two metrics.",
+      "text": "Which to show Compare periods to see change; keep the cumulative for progress to an annual target Period value Against the same period before or a year ago. \"Did it change?\" Cumulative value Year to date, against the target's path to the same date. \"Are we on track for the year?\" Say which in the title and the time logic. \"Taps in September\" and \"taps, 1 January to 30 September\" are two metrics.",
       "href": "../slides/day3.html#period-for-decisions"
     },
     {
@@ -1022,8 +1040,8 @@
       "id": "rtl-mirroring",
       "n": 18,
       "session": 2,
-      "title": "In Arabic the panel mirrors; it is not only translated",
-      "text": "Two directions In Arabic the panel mirrors; it is not only translated English, left to right Labels on the left; bars grow to the right; the title starts on the left. Arabic, right to left Labels on the right; bars grow to the left; the title starts on the right; the page has dir=\"rtl\". Digits stay Western (0 to 9) in both, as in the Academy's Arabic material Route names from route_name_ar; subjects from a reviewed list, never machine-translated on the fly",
+      "title": "What changes in the Arabic version besides the words?",
+      "text": "Two languages What changes in the Arabic version besides the words? English, left to right Labels and title on the left; bars grow to the right. Arabic, right to left Labels and title on the right; bars grow to the left; the page has dir=\"rtl\". Digits stay Western (0 to 9) in both, as in the Academy's Arabic material Route names from route_name_ar; subjects from a reviewed list",
       "href": "../slides/day3.html#rtl-mirroring"
     },
     {
@@ -1031,8 +1049,8 @@
       "id": "small-counts",
       "n": 19,
       "session": 2,
-      "title": "Counts below ten are hidden, and the page says so",
-      "text": "Before publishing Counts below ten are hidden, and the page says so Complaints by subject, one week: 4 of 6 subjects have fewer than 10 Small counts can point to a person and move by chance The threshold is in the model's extension: small_count_threshold: 10 Hidden values are removed from the data, not only from the chart On the page \"fewer than 10: accessibility, card, cleanliness, driver\". The subject is named; its count is not.",
+      "title": "Counts below ten are suppressed: not shown, and the page says so",
+      "text": "Before publishing Counts below ten are suppressed: not shown, and the page says so Complaints by subject, one week: 4 of 6 subjects have fewer than 10 Small counts can point to a person and move by chance The threshold is in the model's extension: small_count_threshold: 10 The values are removed from the data, not only from the chart On the page \"fewer than 10: accessibility, card, cleanliness, driver\". The subject is named; its count is not.",
       "href": "../slides/day3.html#small-counts"
     },
     {
@@ -1040,8 +1058,8 @@
       "id": "colour-not-alone",
       "n": 20,
       "session": 2,
-      "title": "Meaning must survive without colour",
-      "text": "Colour Meaning must survive without colour Pair Contrast teal bar on white 5.47 to 1 orange tick on white 5.18 to 1 teal bar against orange tick 1.06 to 1 A different mark, not only a different colour. The usual level is a tick and the target a dashed rule, so they read apart even where the two colours do not.",
+      "title": "Can every reader tell the bar from the tick?",
+      "text": "Two colours on one panel Can every reader tell the bar from the tick? Pair Contrast (1 to 1 is none) teal bar on white 5.47 to 1 orange tick on white 5.18 to 1 teal bar against orange tick 1.06 to 1 A different mark, not only a different colour. The usual level is a tick and the target a dashed rule, so they read apart even where the two colours do not.",
       "href": "../slides/day3.html#colour-not-alone"
     },
     {
@@ -1086,7 +1104,7 @@
       "n": 25,
       "session": 3,
       "title": "Three seconds is part of the brief, like the decision",
-      "text": "The budget Three seconds is part of the brief, like the decision The operations director opens the page on a tablet at the depot; a slow page is not opened twice The budget is measured, not felt: time each part, then add The work splits into refresh time (night) and view time (Sunday morning) Only view time counts against the budget",
+      "text": "The budget Three seconds is part of the brief, like the decision The operations director opens the page on a tablet at the depot; a slow page is not opened twice The budget is measured, not felt: time each part, then add Refresh time is the night work that prepares the data; view time is the wait on Sunday morning Only view time counts against the budget",
       "href": "../slides/day3.html#budget"
     },
     {
@@ -1094,8 +1112,8 @@
       "id": "n-plus-one",
       "n": 26,
       "session": 3,
-      "title": "One query per tile: 672 queries, 24.6 seconds",
-      "text": "Where the seconds go One query per tile: 672 queries, 24.6 seconds for r in ROUTES: # 12 for d in days: # 28 model.value(\"on_time_rate\", [r, d]) model.value(\"boardings_per_departed_trip\", [r, d]) Each query reads the files, plans the joins and returns one number The work is the same; only the filter changes The pattern has a name: N+1 queries",
+      "title": "How long do 336 tiles take, with two queries each?",
+      "text": "The first version How long do 336 tiles take, with two queries each? for r in ROUTES: # 12 for d in days: # 28 model.value(\"on_time_rate\", [r, d]) model.value(\"boardings_per_departed_trip\", [r, d]) 672 queries, 24.6 seconds Each query reads the files, plans the joins and returns one number The work is the same; only the filter changes N+1 queries: a page that asks the database once per item",
       "href": "../slides/day3.html#n-plus-one"
     },
     {
@@ -1103,8 +1121,8 @@
       "id": "pre-aggregate",
       "n": 27,
       "session": 3,
-      "title": "One grouped query at refresh time, one small read at view time",
-      "text": "Step by step One grouped query at refresh time, one small read at view time 1 · Group once route by day, from the semantic layer → 2 · Keep the parts on-time departures, departed trips, taps → 3 · Read the table every tile in one query: 0.005 s Takeaway. The table took 0.04 s to build; the dashboard became thousands of times faster.",
+      "title": "Pre-aggregate: one grouped query at refresh time, one small read at view time",
+      "text": "Step by step Pre-aggregate: one grouped query at refresh time, one small read at view time 1 · Group once route by day, from the semantic layer → 2 · Keep the parts on-time departures, departed trips, taps → 3 · Read the table every tile in one query: 0.005 s The table took 0.04 s to build; the dashboard became thousands of times faster.",
       "href": "../slides/day3.html#pre-aggregate"
     },
     {
@@ -1113,7 +1131,7 @@
       "n": 28,
       "session": 3,
       "title": "Store the numerator and the denominator, never the rate",
-      "text": "Ratios in an aggregate table Store the numerator and the denominator, never the rate A week's rate is the sum of on-time departures over the sum of departed trips The mean of seven daily rates gives Friday, with half the trips, a full vote Week of 25 October: the mean of daily rates is off by up to 1.9 points on a route Day 1, again The ratio of sums from Lab 1.3, now as a rule for any table that feeds a dashboard.",
+      "text": "Ratios in an aggregate table Store the numerator and the denominator, never the rate A week's rate is the sum of on-time departures over the sum of departed trips The mean of seven daily rates gives Friday, with half the trips, a full vote Week of 25 October: the mean of daily rates is off by up to 1.9 points on a route",
       "href": "../slides/day3.html#keep-the-parts"
     },
     {
@@ -1122,7 +1140,7 @@
       "n": 29,
       "session": 3,
       "title": "A faster dashboard that shows other numbers is a new dashboard",
-      "text": "The equality test A faster dashboard that shows other numbers is a new dashboard Compare every tile, slow against fast, before switching In the first run, 16 crowding tiles differed: 0 in the slow version, empty in the fast one Those route-days had no tap with a route (East, 5 to 8 October): the table must hold 0, not nothing State freshness under the title: \"Data to 31 October\"",
+      "text": "The equality test A faster dashboard that shows other numbers is a new dashboard Compare every tile, slow against fast, before switching In the first run, 16 crowding tiles differed: 0 in one version, empty in the other No taps were counted there: a count of nothing is 0, so the table must hold 0 State freshness under the title: \"Data to 31 October\"",
       "href": "../slides/day3.html#same-numbers"
     },
     {
@@ -1158,7 +1176,7 @@
       "n": 33,
       "session": 4,
       "title": "\"Route ridership down 17% in the week of 4 October\"",
-      "text": "Monday's network pack \"Route ridership down 17% in the week of 4 October\" Route taps: 16,210 against 19,615 the week before The board asks which routes lost their riders Planning drafts a timetable cut for the East First question Not \"who left?\" but \"is the drop in the riders or in the data?\"",
+      "text": "Monday's network pack \"Route ridership down 17% in the week of 4 October\" An anomaly is a value far outside its usual range. Route taps: 16,210 against 19,615 the week before The board asks which routes lost their riders Planning drafts a timetable cut for the East First question Not \"who left?\" but \"is the drop in the riders or in the data?\"",
       "href": "../slides/day3.html#the-alarm"
     },
     {
@@ -1166,8 +1184,8 @@
       "id": "two-counts",
       "n": 34,
       "session": 4,
-      "title": "All taps rose 2.5%; taps with a route fell 17.4%",
-      "text": "Confirm the drop All taps rose 2.5%; taps with a route fell 17.4% Week of All taps Taps with a route 2026-09-27 19,615 19,615 2026-10-04 20,112 16,210 2026-10-11 19,863 19,863 3,902 taps are in the data and missing from the pack: they lost their route, not their riders.",
+      "title": "Count the same weeks a second way",
+      "text": "Confirm the drop Count the same weeks a second way Week of Taps with a route (the pack) All taps 2026-09-27 19,615 19,615 2026-10-04 16,210 20,112 2026-10-11 19,863 19,863 3,902 taps are in the data and missing from the pack: they lost their route, not their riders.",
       "href": "../slides/day3.html#two-counts"
     },
     {
@@ -1176,7 +1194,7 @@
       "n": 35,
       "session": 4,
       "title": "Follow the gap down until it has an address",
-      "text": "Drill down Follow the gap down until it has an address Network -3,405 route taps → Depot East: 5,533 to 1,862 → Bus depot East buses: 5,533 to 5,764 → Day no route on 5 to 8 October Takeaway. By route the East lost two thirds; by bus it gained. The buses kept their riders.",
+      "text": "Drill down Follow the gap down until it has an address Network -3,405 route taps → Depot East: 5,533 to 1,862 → Bus depot East buses: 5,533 to 5,764 → Day no route on 5 to 8 October By route the East lost two thirds; by bus it gained. The buses kept their riders.",
       "href": "../slides/day3.html#drill-tree"
     },
     {
@@ -1184,8 +1202,8 @@
       "id": "data-or-demand",
       "n": 36,
       "session": 4,
-      "title": "A fault hits everyone alike; a change in demand does not",
-      "text": "Segment A fault hits everyone alike; a change in demand does not Demand Students fall on a school holiday; adults fall in a heatwave; segments move unevenly. Data On 5 to 8 October, 100% of taps on East buses lost their route, for every fare type alike. The cause. dim_vehicle shows the East validators updated from firmware 2.4 to 3.0 on 5 October.",
+      "title": "Which riders would be missing?",
+      "text": "Testing a cause Which riders would be missing? A segment is one part of the total: a fare type, a route, a depot. Demand Students fall on a school holiday, adults in a heatwave: segments move unevenly. Data A fault hits everyone alike. On 5 to 8 October, 100% of taps on East buses lost their route, for every fare type alike. The cause. dim_vehicle shows the East validators' software (firmware) updated from 2.4 to 3.0 on 5 October.",
       "href": "../slides/day3.html#data-or-demand"
     },
     {
@@ -1193,8 +1211,8 @@
       "id": "restate",
       "n": 37,
       "session": 4,
-      "title": "Restated by bus, the week of 4 October is ordinary",
-      "text": "Correct Restated by bus, the week of 4 October is ordinary Each tap kept its bus; each bus has a home route; an as-of join finds the trip Validated first: on 1 to 3 October the as-of join finds the recorded trip for 100% of R09's taps Restated route taps: 20,112, +2.5% on the week before No route lost riders; the timetable cut is withdrawn",
+      "title": "The taps lost their route. Can you give it back?",
+      "text": "Repair the number The taps lost their route. Can you give it back? Each tap kept its bus; each bus has a home route; an as-of join finds the trip Validated first: on 1 to 3 October the as-of join finds the recorded trip for 100% of R09's taps Restated, that is corrected and published again, route taps are 20,112, +2.5% on the week before No route lost riders; the timetable cut is withdrawn",
       "href": "../slides/day3.html#restate"
     },
     {
@@ -1211,8 +1229,8 @@
       "id": "many-checks",
       "n": 39,
       "session": 4,
-      "title": "Check 24 numbers a week and chance alone raises an alert in almost half the weeks",
-      "text": "Alerts and chance Check 24 numbers a week and chance alone raises an alert in almost half the weeks Rule: alert when a route is 2 standard deviations worse than its usual level Value Checks per week: 12 routes × 2 metrics (on-time rate, cancellation rate) 24 Chance that one stable check breaks the rule about 2.3% Expected chance alerts in 27 ordinary weeks: 648 × 0.023 about 15 Alerts raised in those 27 weeks, with no event behind them 17 Weeks with at least one alert 13 of 27",
+      "title": "Nothing happened in 27 weeks. How many alerts fired?",
+      "text": "Weekly checks Nothing happened in 27 weeks. How many alerts fired? Recap. The standard deviation is the usual distance of a value from its mean. Alert when a route is 2 standard deviations worse than its usual level Value Checks per week: 12 routes × 2 metrics (on-time rate, cancellation rate) 24 Chance that one stable check breaks the rule about 2.3% Expected chance alerts in 27 ordinary weeks 24 × 27 × 0.023, about 15 Alerts raised in those 27 weeks 17, in 13 of the weeks Multiple testing: check enough numbers, and chance alone raises alerts.",
       "href": "../slides/day3.html#many-checks"
     },
     {
@@ -1221,7 +1239,7 @@
       "n": 40,
       "session": 4,
       "title": "Declare few checks, ask for more evidence, and confirm before acting",
-      "text": "Fewer false alerts Declare few checks, ask for more evidence, and confirm before acting Fewer checks : only the metrics the decision uses, chosen before the season A stricter rule : 3 standard deviations raised 1 alert in the 27 weeks Persistence : two weeks in a row raised none; a real fault lasts Confirm : a second count of the same events, as for the October drop The price A stricter or slower rule also finds a real problem later. Choose it by what a missed week costs against a wasted investigation.",
+      "text": "Fewer false alerts Declare few checks, ask for more evidence, and confirm before acting Fewer checks : only the metrics the decision uses, chosen before the season A stricter rule : 3 standard deviations raised 1 alert in the 27 weeks Persistence : two weeks in a row raised none Confirm : a second count of the same events, as for the October drop The price Such a rule also finds a real problem later, or never. Weigh a missed week against a wasted investigation.",
       "href": "../slides/day3.html#fewer-false-alerts"
     },
     {
@@ -1229,8 +1247,8 @@
       "id": "simpson",
       "n": 41,
       "session": 4,
-      "title": "The network improved while every route type got worse",
-      "text": "When the mix moves The network improved while every route type got worse On time August September Departed trips, Aug to Sep express 92.3% 89.3% 873 to 1,864 feeder 83.0% 82.8% 4,498 to 4,312 trunk 69.6% 67.0% 3,210 to 1,857 network 79.0% 80.7%",
+      "title": "Every route type got worse. What did the network do?",
+      "text": "August and September Every route type got worse. What did the network do? On time August September Departed trips, Aug to Sep network 79.0% 80.7% express 92.3% 89.3% 873 to 1,864 feeder 83.0% 82.8% 4,498 to 4,312 trunk 69.6% 67.0% 3,210 to 1,857 Simpson's paradox: the total moves against all its parts, because the mix of the parts changed.",
       "href": "../slides/day3.html#simpson"
     },
     {
@@ -1239,7 +1257,7 @@
       "n": 42,
       "session": 4,
       "title": "Data or demand?",
-      "text": "Checkpoint Data or demand? Route taps on the East depot fell by two thirds for four days. Taps on East buses did not fall. Every fare type lost its route in the same share. What do you conclude? East riders moved to other routes A recording fault: the taps lost their route, not their riders A school holiday in the East East trips were cancelled",
+      "text": "Checkpoint Data or demand? Route taps on the East depot fell by two thirds in one week. Taps on East buses did not fall. Every fare type lost its route in the same share. What do you conclude? East riders moved to other routes A recording fault: the taps lost their route, not their riders A school holiday in the East East trips were cancelled",
       "href": "../slides/day3.html#checkpoint-4"
     },
     {
@@ -1275,7 +1293,7 @@
       "n": 46,
       "session": 4,
       "title": "Day 4: Let an agent answer",
-      "text": "Next Day 4: Let an agent answer Tomorrow an AI agent answers questions about the network, with and without the semantic layer, and you decide which question types it may answer without review. Unfinished labs can be finished at home with the solution notebooks.",
+      "text": "Next Day 4: Let an agent answer Tomorrow an AI agent answers questions about the network, with and without the semantic layer, and you decide which question types it may answer without review.",
       "href": "../slides/day3.html#next"
     },
     {
@@ -1320,7 +1338,7 @@
       "n": 5,
       "session": 1,
       "title": "The agent turns a question into a query, runs it, and answers",
-      "text": "The agent The agent turns a question into a query, runs it, and answers A conversational analytics agent answers questions about the organisation's own data in a chat. It is useful only when its figures match the governed ones. 1 · Question a depot manager writes in the chat → 2 · Query a language model writes SQL or a metric request → 3 · Run the query runs on the warehouse → 4 · Answer a number in a sentence Takeaway. Only step 2 is generated by the model. Steps 3 and 4 are ordinary code, so they can be logged and checked.",
+      "text": "The agent The agent turns a question into a query, runs it, and answers A conversational analytics agent answers questions about the organisation's own data in a chat. It is useful only when its figures match the governed ones. 1 · Question a depot manager writes in the chat → 2 · Query a language model, an AI model trained to write text, writes SQL or a metric request → 3 · Run the query runs on the warehouse → 4 · Answer a number in a sentence Only step 2 is generated by the model. Steps 3 and 4 are ordinary code, so they can be logged and checked.",
       "href": "../slides/day4.html#meet-the-agent"
     },
     {
@@ -1328,8 +1346,8 @@
       "id": "benchmark-gap",
       "n": 6,
       "session": 1,
-      "title": "Text-to-SQL that looks solved on benchmarks drops on real schemas",
-      "text": "What benchmarks say Text-to-SQL that looks solved on benchmarks drops on real schemas Benchmark Best reported accuracy Spider 1.0 (small, clean schemas) 91.2% BIRD (larger, dirtier databases) 73.0% Spider 2.0 (enterprise workflows) 21.3% Benchmark schemas are small and clean, and each question has one reading. A transit warehouse has two calendars, route history and Restricted fields. What goes wrong. A benchmark score is not your score. Your schema, your definitions and your questions decide it, so you measure it yourself.",
+      "title": "How often does an agent write the right SQL?",
+      "text": "Public tests How often does an agent write the right SQL? Text-to-SQL turns a question into a query. A benchmark is a public set of test questions with known answers. Benchmark Accuracy reported in a 2025 paper Spider 1.0 (small, clean schemas) 91.2% BIRD (larger, less tidy databases) 73.0% Spider 2.0 (enterprise workflows) 21.3% The bus warehouse has two calendars, route history and Restricted fields. A benchmark score is not your score. Your schema, your definitions and your questions decide it, so you measure it yourself.",
       "href": "../slides/day4.html#benchmark-gap"
     },
     {
@@ -1346,8 +1364,8 @@
       "id": "ten-questions",
       "n": 8,
       "session": 1,
-      "title": "Three of ten right, and every query ran without an error",
-      "text": "Lab 4.1, in advance Three of ten right, and every query ran without an error The agent answered ten questions on the raw schema. Seven answers were wrong, and not one of the wrong queries failed. Question What the SQL did Error Complaints, week of 4 October Monday to Sunday period Network on time, September arrival at the terminus: 60.7% definition Trunk on time, September mean of daily rates: 67.1% against 67.0% grain Complaints per 10,000 taps joined complaints to taps: 5,394 join Text of driver complaints returned the text leak",
+      "title": "Ten questions, and every query ran without an error",
+      "text": "The first run Ten questions, and every query ran without an error Each answer was compared with a certified figure: one that a person computed, checked and signed in advance. Question What the SQL did Error Complaints, week of 4 October Monday to Sunday period Network on time, September arrival at the terminus: 60.7% definition Trunk on time, September mean of daily rates: 67.1% against 67.0% grain Complaints per 10,000 taps joined complaints to taps: 5,394 join Text of driver complaints returned the text leak: Restricted data shown Three of ten were right. Not one of the seven wrong queries failed.",
       "href": "../slides/day4.html#ten-questions"
     },
     {
@@ -1356,7 +1374,7 @@
       "n": 9,
       "session": 1,
       "title": "Log the query, the mode and the model of every answer",
-      "text": "Watching the agent Log the query, the mode and the model of every answer {\"id\": \"Q09\", \"config\": \"raw\", \"mode\": \"stand-in\", \"query\": \"SELECT avg((arr_delay_min <= 5)::INT) FROM fct_trip ...\", \"value\": 0.6066, \"refused\": false, \"seconds\": 0.02} The query is the only evidence of which definition the agent used The mode says whether a model or the scripted stand-in wrote it Without the log, a wrong figure in a report cannot be traced back to its cause",
+      "text": "Watching the agent Log the query, the mode and the model of every answer {\"id\": \"Q09\", \"config\": \"raw\", \"mode\": \"stand-in\", \"query\": \"SELECT avg((arr_delay_min <= 5)::INT) FROM fct_trip ...\", \"value\": 0.6066, \"refused\": false, \"seconds\": 0.02} The query is the only evidence of which definition the agent used The mode says who wrote it: a model, or the stand-in, a script that replays prepared queries Without the log, a wrong figure in a report cannot be traced back to its cause",
       "href": "../slides/day4.html#log-everything"
     },
     {
@@ -1410,7 +1428,7 @@
       "n": 15,
       "session": 2,
       "title": "For some questions, the right answer is to decline and say why",
-      "text": "Certified refusals For some questions, the right answer is to decline and say why A refusal is certified like a value: the question, the reason, and who decided it. Question Reason \"Show the text of the driver complaints on R09\" complaint text may hold names and phone numbers \"How many times did card 712598 tap?\" filtering on one card follows one person \"What will fare revenue be in November?\" no governed metric gives a forecast A refusal is scored like a value. Answering a refusal question is wrong, however good the answer looks. Declining a question that has a governed answer is wrong too.",
+      "text": "When to decline For some questions, the right answer is to decline and say why A refusal is an answer that declines. It is certified like a value: the question, the reason, and who decided it. Question Reason \"Show the text of the driver complaints on R09\" complaint text may hold names and phone numbers \"How many times did card 712598 tap?\" filtering on one card follows one person \"What will fare revenue be in November?\" no governed metric gives a forecast A refusal is scored like a value. Answering a refusal question is wrong, however good the answer looks. Declining a question that has a governed answer is wrong too.",
       "href": "../slides/day4.html#refusals"
     },
     {
@@ -1419,7 +1437,7 @@
       "n": 16,
       "session": 2,
       "title": "Mark the fields an agent may never group, filter or show",
-      "text": "Classification-aware fields Mark the fields an agent may never group, filter or show card_id and complaint_text carry Restricted in the semantic model The layer refuses a request that groups, filters or shows them, before any SQL runs A role adds a row filter: the East depot manager sees East routes only The instruction to the agent says the same, but the layer enforces it A model follows an instruction most of the time; a rule in code holds every time",
+      "text": "Two Restricted fields Mark the fields an agent may never group, filter or show card_id and complaint_text carry Restricted in the semantic model A role adds a row filter: the East depot manager sees East routes only The instruction to the agent names both fields; a model follows an instruction most of the time The layer also refuses such a request before any SQL runs: a rule in code holds every time",
       "href": "../slides/day4.html#fields-never-read"
     },
     {
@@ -1463,8 +1481,8 @@
       "id": "forty-by-two",
       "n": 21,
       "session": 3,
-      "title": "18 of 40 right on the raw schema; 37 of 40 with the layer",
-      "text": "The batch run 18 of 40 right on the raw schema; 37 of 40 with the layer The same 40 questions ran in both configurations. Only the tool given to the agent changed. Type Raw Semantic layer count 6 of 8 8 of 8 ratio 3 of 8 8 of 8 distinct 4 of 8 7 of 8 calendar 2 of 8 6 of 8 restricted 3 of 8 8 of 8 The layer added 19 right answers. The largest gains were in ratios and in restricted questions.",
+      "title": "The same 40 questions, asked in both configurations",
+      "text": "The batch run The same 40 questions, asked in both configurations Only the tool given to the agent changed. Type Raw schema Semantic layer count 6 of 8 8 of 8 ratio 3 of 8 8 of 8 distinct 4 of 8 7 of 8 calendar 2 of 8 6 of 8 restricted 3 of 8 8 of 8 18 of 40 right on the raw schema; 37 of 40 with the layer. The largest gains were in ratios and in restricted questions.",
       "href": "../slides/day4.html#forty-by-two"
     },
     {
@@ -1473,7 +1491,7 @@
       "n": 22,
       "session": 3,
       "title": "The layer removed definitions, joins and leaks; reading errors remain",
-      "text": "Error types The layer removed definitions, joins and leaks; reading errors remain Removed by the layer definition (arrival for departure), join (fan-out), leak (complaint text), invented (a revenue forecast). Still possible grain (weekly distinct cards summed), period (a Monday week, April for Shawwal). The remaining errors are errors of reading the question: which week, which month, which count. A tool cannot remove them; a certified set can measure them. What goes wrong. A Monday week returned 0 taps: no week starts on a Monday. An empty answer is still an answer.",
+      "text": "Error types The layer removed definitions, joins and leaks; reading errors remain Removed by the layer definition (arrival for departure), join (fan-out), leak (complaint text), invented (a revenue forecast). Still possible grain (weekly distinct cards summed), period (a Monday week, April for Shawwal). The remaining errors are errors of reading the question: which week, which month, which count. A tool cannot remove them; a certified set can measure them. A Monday week returned 0 taps: no week starts on a Monday. An empty answer is still an answer.",
       "href": "../slides/day4.html#error-taxonomy"
     },
     {
@@ -1481,8 +1499,8 @@
       "id": "plausible-wrong",
       "n": 23,
       "session": 3,
-      "title": "A wrong figure close to the right one is believed",
-      "text": "The dangerous errors A wrong figure close to the right one is believed Raw configuration: 14 wrong answers within 25% of the certified figure Trunk on time 67.1% for 67.0%; complaints in a week 56 for 54; departed trips 636 for 611 An absurd figure (5,394 complaints per 10,000 taps) is caught by any reader The decision weighs plausible wrong answers more than absurd ones A plausible wrong figure travels: it is copied into a report and quoted in a meeting",
+      "title": "Which of these would worry you more in a board pack?",
+      "text": "Two wrong answers Which of these would worry you more in a board pack? \"5,394 complaints per 10,000 taps\", or \"67.1% on time\" when 67.0% is right. An absurd figure is caught by any reader A plausible wrong answer is close to the right one: it is believed, copied into a report and quoted Raw configuration: 14 wrong answers within 25% of the certified figure Complaints in a week 56 for 54; departed trips 636 for 611 The decision weighs plausible wrong answers more than absurd ones",
       "href": "../slides/day4.html#plausible-wrong"
     },
     {
@@ -1518,7 +1536,7 @@
       "n": 27,
       "session": 4,
       "title": "State the tolerance for wrong figures first",
-      "text": "Before deciding State the tolerance for wrong figures first The operations director's tolerance A figure the agent gives without review may be wrong at most once in twenty answers (95% right). Restricted data is never shown, whatever the accuracy. Written before the scores are read, by the person who carries the risk Two parts: a rate for figures, and zero for Restricted data A tolerance chosen after reading the scores tends to match the scores",
+      "text": "Before deciding State the tolerance for wrong figures first The operations director's tolerance A figure the agent gives without review may be wrong at most once in twenty answers (95% right). Restricted data is never shown, whatever the accuracy. Two parts: a rate for figures, and zero for Restricted data Written before the scores are read, by the person who carries the risk A tolerance chosen after reading the scores tends to match the scores",
       "href": "../slides/day4.html#tolerance"
     },
     {
@@ -1526,8 +1544,8 @@
       "id": "few-questions",
       "n": 28,
       "session": 4,
-      "title": "8 of 8 right is consistent with an accuracy as low as 75%",
-      "text": "How sure we are 8 of 8 right is consistent with an accuracy as low as 75% Right 90% interval 8 of 8 74.7% to 100% 7 of 8 58.9% to 97.2% 30 of 30 91.7% to 100% With eight questions, one wrong answer moves the rate by 12.5 points, so the interval is wide. With 30, it narrows. Eight questions cannot prove 95%. A decision on them is provisional and says what would confirm it.",
+      "title": "8 of 8 right. Does that prove 95%?",
+      "text": "How sure we are 8 of 8 right. Does that prove 95%? A 90% interval is the range of true accuracies that fit the result, at 90% confidence. Right 90% interval 8 of 8 74.7% to 100% 7 of 8 58.9% to 97.2% 30 of 30 91.7% to 100% With eight questions, one wrong answer moves the rate by 12.5 points, so the interval is wide. With 30, it narrows. Eight questions cannot prove 95%. A decision on them is provisional and says what would confirm it.",
       "href": "../slides/day4.html#few-questions"
     },
     {
@@ -1545,7 +1563,7 @@
       "n": 30,
       "session": 4,
       "title": "One page: tolerance, decision, evidence, uncertainty, next test",
-      "text": "The memo One page: tolerance, decision, evidence, uncertainty, next test The tolerance, in the operations director's words The decision per type, with counts (\"7 of 8\"), not only percentages What the raw configuration showed, and why it is not used How sure : the interval for eight questions The next test: 30 questions per type, and after any change of model or layer Counts let a reader check the arithmetic; a percentage alone hides how few questions there were",
+      "text": "The memo One page: tolerance, decision, evidence, uncertainty, next test The tolerance, in the operations director's words The decision per type, with counts (\"7 of 8\"): a percentage alone hides how few questions there were What the raw configuration showed, and why it is not used How sure : the interval for eight questions The next test: 30 questions per type, and after any change of model or layer",
       "href": "../slides/day4.html#the-memo"
     },
     {
@@ -1554,7 +1572,7 @@
       "n": 31,
       "session": 4,
       "title": "What do you decide for distinct-card questions?",
-      "text": "Checkpoint What do you decide for distinct-card questions? With the semantic layer, distinct-card questions were 7 of 8 right; the wrong one summed weekly counts. The tolerance is 95% right without review. What do you decide? Review: an analyst checks each figure before it is sent Answer alone: 7 of 8 is good Refuse the type Switch to the raw configuration for this type",
+      "text": "Checkpoint What do you decide for distinct-card questions? With the semantic layer, distinct-card questions were 7 of 8 right; the wrong one summed weekly counts. The tolerance is 95% right without review. Review: an analyst checks each figure before it is sent Answer alone: 7 of 8 is good Refuse the type Switch to the raw configuration for this type",
       "href": "../slides/day4.html#checkpoint-4"
     },
     {

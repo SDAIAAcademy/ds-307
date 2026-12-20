@@ -6,7 +6,7 @@
     "code": "DS-307",
     "title": "Metrics, Semantic Models and Dashboards",
     "lang": "en",
-    "version": "2027.2.1"
+    "version": "2027.3.0"
   },
   "questions": [
     {
@@ -142,10 +142,10 @@
       "correct": [
         2
       ],
-      "explanation": "The drivers must multiply back to the goal. On-time rate is not in the identity, so it would break the reconciliation.",
+      "explanation": "The drivers must multiply back to the goal. On-time rate is not part of that product, so it would break the reconciliation.",
       "misconceptions": [
-        "A factor that does not appear in the identity breaks the reconciliation: the product no longer equals taps",
-        "Replacing a factor of the identity with an unrelated rate breaks the product just the same",
+        "An extra factor breaks the reconciliation: the product no longer equals taps",
+        "Replacing a factor with an unrelated rate breaks the product just the same",
         "",
         "Punctuality matters to riders; leaving it out of the review entirely loses it"
       ],
@@ -205,7 +205,7 @@
       "explanation": "Nothing says which date places a tap in a period, or which week and calendar apply, so two analysts could still report two numbers for \"last week\".",
       "misconceptions": [
         "The grain is there: one card tap",
-        "The owner is a named person with a role",
+        "The owner is there: a role in a named team",
         "",
         "The limits line names a known undercount"
       ],
@@ -520,7 +520,7 @@
     {
       "id": "checkpoint-4-q1",
       "type": "single",
-      "prompt": "Route taps on the East depot fell by two thirds for four days. Taps on East buses did not fall. Every fare type lost its route in the same share. What do you conclude?",
+      "prompt": "Route taps on the East depot fell by two thirds in one week. Taps on East buses did not fall. Every fare type lost its route in the same share. What do you conclude?",
       "options": [
         "East riders moved to other routes",
         "A recording fault: the taps lost their route, not their riders",
@@ -699,7 +699,7 @@
     {
       "id": "checkpoint-4-q1",
       "type": "single",
-      "prompt": "With the semantic layer, distinct-card questions were 7 of 8 right; the wrong one summed weekly counts. The tolerance is 95% right without review. What do you decide?",
+      "prompt": "With the semantic layer, distinct-card questions were 7 of 8 right; the wrong one summed weekly counts. The tolerance is 95% right without review.",
       "options": [
         "Review: an analyst checks each figure before it is sent",
         "Answer alone: 7 of 8 is good",
@@ -709,7 +709,7 @@
       "correct": [
         0
       ],
-      "explanation": "One wrong answer in eight is below the tolerance and could be believed; review keeps the answers useful while the errors are caught.",
+      "explanation": "One wrong in eight misses the tolerance, and a reader with no reference would not see it.",
       "misconceptions": [
         "",
         "87.5% is below 95%, and the error is one a reader would not see",
@@ -2208,7 +2208,7 @@
       "prompt": "Before building reports, an analyst runs a key test on four warehouse tables and reads the following output.\ndim_vehicle: 37 rows, 37 distinct vehicle_id.\ndim_route: 13 rows, 12 distinct route_id, 13 distinct route_key.\nfct_trip: 85,010 rows, 85,010 distinct trip_id.\nfct_complaint: 2,400 rows, 2,400 distinct complaint_id.\nA planned report will join fct_trip to dim_route on route_id to add each route's length to every trip. What will the report do?",
       "options": [
         "Drop the trips of one route, because its route_id is missing from dim_route",
-        "Return correct trip counts, because route_id is the business key of every route",
+        "Return correct trip counts, because route_id is the natural key of every route",
         "Stop with an error, because the join column holds the same value in two rows",
         "Repeat each trip of the route that has two versions, so its trip count doubles"
       ],
