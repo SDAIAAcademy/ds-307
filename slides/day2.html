@@ -177,8 +177,9 @@ JOIN dim_route r
     <tr><td>District D-03 Feeder (Jan to May)</td><td class="num">11.4</td><td class="num">3,068</td><td class="num">22,716</td><td class="num frag" data-frag="t">7.4</td><td class="num frag" data-frag="k">0.649</td></tr>
     <tr><td>District D-03 Hospital Feeder (Jun to Oct)</td><td class="num">15.8</td><td class="num">3,187</td><td class="num">33,513</td><td class="num frag" data-frag="t">10.5</td><td class="num frag" data-frag="k">0.666</td></tr>
   </table>
+  <p class="small mt-s frag" data-frag="k">A trip-km is one departed trip over one kilometre of its route.</p>
   <div class="callout warn mt frag" data-frag="w"><b>With the current 15.8 km for every date</b>, January to May shows 0.469 taps per km: a jump in June that never happened.</div>
-  <aside class="notes"><p>Ask the heading, and let the room divide. Press 1: per trip, use rose from 7.4 to 10.5, because the route got longer and reaches a hospital. Press 2: per kilometre driven, it barely changed. Press 3: what the wrong version does to the second comparison.</p><p>From Lab 2.2. Which number goes to planning depends on the question; either way it must use the right version. A trip-km is one departed trip over one kilometre of its route.</p></aside>
+  <aside class="notes"><p>Ask the heading, and let the room divide. Press 1: per trip, use rose from 7.4 to 10.5, because the route got longer and reaches a hospital. Press 2: per kilometre driven, it barely changed; read the line under the table first. Press 3: what the wrong version does to the second comparison.</p><p>From Lab 2.2. Which number goes to planning depends on the question; either way it must use the right version.</p></aside>
 </section>
 
 <section class="slide" id="dual-calendar" data-label="Two calendars" data-lo="LO3">
@@ -247,7 +248,8 @@ JOIN dim_route r
 FROM fct_trip t
 JOIN fct_boarding  b ON b.trip_id = t.trip_id
 JOIN fct_timepoint p ON p.trip_id = t.trip_id
-WHERE t.service_date BETWEEN ... GROUP BY t.route_id</code></pre>
+WHERE t.service_date BETWEEN ... AND p.delay_min IS NOT NULL
+GROUP BY t.route_id</code></pre>
   <aside class="notes"><p>Nothing to press. Say that every join condition is right and the SQL runs. Ask: "Which single line makes the tap count wrong?" Collect answers and do not confirm one; the next slide counts the rows line by line.</p><p>From Lab 2.3. The line is the join to timepoints: two "many" sides meet at one trip.</p></aside>
 </section>
 
@@ -263,7 +265,7 @@ WHERE t.service_date BETWEEN ... GROUP BY t.route_id</code></pre>
   </div>
   <p class="small mt-s frag">3.98 times, not 4: a partial trip reached only two timepoints.</p>
   <div class="callout warn mt frag">A <dfn data-term="fan-out|fan trap">fan-out</dfn> is a join that repeats the rows you are counting.</div>
-  <aside class="notes"><p>Press 1: the trips of September. Press 2: after the join to taps; still right for counting taps. Press 3: after the join to timepoints. Then say that 334,786 is 3.98 times 84,063, and ask: "A trip has four timepoints. Why 3.98 and not 4?" Press 4: the answer. Press 5: the name.</p><p>Row counts from Lab 2.3, task 2. Counting rows after each join is the fastest diagnosis there is. The general rule: a join is safe for a measure when it goes to the "one" side of that measure's fact. This pattern is also called the fan trap.</p></aside>
+  <aside class="notes"><p>Press 1: the trips of September. Press 2: after the join to taps; still right for counting taps. Press 3: after the join to timepoints. Then say that 334,786 is 3.98 times 84,063, and ask: "A trip has four timepoints. Why 3.98 and not 4?" Press 4: the answer. Press 5: the name.</p><p>Row counts from Lab 2.3, task 2. The timepoints a partial trip never reached have an empty delay, and the report's last condition leaves them out; without it the count is exactly four times. Counting rows after each join is the fastest diagnosis there is. The general rule: a join is safe for a measure when it goes to the "one" side of that measure's fact. Fan-out is the general word for repeated rows; the next slide names this case, two facts joined through one trip.</p></aside>
 </section>
 
 <section class="slide" id="chasm-weighting" data-label="Route R01" data-lo="LO3">
@@ -274,7 +276,7 @@ WHERE t.service_date BETWEEN ... GROUP BY t.route_id</code></pre>
     <div class="stat center"><div class="big">51.1%</div><div class="lbl">R01 timepoint punctuality, computed alone</div></div>
   </div>
   <p class="lead mt frag">Each arrival now counts once per tap of its trip, so busy, late trips weigh more.</p>
-  <p class="small mt-s frag">A <dfn>chasm trap</dfn>: two facts, here taps and timepoints, meet only through a shared dimension, here trips.</p>
+  <p class="small mt-s frag">A <dfn>chasm trap</dfn>: two facts, here taps and timepoints, meet only through a table on the "one" side of both, here trips.</p>
   <aside class="notes"><p>Ask: "An average does not grow when rows repeat. So why is it lower in the report?" Give the pairs a minute. Press 1: the repeats are not even. Press 2: the name.</p><p>The tap total is obviously wrong; the punctuality is only slightly wrong, so nobody notices it. That is why reconciliation tests check totals, and why the model aggregates each fact separately.</p></aside>
 </section>
 
@@ -310,7 +312,7 @@ FROM taps JOIN punct USING (route_id)</code></pre>
   <h2>A semantic model joins only towards the "one" side</h2>
   <ul class="bullets">
     <li class="frag">Every relationship is declared <b>from</b> the many side <b>to</b> the one side</li>
-    <li class="frag">A metric is aggregated in its own dataset, joining only along those arrows</li>
+    <li class="frag">A metric is aggregated in its own table, joining only along those arrows</li>
     <li class="frag">Two metrics of two facts are aggregated apart, then joined on the dimensions asked for</li>
     <li class="frag" data-frag="r">A grouping that needs a "many" side is <b>refused</b>, not computed</li>
   </ul>

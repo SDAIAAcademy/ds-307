@@ -247,7 +247,7 @@ Reply with JSON only: {"sql": "..."}</code></pre>
   </div>
   <p class="small mt-s frag">The remaining errors are errors of reading the question: which week, which month, which count. A tool cannot remove them; a certified set can measure them.</p>
   <div class="callout warn mt frag">A Monday week returned 0 taps: no week starts on a Monday. An empty answer is still an answer.</div>
-  <aside class="notes"><p>Press 1: four error types that are gone. Press 2: the two that are left. Press 3: what they have in common. Press 4: the strangest of the three errors. Then ask how a layer could catch it: by rejecting a week_start that is not a Sunday, a validation the course compiler does not have.</p><p>The three semantic errors: Q23 summed four weekly distinct counts (38,764 for 22,962 cards), Q27 asked for the week of Monday 21 September, Q32 used April for Shawwal.</p></aside>
+  <aside class="notes"><p>Press 1: four error types that are gone. Press 2: the two that are left. Say that 37 of 40 leaves three errors, and point to each on the card: weekly card counts added up, a week that starts on a Monday, April taken for Shawwal. Press 3: what they have in common. Press 4: what the Monday week returned, the strangest of the three. Then ask how a layer could catch it: by rejecting a week_start that is not a Sunday, a validation the course compiler does not have.</p><p>The three semantic errors: Q23 summed four weekly distinct counts (38,764 for 22,962 cards), Q27 asked for the week of Monday 21 September, Q32 used April for Shawwal. The layer also removed the raw run's three filter errors, which the first card leaves out: Q04 and Q12 counted cancelled trips as departed, and Q30 took Saturday and Sunday as the weekend.</p></aside>
 </section>
 
 <section class="slide" id="plausible-wrong" data-label="Two wrong answers" data-lo="LO6">
@@ -353,7 +353,7 @@ Reply with JSON only: {"sql": "..."}</code></pre>
       <div class="opt" data-why="The type has no Restricted data and was mostly right; closing it loses useful answers">Refuse the type</div>
       <div class="opt" data-why="The raw configuration did worse on this type (4 of 8)">Switch to the raw configuration for this type</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> One wrong answer in eight is below the tolerance and could be believed; review keeps the answers useful while the errors are caught.</div>
+    <div class="callout tip why"><b>Why.</b> One wrong answer in eight is below the tolerance, and a reader with no reference would not see it; review keeps the answers useful while the errors are caught.</div>
   </div>
   <aside class="notes"><p>Answer: A. Then ask: "Suppose the agent stops summing weekly counts, and 30 new questions are all right. Do you move distinct to answer?" By the rule yes, and still provisionally: 30 of 30 narrows the doubt but does not prove 95%, because the low end of its interval is 91.7%.</p></aside>
 </section>
