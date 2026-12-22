@@ -1,7 +1,7 @@
 ---
 course: "Metrics, Semantic Models and Dashboards"
 code: "DS-307"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "capstone"
 day: 5
 language: "en"

@@ -336,7 +336,7 @@ def small_dims():
         ("disability", "Person with disability", "ذوو الإعاقة", 0.00, "Restricted"),
     ], columns=["fare_type", "name_en", "name_ar", "single_fare_sar", "card_level_classification"])
     products = pd.DataFrame([
-        ("single", "Single trip, free transfer within 60 minutes", "رحلة واحدة مع تحويل مجاني خلال 60 دقيقة", 1),
+        ("single", "Single trip", "رحلة واحدة", 1),
         ("day_pass", "Day pass", "تذكرة يوم", 1), ("month_pass", "30-day pass", "اشتراك 30 يومًا", 30),
     ], columns=["product", "name_en", "name_ar", "valid_days"])
     return depots, fare_types, products
