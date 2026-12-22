@@ -2,7 +2,7 @@
 
 ## 2027.5.0 (2026-12-22)
 
-Source: the Director's answers of 22 December 2026 (point C13). The method, the figures, the slides and the questions are unchanged.
+The method, the figures, the slides and the questions are unchanged.
 
 - Warehouse table `dim_fare_product`: the product `single` is called "Single trip" (Arabic: "رحلة واحدة"). The old name promised a free transfer within 60 minutes, but many such taps are charged. The rule itself stays in `labs/data/catalogue/data_dictionary.md`: a transfer is free when the validator recognised it. The other ten tables are the same files as before.
 
